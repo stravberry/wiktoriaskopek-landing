@@ -6,7 +6,7 @@ import Home, { homeFaq } from "@/components/home/home"
 import { audytEnabled } from "@/lib/audyt/core"
 import { localeHref } from "@/lib/routes"
 import { AdobeFonts, adobeKitId } from "@/components/home/adobe-fonts"
-import { ScrollProgress } from "@/components/mf/motion"
+import { LazyScrollProgress } from "@/components/home/lazy-progress"
 
 const fustat = Fustat({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-mf" })
 // Zapas dla The Seasons (Adobe Fonts), dopóki nie ma ID kitu: szeryf display o podobnym kontraście. Bez preloadu,
@@ -44,7 +44,7 @@ export default function HomePage() {
     <div className={`${fustat.className} ${fustat.variable} ${kit ? "" : accentFallback.variable}`} data-adobe-kit={kit ? "1" : "0"}>
       <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       <AdobeFonts kitId={kit} />
-      <ScrollProgress />
+      <LazyScrollProgress />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd()).replace(/</g, "\\u003c") }} />
       <Home />
     </div>
