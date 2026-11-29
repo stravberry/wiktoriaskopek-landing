@@ -23,7 +23,7 @@ export default async function MfLayout({ children, params }: { children: React.R
       <UtmCapture />
       <header className="mf-wrap flex items-center justify-between gap-4 pt-5 md:pt-8">
         <Link href={MF_BASE_PATH} className="inline-flex min-h-11 items-center whitespace-nowrap text-[17px] font-bold tracking-[-0.01em]">
-          MontageFrames <span className="hidden font-normal text-[var(--h-ink-2)] sm:inline">od Wiktorii Skopek</span>
+          Montage Frames
         </Link>
         <nav className="flex items-center gap-2 text-[15px] font-semibold">
           <a href={`${MF_BASE_PATH}#style`} className="hidden min-h-11 items-center rounded-full px-4 hover:bg-[var(--h-surface)] md:inline-flex">Style</a>

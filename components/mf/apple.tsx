@@ -55,7 +55,7 @@ export function LayerStack({ layers, label }: { layers: { src: string; alt: stri
   const z = [useTransform(spread, (v) => v * -120), useTransform(spread, (v) => v * 0), useTransform(spread, (v) => v * 120)]
   const tilt = useTransform(spread, (v) => v * -32)
   return (
-    <div ref={ref} className="mx-auto w-[min(64vw,300px)] [perspective:1200px]" role="img" aria-label={label}>
+    <div ref={ref} className="mx-auto my-6 w-[min(56vw,250px)] [perspective:1200px] md:my-10" role="img" aria-label={label}>
       <motion.div style={reduce ? undefined : { rotateY: tilt, rotateX: 10 }} className="relative aspect-[9/16] [transform-style:preserve-3d]">
         {layers.map((l, i) => (
           <motion.div key={l.src} style={reduce ? undefined : { translateZ: z[i] }} className="absolute inset-0 overflow-hidden rounded-[28px] ring-1 ring-white/15">

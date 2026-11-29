@@ -310,3 +310,33 @@ html:has(.mf-page), body:has(.mf-page) { overflow-x: clip; }
 .mf-client > img { filter: brightness(0) invert(1); }
 .mf-client:hover > * { opacity: 1; filter: none; }
 @media (prefers-reduced-motion: reduce) { .mf-client > * { transition: none; } }
+
+/* Strona główna, odświeżenie 29.11: font akcentowy The Seasons (Adobe Fonts, kit) z szeryfowym zapasem,
+   pixel art w klimacie kotka (sprite sheet + steps(), tylko transform, lazy, bez ruchu przy reduced-motion). */
+.home { --font-accent: var(--font-accent-fallback, "Iowan Old Style"), "Palatino Linotype", Palatino, Georgia, serif; }
+/* The Seasons dopiero po pobraniu z kitu Adobe (components/home/adobe-fonts.tsx), żeby nie było bloku font-display:auto. */
+html.ts-ready .home { --font-accent: "the-seasons", var(--font-accent-fallback, "Iowan Old Style"), "Palatino Linotype", Palatino, Georgia, serif; }
+.home .home-accent { font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: var(--h-accent-ink); }
+.home .home-display { font-family: var(--font-accent); font-weight: 400; letter-spacing: -0.015em; line-height: 1.04; }
+.home .mf-h2.home-display { line-height: 1; }
+.home .home-num { font-family: var(--font-accent); font-weight: 400; letter-spacing: -0.01em; font-variant-numeric: lining-nums; }
+.home-icon-chip { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 9999px; background: color-mix(in srgb, var(--h-accent) 14%, transparent); color: var(--h-accent-ink); flex-shrink: 0; }
+.mf-tone-dark .home-icon-chip { color: var(--h-accent); background: color-mix(in srgb, var(--h-accent) 20%, transparent); }
+
+.px-sprite { display: inline-block; width: var(--px-size); height: var(--px-size); overflow: hidden; flex-shrink: 0; vertical-align: middle; }
+.px-sprite > img { display: block; height: 100%; width: auto; max-width: none; image-rendering: pixelated; animation: px-steps var(--px-ms) steps(var(--px-n)) infinite; }
+@keyframes px-steps { to { transform: translateX(-100%); } }
+/* Naklejka pod pixel art: jasne tło także w trybie ciemnym, żeby czarny kontur był widoczny. */
+.px-tile { place-items: center; border-radius: 18px; background: #ffffff; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06); padding: 6px; }
+:root[data-home-theme="dark"] .px-tile, .mf-tone-dark .px-tile { background: #f5f5f7; }
+.px-track { position: relative; height: 48px; overflow: hidden; border-bottom: 2px dashed color-mix(in srgb, var(--h-ink) 18%, transparent); }
+/* Pudełko na całą szerokość toru, kotek przy jego prawej krawędzi; przesuwamy całe pudełko (tylko transform). */
+.px-track-runner { position: absolute; inset-inline: 0; bottom: 0; display: flex; justify-content: flex-end; transform: translateX(-100%); animation: px-run 9s linear infinite; }
+.px-track-still { display: none; }
+@keyframes px-run { from { transform: translateX(-100%); } to { transform: translateX(60px); } }
+@media (prefers-reduced-motion: reduce) {
+  .px-sprite > img { animation: none; }
+  .px-track-runner { animation: none; transform: translateX(calc(-100% + 52px)); }
+  .px-track-run { display: none; }
+  .px-track-still { display: inline-block; }
+}
