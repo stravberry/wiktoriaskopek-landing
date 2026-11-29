@@ -208,12 +208,13 @@ export default function Home() {
             {WAYS.map((w, i) => (
               <Reveal as="li" key={w.name} delay={i * 0.06}>
                 <div className="grid gap-5 rounded-[28px] bg-[var(--h-surface)] p-7 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1.1fr)_14.5rem] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1.1fr)_15rem] md:items-center md:gap-10 md:p-10">
-                  <div className="flex items-start gap-5">
-                    <span className="px-tile inline-grid shrink-0"><PixelSprite name={w.sprite.name} size={w.sprite.size} /></span>
-                    <div className="min-w-0">
-                      <p className="home-display text-[clamp(1.9rem,3.3vw,2.7rem)]">{w.name}</p>
-                      <p className="mt-2 inline-flex items-center gap-2 text-[17px] font-semibold text-[var(--h-accent-ink)]"><w.icon className="size-[18px] shrink-0" strokeWidth={2} aria-hidden />{w.what}</p>
+                  <div>
+                    <div className="flex items-center gap-5">
+                      <span className="px-tile inline-grid shrink-0"><PixelSprite name={w.sprite.name} size={w.sprite.size} /></span>
+                      <p className="home-display min-w-0 text-[clamp(1.9rem,3.3vw,2.7rem)]">{w.name}</p>
                     </div>
+                    {/* Etykieta pod tytułem na pełną szerokość karty (Design Critic, P2: na telefonie nie łamie się na 3 wiersze). */}
+                    <p className="mt-4 flex items-center gap-2 text-[14px] font-semibold leading-[18px] text-[var(--h-accent-ink)] sm:text-[17px] sm:leading-[1.35]"><w.icon className="size-[18px] shrink-0" strokeWidth={2} aria-hidden />{w.what}</p>
                   </div>
                   <div>
                     <p className="max-w-[52ch] text-[17px] leading-[1.55] text-[var(--h-ink-2)]">{w.text}</p>

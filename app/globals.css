@@ -313,11 +313,13 @@ html:has(.mf-page), body:has(.mf-page) { overflow-x: clip; }
 
 /* Strona główna, odświeżenie 29.11: font akcentowy The Seasons (Adobe Fonts, kit) z szeryfowym zapasem,
    pixel art w klimacie kotka (sprite sheet + steps(), tylko transform, lazy, bez ruchu przy reduced-motion). */
-.home { --font-accent: "the-seasons", var(--font-accent-fallback, "Iowan Old Style"), "Palatino Linotype", Palatino, Georgia, serif; }
+.home { --font-accent: var(--font-accent-fallback, "Iowan Old Style"), "Palatino Linotype", Palatino, Georgia, serif; }
+/* The Seasons dopiero po pobraniu z kitu Adobe (components/home/adobe-fonts.tsx), żeby nie było bloku font-display:auto. */
+html.ts-ready .home { --font-accent: "the-seasons", var(--font-accent-fallback, "Iowan Old Style"), "Palatino Linotype", Palatino, Georgia, serif; }
 .home .home-accent { font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: var(--h-accent-ink); }
-.home .home-display { font-family: var(--font-accent); font-weight: 500; letter-spacing: -0.015em; line-height: 1.04; }
+.home .home-display { font-family: var(--font-accent); font-weight: 400; letter-spacing: -0.015em; line-height: 1.04; }
 .home .mf-h2.home-display { line-height: 1; }
-.home .home-num { font-family: var(--font-accent); font-weight: 500; letter-spacing: -0.01em; font-variant-numeric: lining-nums; }
+.home .home-num { font-family: var(--font-accent); font-weight: 400; letter-spacing: -0.01em; font-variant-numeric: lining-nums; }
 .home-icon-chip { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 9999px; background: color-mix(in srgb, var(--h-accent) 14%, transparent); color: var(--h-accent-ink); flex-shrink: 0; }
 .mf-tone-dark .home-icon-chip { color: var(--h-accent); background: color-mix(in srgb, var(--h-accent) 20%, transparent); }
 

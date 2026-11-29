@@ -11,7 +11,7 @@ import { ScrollProgress } from "@/components/mf/motion"
 const fustat = Fustat({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-mf" })
 // Zapas dla The Seasons (Adobe Fonts), dopóki nie ma ID kitu: szeryf display o podobnym kontraście. Bez preloadu,
 // żeby po podłączeniu kitu nie pobierał się zbędnie (klasa zmiennej tylko bez kitu).
-const accentFallback = Playfair_Display({ subsets: ["latin", "latin-ext"], weight: ["400", "500"], style: ["normal", "italic"], display: "swap", preload: false, variable: "--font-accent-fallback" })
+const accentFallback = Playfair_Display({ subsets: ["latin", "latin-ext"], weight: ["400"], style: ["normal", "italic"], display: "swap", preload: false, variable: "--font-accent-fallback" })
 
 // Ustawia motyw przed pierwszym malowaniem, żeby nie mignęło
 const themeScript = `try{if(localStorage.getItem("home-theme")==="dark")document.documentElement.dataset.homeTheme="dark"}catch(e){}`
