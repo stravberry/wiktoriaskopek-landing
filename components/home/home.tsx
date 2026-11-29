@@ -1,7 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight, Bot, CalendarDays, Facebook, Globe, GraduationCap, Handshake, Instagram, Megaphone, MessageCircleQuestion, Mic, Palette, Scissors, Sparkles, Video, type LucideIcon } from "lucide-react"
-import { KittenTrack, PixelSprite } from "./pixel"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { AuditForm } from "./audit-form"
 import { Booking, CallFab, PHONE, PHONE_HREF, ThemeToggle } from "./home-client"
 import { ClientLogos } from "@/components/mf/clients"
@@ -15,13 +14,6 @@ import { audytEnabled } from "@/lib/audyt/core"
 // → rozmowa → pytania → końcowy formularz. Wygląd: design system MontageFrames (tokeny, Fustat, pomarańcz marki).
 // Audyt IG wyłączony (27.11, Wiktoria): bez flagi AUDYT_ENABLED=1 nie ma formularza, przykładu audytu, pytań o audyt
 // ani końcowego formularza; w ich miejscu prowadzimy do rozmowy. Kod audytu zostaje, przywrócenie = flaga + wdrożenie.
-// Odświeżenie 29.11 (Wiktoria): font akcentowy The Seasons (nagłówki display, słowo w H1, liczby), ikony przy sekcjach
-// i usługach, pixel art w klimacie kotka z „Montuj bez montażysty” (components/home/pixel.tsx). Treść, ceny i oferta bez zmian.
-
-/** Ikona przy nagłówku sekcji (dekoracja). */
-function SectionIcon({ icon: Icon }: { icon: LucideIcon }) {
-  return <span aria-hidden className="home-icon-chip mb-5"><Icon className="size-5" strokeWidth={2} /></span>
-}
 
 // Przykład na FIKCYJNYM profilu (lib/audyt/fixtures.ts, test_salon_ania), wygenerowany silnikiem audytu 27.11.2026.
 const SAMPLE = {
@@ -40,8 +32,6 @@ const WAYS = [
   {
     name: "Zrób sam",
     what: "MontageFrames",
-    icon: Scissors,
-    sprite: { name: "klaps", size: 94 } as const,
     text: "Program, który montuje Twoje rolki w stylu Twojej marki: napisy, cięcia, kolory. Na Twoim komputerze, bez abonamentu.",
     price: `${MF_PRODUCTS.paczka.priceLabel} jednorazowo`,
     cta: "Zobacz MontageFrames",
@@ -50,8 +40,6 @@ const WAYS = [
   {
     name: "Z pomocą",
     what: "Konsultacja 1:1 z instalacją",
-    icon: Handshake,
-    sprite: { name: "kotek-lize", size: 88 } as const,
     text: "Instalujemy MontageFrames razem na Twoim komputerze i robimy pierwszą rolkę na Twoim nagraniu.",
     price: `${MF_PRODUCTS.konsultacja.priceLabel} z programem`,
     cta: "Wersja z konsultacją",
@@ -60,8 +48,6 @@ const WAYS = [
   {
     name: "Zrobimy za Ciebie",
     what: "Nagrania, social media i reklamy Meta",
-    icon: Video,
-    sprite: { name: "kamera", size: 96 } as const,
     text: "Nagrywamy w studiu albo u Ciebie, montujemy, publikujemy i puszczamy najlepsze rolki jako reklamy.",
     price: "wycena po 20-minutowej rozmowie",
     cta: "Umów rozmowę",
@@ -70,18 +56,18 @@ const WAYS = [
 ]
 
 const ALSO = [
-  { label: "Szkolenia filmowe i z AI", icon: GraduationCap },
-  { label: "Automatyzacje i wdrożenia AI w firmie", icon: Bot },
-  { label: "Strony internetowe", href: "https://webdkw.net", icon: Globe },
+  { label: "Szkolenia filmowe i z AI" },
+  { label: "Automatyzacje i wdrożenia AI w firmie" },
+  { label: "Strony internetowe", href: "https://webdkw.net" },
 ]
 
 const LINKS = [
-  { icon: Instagram, label: "Instagram", handle: "@wiktoriaskopek", href: "https://www.instagram.com/wiktoriaskopek/" },
-  { icon: Mic, label: "Studio nagrań", handle: "podcastkatowice.pl", href: "https://podcastkatowice.pl" },
-  { icon: Palette, label: "Agencja kreatywna", handle: "dkwgroup.net", href: "https://dkwgroup.net/pl" },
-  { icon: Globe, label: "Strony internetowe", handle: "webdkw.net", href: "https://webdkw.net" },
-  { icon: Megaphone, label: "Agencja marketingowa i sprzedażowa", handle: "adify.pl", href: "https://adify.pl" },
-  { icon: Facebook, label: "Facebook", handle: "stravberryx", href: "https://www.facebook.com/stravberryx/" },
+  { label: "Instagram", handle: "@wiktoriaskopek", href: "https://www.instagram.com/wiktoriaskopek/" },
+  { label: "Studio nagrań", handle: "podcastkatowice.pl", href: "https://podcastkatowice.pl" },
+  { label: "Agencja kreatywna", handle: "dkwgroup.net", href: "https://dkwgroup.net/pl" },
+  { label: "Strony internetowe", handle: "webdkw.net", href: "https://webdkw.net" },
+  { label: "Agencja marketingowa i sprzedażowa", handle: "adify.pl", href: "https://adify.pl" },
+  { label: "Facebook", handle: "stravberryx", href: "https://www.facebook.com/stravberryx/" },
 ]
 
 const ALL_FAQ: { q: string; a: string; audyt?: true }[] = [
@@ -116,7 +102,7 @@ export default function Home() {
         <section id={audyt ? "audyt" : "start"} aria-labelledby="home-title" className="mf-wrap scroll-mt-6 pt-10 md:pt-16 lg:grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-start lg:gap-14">
           <div className="min-w-0">
             <h1 id="home-title" className="max-w-[16ch] text-balance text-[clamp(2.6rem,7vw,5.6rem)] font-extrabold leading-[0.96] tracking-[-0.04em]">
-              Rolki, które przyprowadzają <em className="home-accent">klientów</em> do Twojej firmy
+              Rolki, które przyprowadzają klientów do Twojej firmy
             </h1>
             {audyt ? (
               <>
@@ -149,10 +135,9 @@ export default function Home() {
         <section aria-labelledby="liczby-title" className="mf-wrap mt-28 md:mt-40">
           <Reveal>
             <h2 id="liczby-title" className="max-w-[22ch] text-balance text-[clamp(2rem,4.6vw,3.75rem)] font-bold leading-[1.04] tracking-[-0.035em]">
-              Ponad <span className="home-num text-[var(--h-accent-ink)]">50 projektów</span> i <span className="home-num text-[var(--h-accent-ink)]">4,3 mln</span> zasięgu.
+              Ponad <span className="text-[var(--h-accent-ink)]">50 projektów</span> i <span className="text-[var(--h-accent-ink)]">4,3 mln</span> zasięgu.
             </h2>
           </Reveal>
-          <KittenTrack className="mt-10 max-w-[720px]" />
         </section>
         <ClientLogos />
 
@@ -202,25 +187,20 @@ export default function Home() {
 
         {/* 4. Trzy drogi */}
         <section id="uslugi" aria-labelledby="uslugi-title" className="mf-wrap mt-28 scroll-mt-6 md:mt-44">
-          <SectionIcon icon={Sparkles} />
-          <h2 id="uslugi-title" className="mf-h2 home-display max-w-[16ch]">Trzy drogi do rolek, które sprzedają</h2>
+          <h2 id="uslugi-title" className="mf-h2 max-w-[16ch]">Trzy drogi do rolek, które sprzedają</h2>
           <ul className="mt-12 flex flex-col gap-3 md:mt-16">
             {WAYS.map((w, i) => (
               <Reveal as="li" key={w.name} delay={i * 0.06}>
-                <div className="grid gap-5 rounded-[28px] bg-[var(--h-surface)] p-7 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1.1fr)_14.5rem] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1.1fr)_15rem] md:items-center md:gap-10 md:p-10">
+                <div className="grid gap-5 rounded-[28px] bg-[var(--h-surface)] p-7 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)_auto] md:items-center md:gap-10 md:p-10">
                   <div>
-                    <div className="flex items-center gap-5">
-                      <span className="px-tile inline-grid shrink-0"><PixelSprite name={w.sprite.name} size={w.sprite.size} /></span>
-                      <p className="home-display min-w-0 text-[clamp(1.9rem,3.3vw,2.7rem)]">{w.name}</p>
-                    </div>
-                    {/* Etykieta pod tytułem na pełną szerokość karty (Design Critic, P2: na telefonie nie łamie się na 3 wiersze). */}
-                    <p className="mt-4 flex items-center gap-2 text-[14px] font-semibold leading-[18px] text-[var(--h-accent-ink)] sm:text-[17px] sm:leading-[1.35]"><w.icon className="size-[18px] shrink-0" strokeWidth={2} aria-hidden />{w.what}</p>
+                    <p className="text-[clamp(1.8rem,3.2vw,2.6rem)] font-bold leading-[1.02] tracking-[-0.03em]">{w.name}</p>
+                    <p className="mt-2 text-[17px] font-semibold text-[var(--h-accent-ink)]">{w.what}</p>
                   </div>
                   <div>
                     <p className="max-w-[52ch] text-[17px] leading-[1.55] text-[var(--h-ink-2)]">{w.text}</p>
-                    <p className="home-num mt-3 text-[22px]">{w.price}</p>
+                    <p className="mt-3 text-[19px] font-bold">{w.price}</p>
                   </div>
-                  <a href={w.href} className="mf-press inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-[var(--h-ink)] px-6 text-center md:whitespace-nowrap md:px-5 text-[16px] font-bold text-[var(--h-bg)] hover:opacity-90">
+                  <a href={w.href} className="mf-press inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-[var(--h-ink)] px-6 text-center md:whitespace-nowrap md:px-7 text-[16px] font-bold text-[var(--h-bg)] hover:opacity-90">
                     {w.cta} <ArrowRight className="size-[18px]" strokeWidth={2.25} aria-hidden />
                   </a>
                 </div>
@@ -231,7 +211,6 @@ export default function Home() {
             Robimy też:{" "}
             {ALSO.map((a, i) => (
               <span key={a.label}>
-                <a.icon className="mr-1.5 inline size-[17px] -translate-y-px text-[var(--h-accent-ink)]" strokeWidth={2} aria-hidden />
                 {a.href ? <a href={a.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--h-ink)] underline decoration-[var(--h-accent)] decoration-2 underline-offset-4">{a.label}</a> : <span className="font-semibold text-[var(--h-ink)]">{a.label}</span>}
                 {i < ALSO.length - 1 ? ", " : "."}
               </span>
@@ -246,15 +225,13 @@ export default function Home() {
               <Image src="/images/studio-podcast.webp" alt="Nagranie wywiadu w studiu PodcastKatowice" width={1920} height={1440} sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3] w-full object-cover" />
             </div>
             <div>
-              <SectionIcon icon={Mic} />
-              <h2 id="studio-title" className="mf-h2 home-display max-w-[14ch]">Własne studio nagrań w Katowicach</h2>
+              <h2 id="studio-title" className="mf-h2 max-w-[14ch]">Własne studio nagrań w Katowicach</h2>
               <p className="mf-lead mt-6 max-w-[44ch]">Rolki, wywiady i materiały eksperckie nagrywamy w studiu albo u Ciebie. Prompter, reżyseria i montaż są po naszej stronie.</p>
               <ul className="mt-10 flex flex-col gap-2">
                 {LINKS.map((l) => (
                   <li key={l.href}>
-                    <a href={l.href} target="_blank" rel="noopener noreferrer" className="home-tile group flex min-h-[64px] items-center justify-between gap-4 rounded-full bg-[var(--h-surface)] py-3 pl-3 pr-3">
-                      <l.icon className="ml-2 size-5 shrink-0 text-[var(--h-accent)]" strokeWidth={2} aria-hidden />
-                      <span className="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-baseline sm:gap-3">
+                    <a href={l.href} target="_blank" rel="noopener noreferrer" className="home-tile group flex min-h-[64px] items-center justify-between gap-4 rounded-full bg-[var(--h-surface)] py-3 pl-6 pr-3">
+                      <span className="flex min-w-0 flex-col sm:flex-row sm:items-baseline sm:gap-3">
                         <span className="text-[17px] font-semibold">{l.label}</span>
                         <span className="truncate text-[15px] text-[var(--h-ink-2)]">{l.handle}</span>
                       </span>
@@ -269,8 +246,7 @@ export default function Home() {
 
         {/* 7. Rozmowa */}
         <section id="rezerwacja" aria-labelledby="rezerwacja-title" className="mf-wrap mt-28 scroll-mt-6 md:mt-44">
-          <SectionIcon icon={CalendarDays} />
-          <h2 id="rezerwacja-title" className="mf-h2 home-display max-w-[16ch]">Porozmawiajmy <span className="home-num text-[var(--h-accent-ink)]">20</span> minut</h2>
+          <h2 id="rezerwacja-title" className="mf-h2 max-w-[16ch]">Porozmawiajmy 20 minut</h2>
           <p className="mf-lead mt-6 max-w-[48ch]">
             {audyt ? "O Twoim audycie, rolkach albo reklamach Meta." : "O Twoich rolkach albo reklamach Meta."} Wybierz termin albo zadzwoń:{" "}
             <a href={PHONE_HREF} className="whitespace-nowrap font-semibold text-[var(--h-ink)] underline decoration-[var(--h-accent)] decoration-2 underline-offset-4">{PHONE}</a>
@@ -280,8 +256,7 @@ export default function Home() {
 
         {/* 8. Pytania */}
         <section id="faq" aria-labelledby="faq-title" className="mf-wrap mt-28 scroll-mt-6 md:mt-44">
-          <SectionIcon icon={MessageCircleQuestion} />
-          <h2 id="faq-title" className="mf-h2 home-display">Pytania</h2>
+          <h2 id="faq-title" className="mf-h2">Pytania</h2>
           <div className="mt-12 flex max-w-[860px] flex-col gap-2">
             {faq.map((f) => (
               <details key={f.q} className="group rounded-[22px] bg-[var(--h-surface)] px-6 open:pb-5">
@@ -306,9 +281,8 @@ export default function Home() {
             </div>
           </div>
           ) : (
-          <div className="relative rounded-[36px] bg-[var(--h-accent)] p-7 text-[#111111] md:p-14">
-            <span className="px-tile absolute right-14 top-14 hidden md:grid"><PixelSprite name="telefon" size={108} /></span>
-            <h2 id="koniec-title" className="home-display max-w-[16ch] text-[clamp(2.3rem,5.2vw,4.4rem)] md:pr-36">Porozmawiajmy o Twoich rolkach</h2>
+          <div className="rounded-[36px] bg-[var(--h-accent)] p-7 text-[#111111] md:p-14">
+            <h2 id="koniec-title" className="max-w-[18ch] text-[clamp(2.2rem,5vw,4.25rem)] font-extrabold leading-[0.98] tracking-[-0.04em]">Porozmawiajmy o Twoich rolkach</h2>
             <p className="mt-5 max-w-[46ch] text-[19px] leading-[1.5] text-[#3a1a06]">20 minut, bez zobowiązań. Wybierz termin w kalendarzu albo zadzwoń.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#rezerwacja" className="mf-press inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-[#111111] px-7 text-[16px] font-bold text-white hover:opacity-90">
