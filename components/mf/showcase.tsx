@@ -9,7 +9,7 @@ import { nobr } from "@/lib/typo"
 export function ShowcaseBlock({ f, flip, dark = false }: { f: MfShowcase; flip: boolean; dark?: boolean }) {
   return (
     <section id={f.id} aria-labelledby={`${f.id}-title`} className={`scroll-mt-6 ${dark ? "mf-tone-dark py-24 md:py-36" : "py-24 md:py-36"}`}>
-      <div className={`mf-wrap grid items-center gap-10 md:gap-16 ${!f.video ? "" : f.video.aspect === "16/9" ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]" : "md:grid-cols-[minmax(0,1fr)_320px]"}`}>
+      <div className={`mf-wrap grid items-center gap-10 md:gap-16 ${!f.video ? "" : f.video.aspect === "16/9" ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]" : f.video.aspect === "4/5" ? "md:grid-cols-[minmax(0,1fr)_400px]" : "md:grid-cols-[minmax(0,1fr)_320px]"}`}>
         <Reveal className={flip && f.video ? "md:order-2" : ""}>
           <h3 id={`${f.id}-title`} className="text-[clamp(2rem,4.2vw,3.5rem)] font-extrabold leading-[1] tracking-[-0.04em] [text-wrap:balance]">{f.title}</h3>
           <p className="mf-lead mt-4 max-w-[46ch]">{nobr(f.lead)}</p>
@@ -24,7 +24,7 @@ export function ShowcaseBlock({ f, flip, dark = false }: { f: MfShowcase; flip: 
         {f.video && (
           <Reveal delay={0.08} className={flip ? "md:order-1" : ""}>
             <LazyVideo
-              className={`${f.video.aspect === "16/9" ? "aspect-video" : "mx-auto aspect-[9/16] max-w-[320px]"} w-full rounded-[24px] bg-[#1d1d1f] object-cover`}
+              className={`${f.video.aspect === "16/9" ? "aspect-video bg-[#1d1d1f] object-cover" : f.video.aspect === "4/5" ? "mx-auto aspect-[4/5] max-w-[400px] bg-[#f5f5f7] object-contain" : "mx-auto aspect-[9/16] max-w-[320px] bg-[#1d1d1f] object-cover"} w-full rounded-[24px]`}
               src={f.video.src}
               poster={f.video.poster}
               label={`Film: ${f.title} w MontageFrames`}

@@ -59,7 +59,7 @@ export const MF_STYLES: MfStyle[] = [
 ]
 
 /** Plik wideo w public/mf (skompresowany, bez dźwięku) + poster. Na stronę trafiają tylko pliki, które są w repo. */
-export type MfVideo = { src: string; poster: string; aspect: "9/16" | "16/9" }
+export type MfVideo = { src: string; poster: string; aspect: "9/16" | "16/9" | "4/5" }
 const vid = (name: string, aspect: MfVideo["aspect"] = "9/16"): MfVideo => ({ src: `/mf/${name}.mp4`, poster: `/mf/${name}.jpg`, aspect })
 
 /** Funkcje z własnym filmem lub zrzutem. Sekcja bez filmu i zrzutu nie trafia na stronę. */
@@ -92,7 +92,8 @@ export const MF_SHOWCASE: MfShowcase[] = [
       "Kolory, logo, fonty, styl montażu i preferencje: w Claude Code komendą /marka albo w panelu w zakładce „Twoja marka”.",
       "Ustawienia zostają w folderze marka/. Aktualizacje programu ich nie nadpisują.",
     ],
-    video: fn("kreator-marki"),
+    // Nagranie panelu w 4:5 (cały ekran „Twoja marka”); pionowy kadr 9:16 ucinał panel z lewej (decyzja Wiktorii 29.11).
+    video: { src: "/mf/apple/kreator-marki-4x5.mp4", poster: "/mf/apple/kreator-marki-4x5.jpg", aspect: "4/5" },
     image: { src: "/mf/panel-final/13-twoja-marka.jpg", alt: "Panel MontageFrames: Twoja marka, profil z kolorami, fontami i stylem", w: 1440, h: 900 },
   },
   {
