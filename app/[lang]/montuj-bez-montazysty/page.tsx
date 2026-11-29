@@ -197,16 +197,13 @@ export default function MontujBezMontazysty() {
         />
       </Section>
 
-      {/* Funkcje: każda z własnym filmem, sceny na zmianę ciemne i jasne. Nagłówek na ciemnym tle, ciągłym z „warstwami”
-          i pierwszą funkcją (29.11, Wiktoria: bez białej wstawki między czarnymi sekcjami). */}
-      <section id="funkcje" aria-labelledby="funkcje-title" className="scroll-mt-6">
-        <div className="mf-tone-dark">
-          <div className="mf-wrap pt-4 text-center md:pt-8">
-            <h2 id="funkcje-title" className="mf-display mx-auto max-w-[14ch]">Funkcje w akcji</h2>
-            <p className="mf-lead mx-auto mt-6 max-w-[60ch]">Każdy film poniżej to rolka wyrenderowana programem MontageFrames.</p>
-          </div>
+      {/* Funkcje: każda z własnym filmem, sceny na zmianę ciemne i jasne */}
+      <section id="funkcje" aria-labelledby="funkcje-title" className="mt-28 scroll-mt-6 md:mt-44">
+        <div className="mf-wrap pb-4 text-center">
+          <h2 id="funkcje-title" className="mf-h2 mx-auto max-w-[16ch]">Funkcje w akcji</h2>
+          <p className="mf-lead mx-auto mt-6 max-w-[44ch]">Każdy film poniżej to rolka wyrenderowana programem MontageFrames.</p>
         </div>
-        {MF_SHOWCASE.filter((f) => f.video || f.image).map((f, i) => <ShowcaseBlock key={f.id} f={f} flip={i % 2 === 1} dark={i % 2 === 0} first={i === 0} />)}
+        {MF_SHOWCASE.filter((f) => f.video || f.image).map((f, i) => <ShowcaseBlock key={f.id} f={f} flip={i % 2 === 1} dark={i % 2 === 0} />)}
       </section>
 
       {/* Kontrola jakości */}
