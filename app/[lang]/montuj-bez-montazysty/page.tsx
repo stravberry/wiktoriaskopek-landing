@@ -197,6 +197,29 @@ export default function MontujBezMontazysty() {
         />
       </Section>
 
+      {/* Wydanie 14–15: Motion Director, film z tekstu. Demo B przerenderowane z własnym klipem MontageFrames (bez materiałów klientów). */}
+      <Section id="film-z-tekstu" title="Masz tekst? Będzie film." center lead="Wklejasz tekst albo temat, a Motion Director robi animowany film z ruchem kamery, napisami i lektorem. Od razu w pionie 9:16 i poziomie 16:9, bez nagrywania.">
+        <ScrollScale>
+          <LazyVideo
+            className="mx-auto aspect-[9/16] w-full max-w-[420px] rounded-[24px] bg-[#050505] object-cover sm:hidden"
+            src="/mf/director/demo-b-9x16.mp4"
+            poster="/mf/director/demo-b-9x16.jpg"
+            label="Film zrobiony z tekstu w MontageFrames, Motion Director (wersja pionowa 9:16)"
+            controls
+          />
+          <LazyVideo
+            className="hidden aspect-video w-full rounded-[24px] bg-[#050505] object-cover sm:block"
+            src="/mf/director/demo-b-16x9.mp4"
+            poster="/mf/director/demo-b-16x9.jpg"
+            label="Film zrobiony z tekstu w MontageFrames, Motion Director (wersja pozioma 16:9)"
+            controls
+          />
+        </ScrollScale>
+        <p className="mx-auto mt-6 max-w-[60ch] text-center text-[15px] leading-[1.6] text-[var(--h-ink-2)]">
+          W tym filmie czyta głos systemowy. Możesz podłożyć własne nagranie lektora, a program ułoży ujęcia i napisy pod jego słowa. Krytyk sprawdza ruch, czytelność i dźwięk przed oddaniem pliku.
+        </p>
+      </Section>
+
       {/* Funkcje: każda z własnym filmem, sceny na zmianę ciemne i jasne */}
       <section id="funkcje" aria-labelledby="funkcje-title" className="mt-28 scroll-mt-6 md:mt-44">
         <div className="mf-wrap pb-4 text-center">
