@@ -5,7 +5,8 @@ import { MF_ENGINE_OPEN_LICENSE } from "./config.ts"
 
 export const TODO = "DO UZUPEŁNIENIA"
 
-// Katalog stylów z paczki (trial-options.json v2 od Coding Buildera, wydanie 9 / 0k, 26.11.2026: 44 style, w tym 3 proste i 5 wariantów Paper).
+// Katalog stylów z paczki (trial-options.json v2 od Coding Buildera, wydanie 9 / 0k, 26.11.2026: 44 style, w tym 3 proste i 5 wariantów Paper;
+// wydanie 15, 02.12.2026: +Szkic techniczny, razem 45 na stronie).
 // „Inspirowane stylem” oznacza tylko podobny rytm i typografię, bez logo, wizerunku i nagrań twórców.
 export type MfStyleUse = "sprzedaz" | "premium" | "edukacja" | "lifestyle" | "rozrywka" | "rozmowa"
 // tempo: z katalogu (summary.tempo); use: przeznaczenie do filtrów (z opisów stylów, do potwierdzenia przez Coding Buildera).
@@ -56,6 +57,8 @@ export const MF_STYLES: MfStyle[] = [
   { slug: "paper-wycinanki", name: "Paper: wycinanki", text: "Nasycone kolory i gładko cięte kształty jak w ludowych wycinankach: słowa spadają z góry z dosiadem, słowo-klucz na czerwonym wycinku. Bez taśmy. Przejście: przesunięcie warstw papieru. Do energicznych, radosnych rolek.", forWhom: "Do energicznych, radosnych rolek.", motion: "słowa spadają z góry z dosiadem (12 kl./s)", tempo: "szybkie", use: ["lifestyle", "edukacja"] },
   { slug: "paper-gazeta", name: "Paper: gazeta", text: "List z wycinków gazety: każde słowo w innym kroju i na innym skrawku (nigdy dwa takie same obok siebie), słowo-klucz białe na czerwonym. Słowa wskakują twardo, bez płynności. Przejście: zmięta kartka. Do newsów, kontrowersji i ciekawostek.", forWhom: "Do newsów, kontrowersji i ciekawostek.", motion: "list z wycinków gazety, słowa wskakują twardo", tempo: "szybkie", use: ["edukacja"] },
   { slug: "paper-karton", name: "Paper: karton", text: "Etykiety na tekturze falistej: tekst wybijany jak na maszynie do pisania, słowo-klucz odbite czerwonym stemplem, brązowa taśma pakowa. Przejście: klapa kartonu. Do e-commerce, wysyłek, rzemiosła i „unboxingu”.", forWhom: "Do e-commerce, wysyłek, rzemiosła i „unboxingu”.", motion: "maszyna do pisania i stempel na etykietach z kartonu", tempo: "średnie", use: ["sprzedaz", "lifestyle"] },
+  // Wydanie 15 (DKWGroup/MontageFrames-dist, 02.12.2026): 2 style neutralne. Na stronie tylko Szkic techniczny: Druk na kartonie w wydaniu 15 renderuje ciemny tekst bez kart papieru (zgłoszone Coding Builderowi). Podgląd wyrenderowany skryptem paczki (scripts/product/previews.mjs). Poza darmową próbą, dopóki serwer próby go nie zna.
+  { slug: "szkic-techniczny", name: "Szkic techniczny", text: "Pismo maszynowe z maską, obrysowany hak, przejście warstwowe i techniczny krój mono. Do materiałów produktowych, poradników i analiz.", forWhom: "Do materiałów produktowych, poradników i analiz.", motion: "maszyna do pisania (typewriter), odsłanianie maską (mask reveal)", tempo: "spokojne", use: ["edukacja"] },
 ]
 
 /** Plik wideo w public/mf (skompresowany, bez dźwięku) + poster. Na stronę trafiają tylko pliki, które są w repo. */
@@ -185,6 +188,8 @@ export const MF_FEATURES = [
   { title: "QuickContent", text: "Szybkie rolki z gotowych fragmentów, bez ustawiania wszystkiego od zera." },
   { title: "Film poziomy", text: "Dłuższe filmy w poziomie, np. na YouTube." },
   { title: "Motion Studio", text: "Animowane grafiki i plansze w stylu Twojej marki." },
+  { title: "Film z tekstu", text: "Motion Director robi z tekstu animowany film z lektorem, w 9:16 i 16:9." },
+  { title: "Podpowiedź muzyki", text: "Do typu rolki dostajesz dwie propozycje utworu. Dodajesz go z biblioteki Instagrama albo TikToka przy publikacji." },
   { title: "CutRaw", text: "Wycinanie pauz i pomyłek z surowego nagrania." },
   { title: "Opisy publikacji", text: "Propozycje opisów pod rolkę." },
   { title: "Panel w przeglądarce", text: "Poprawiasz napisy i renderujesz rolki w panelu albo piszesz to samo w Claude Code. Efekt jest ten sam." },

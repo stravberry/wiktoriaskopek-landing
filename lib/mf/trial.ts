@@ -9,6 +9,8 @@ export const TRIAL_CONSENT_TEXT =
 export const TRIAL_LIMITS = { videoMaxBytes: 50 * 1024 * 1024, videoMinSeconds: 5, videoMaxSeconds: 60, logoMaxBytes: 5 * 1024 * 1024 }
 export const TRIAL_STYLES = options.styles as { id: string; name: string; description: string; inspiredBy: string | null }[]
 export const TRIAL_FONTS = options.fonts as string[]
+/** Style z galerii landingu, które zna serwer próby (trial-options.json). Nowsze style z paczki pokazujemy na landingu, ale nie w próbie. */
+export const trialStyles = <T extends { slug: string }>(all: T[]) => all.filter((s) => TRIAL_STYLES.some((t) => t.id === s.slug))
 
 // Jednorazowe skrzynki: blokujemy przy rejestracji próby (audyt Ecom). shortcut: krótka lista, rozszerzyć, gdy pojawią się nadużycia.
 const DISPOSABLE = ["mailinator.com", "10minutemail.com", "guerrillamail.com", "yopmail.com", "tempmail.com", "temp-mail.org", "trashmail.com", "sharklasers.com", "getnada.com", "dispostable.com"]
