@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { currentBuyer, mfEnv } from "@/lib/mf/server"
 import { MF_STYLES } from "@/lib/mf/content"
-import { TRIAL_API, TRIAL_CONSENT_TEXT, TRIAL_CONSENT_VERSION, TRIAL_FONTS, TRIAL_LIMITS } from "@/lib/mf/trial"
+import { TRIAL_API, TRIAL_CONSENT_TEXT, TRIAL_CONSENT_VERSION, TRIAL_FONTS, TRIAL_LIMITS, trialStyles } from "@/lib/mf/trial"
 import { TRIAL_FONT_FAMILY } from "@/lib/mf/trial-fonts"
 import { TrialApp, TrialExample, TrialStart } from "@/components/mf/trial-app"
 import { BuyDialog } from "@/components/mf/buy"
@@ -36,7 +36,7 @@ export default async function Proba() {
           <div className="mt-5">
           <TrialApp
             api={TRIAL_API}
-            styles={MF_STYLES}
+            styles={trialStyles(MF_STYLES)}
             fonts={TRIAL_FONTS}
             fontFamilies={TRIAL_FONT_FAMILY}
             limits={TRIAL_LIMITS}
