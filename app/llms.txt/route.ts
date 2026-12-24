@@ -20,7 +20,7 @@ export function GET() {
 - Sprzedawca: ${SELLER.name}, ${SELLER.email}
 
 ## Strona główna
-- ${base}/pl (PL), ${base}/en (EN)
+- ${base} (PL), ${base}/en (EN)
 - Konsultacje: ${base}/konsultacje
 - Polityka prywatności: ${base}/polityka-prywatnosci
 `
