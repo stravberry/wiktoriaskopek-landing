@@ -1,6 +1,6 @@
 #!/bin/zsh
 # MontageFrames: cały sklep lokalnie jedną komendą (tryb testowy Stripe, maile w skrzynce testowej).
-#   ./scripts/mf-local.sh            → http://localhost:3300/pl/montuj-bez-montazysty
+#   ./scripts/mf-local.sh            → http://localhost:3300/montageframes
 # Wymaga: Node 22+, Postgres 17 (Homebrew), Stripe CLI, plik z testowym kluczem Stripe (sk_test_…).
 # Bezpieczne przy wielokrotnym uruchomieniu: baza i sekret zostają między uruchomieniami. Ctrl+C zatrzymuje wszystko.
 set -euo pipefail
@@ -54,7 +54,7 @@ stripe listen --api-key "$STRIPE_KEY" \
 LISTEN_PID=$!
 trap 'kill $LISTEN_PID 2>/dev/null; pg_ctl -D "$STATE/pg" stop -m fast >/dev/null 2>&1; echo "Zatrzymano."' EXIT INT TERM
 
-echo "Sklep:            http://localhost:$PORT/pl/montuj-bez-montazysty"
-echo "Skrzynka testowa: http://localhost:$PORT/pl/dev/outbox"
+echo "Sklep:            http://localhost:$PORT/montageframes"
+echo "Skrzynka testowa: http://localhost:$PORT/dev/outbox"
 echo "Karta testowa:    4242 4242 4242 4242, data w przyszłości, CVC 123"
 npx next start -p "$PORT"
