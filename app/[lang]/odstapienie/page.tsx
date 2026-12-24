@@ -22,7 +22,7 @@ export default async function Odstapienie({ params }: { params: Promise<{ lang: 
         <h2>Zasady</h2>
         <p>
           Konsument ma 14 dni na odstąpienie od umowy bez podania przyczyny. Przy programie MontageFrames prawo to wygasa po rozpoczęciu dostarczania,
-          jeśli <span className="whitespace-nowrap">wyraziłeś/-aś</span> na to zgodę przed płatnością. Przy konsultacji zasady opisuje §6 <Link className="underline" href="/montuj-bez-montazysty/regulamin">regulaminu</Link>.
+          jeśli <span className="whitespace-nowrap">wyraziłeś/-aś</span> na to zgodę przed płatnością. Przy konsultacji zasady opisuje §6 <Link className="underline" href="/montageframes/regulamin">regulaminu</Link>.
           Oświadczenie możesz też wysłać mailem na <a className="underline" href={`mailto:${SELLER.email}`}>{SELLER.email}</a>.
         </p>
       </section>
