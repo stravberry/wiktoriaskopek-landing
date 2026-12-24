@@ -119,7 +119,7 @@ export function Zapis({ zapisy }: { zapisy: boolean }) {
               <label htmlFor="szp-email" className="sz-etykieta">{zapis.email}</label>
               <input id="szp-email" type="email" autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={blad?.pole === "email"} aria-describedby={blad?.pole === "email" ? "blad-email" : undefined} />
               {bladPola("email")}
-              <fieldset className="sz-wybor">
+              <fieldset className="sz-cel">
                 <legend className="sz-etykieta">{zapis.cel} <span>{zapis.opcjonalne}</span></legend>
                 <div>
                   {ZASTOSOWANIA.map((c) => (
@@ -156,7 +156,7 @@ export function Zapis({ zapisy }: { zapisy: boolean }) {
                   </li>
                 ))}
               </ol>
-              <fieldset className="sz-wybor">
+              <fieldset className="sz-cel">
                 <legend className="sz-etykieta">{zapis.sprzet} <span>{zapis.opcjonalne}</span></legend>
                 <div>
                   {SPRZET.map((h) => <button key={h.id} type="button" aria-pressed={sprzet === h.id} onClick={() => potwierdz(h.id)}>{h.nazwa}</button>)}
@@ -170,7 +170,7 @@ export function Zapis({ zapisy }: { zapisy: boolean }) {
       </div>
 
       {/* Pusta oś z białą kreską: ta sama co na początku strony. */}
-      <div ref={os} className="sz-os" aria-hidden data-rusza={widac || undefined}>
+      <div ref={os} className="sz-koniec" aria-hidden data-rusza={widac || undefined}>
         {zapisany ? (
           <span className="sz-poza sz-kciuk" style={{ backgroundImage: `url(${kciuk.src})` }} />
         ) : (
@@ -179,7 +179,7 @@ export function Zapis({ zapisy }: { zapisy: boolean }) {
             <Image src={powitanie} alt="" unoptimized className="sz-poza sz-powitanie" />
           </>
         )}
-        <span className="sz-kreska" />
+        <span className="sz-koniec-kreska" />
         <span className="sz-tor" /><span className="sz-tor" /><span className="sz-tor" />
       </div>
     </Sekcja>

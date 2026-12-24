@@ -34,11 +34,11 @@
 .szpulka .sz-etykieta span { font-weight: 400; color: var(--sz-tekst-2); }
 .szpulka .sz-formularz input[type="email"] { width: 100%; min-height: 52px; padding-inline: 16px; border-radius: var(--sz-r-przycisk); border: 1px solid var(--sz-linia); background: var(--sz-pole); color: inherit; font-size: 17px; }
 .szpulka .sz-formularz input[aria-invalid="true"] { border-color: var(--sz-olowek); outline-color: var(--sz-olowek); }
-.szpulka .sz-wybor { border: 0; padding: 0; margin: 8px 0; min-width: 0; }
-.szpulka .sz-wybor legend { margin-bottom: 8px; }
-.szpulka .sz-wybor div { display: flex; flex-wrap: wrap; gap: 8px; }
-.szpulka .sz-wybor button { min-height: 44px; padding-inline: 18px; border-radius: var(--sz-r-przycisk); background: var(--sz-pole); transition: background 140ms, color 140ms; }
-.szpulka .sz-wybor button[aria-pressed="true"] { background: var(--sz-przycisk); color: var(--sz-przycisk-tekst); }
+.szpulka .sz-cel { border: 0; padding: 0; margin: 8px 0; min-width: 0; }
+.szpulka .sz-cel legend { margin-bottom: 8px; }
+.szpulka .sz-cel div { display: flex; flex-wrap: wrap; gap: 8px; }
+.szpulka .sz-cel button { min-height: 44px; padding-inline: 18px; border-radius: var(--sz-r-przycisk); background: var(--sz-pole); transition: background 140ms, color 140ms; }
+.szpulka .sz-cel button[aria-pressed="true"] { background: var(--sz-przycisk); color: var(--sz-przycisk-tekst); }
 .szpulka .sz-zgoda { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; font-size: 14px; line-height: 20px; cursor: pointer; }
 .szpulka .sz-zgoda input { width: 22px; height: 22px; flex: none; accent-color: var(--sz-przycisk); }
 .szpulka .sz-formularz .sz-drobny a { text-decoration: underline; }
@@ -51,9 +51,9 @@
 .szpulka .sz-po-zapisie li p { color: var(--sz-tekst-2); }
 
 /* Oś: trzy puste tory na całą szerokość, biała kreska pośrodku, nad nią Szpulka. */
-.szpulka .sz-os { --rozmiar: 200px; position: relative; margin-top: 24px; padding-top: 212px; }
+.szpulka .sz-koniec { --rozmiar: 200px; position: relative; margin-top: 24px; padding-top: 212px; }
 .szpulka .sz-tor { display: block; height: 28px; margin-top: 6px; background: var(--sz-tlo-2); border-block: 1px solid var(--sz-linia); }
-.szpulka .sz-kreska { position: absolute; left: 50%; bottom: -8px; width: 2px; height: 128px; margin-left: -1px; background: #fff; }
+.szpulka .sz-koniec-kreska { position: absolute; left: 50%; bottom: -8px; width: 2px; height: 128px; margin-left: -1px; background: #fff; }
 .szpulka .sz-poza { position: absolute; bottom: 102px; left: 50%; width: auto; max-width: none; height: var(--rozmiar); transform: translateX(-50%); }
 .szpulka .sz-kula { position: absolute; bottom: 102px; left: -80px; width: 72px; height: 72px; }
 /* Kciuk: arkusz 6×6 klatek z aplikacji, 12 klatek na sekundę. */
@@ -61,8 +61,8 @@
 @keyframes sz-kciuk-x { to { background-position-x: 120%; } }
 @keyframes sz-kciuk-y { to { background-position-y: 120%; } }
 .szpulka .sz-powitanie { opacity: 0; }
-.szpulka .sz-os[data-rusza] .sz-kula { animation: sz-toczy 1.3s cubic-bezier(0.3, 0.1, 0.3, 1) forwards; }
-.szpulka .sz-os[data-rusza] .sz-powitanie { animation: sz-wstaje 0.3s 1.3s ease-out forwards; }
+.szpulka .sz-koniec[data-rusza] .sz-kula { animation: sz-toczy 1.3s cubic-bezier(0.3, 0.1, 0.3, 1) forwards; }
+.szpulka .sz-koniec[data-rusza] .sz-powitanie { animation: sz-wstaje 0.3s 1.3s ease-out forwards; }
 @keyframes sz-toczy { 0% { transform: none; opacity: 1; } 92% { opacity: 1; } 100% { transform: translateX(calc(50vw + 44px)) rotate(720deg); opacity: 0; } }
 @keyframes sz-wstaje { from { opacity: 0; transform: translateX(-50%) scale(0.6); transform-origin: bottom; } to { opacity: 1; transform: translateX(-50%) scale(1); transform-origin: bottom; } }
 
@@ -71,7 +71,7 @@
   .szpulka .sz-faq summary { font-size: 22px; }
   .szpulka .sz-schemat > div { padding: 16px; }
   .szpulka .sz-zapis { padding-bottom: 80px; }
-  .szpulka .sz-os { --rozmiar: 280px; padding-top: 292px; }
+  .szpulka .sz-koniec { --rozmiar: 280px; padding-top: 292px; }
 }
 @media (min-width: 1024px) {
   .szpulka .sz-kto { grid-template-columns: 420px minmax(0, 1fr); gap: 72px; align-items: start; }
@@ -80,5 +80,5 @@
   .szpulka .sz-faq details::details-content { transition: none; }
   .szpulka .sz-kula { display: none; }
   .szpulka .sz-kciuk { animation: none; }
-  .szpulka .sz-os .sz-powitanie { opacity: 1; }
+  .szpulka .sz-koniec .sz-powitanie { opacity: 1; }
 }
