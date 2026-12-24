@@ -1,0 +1,84 @@
+/* Sekcje 8 i 9 (część C). Kolory i pismo z app/[lang]/szpulka/szpulka.css. */
+
+/* 8: kto to robi i pytania */
+.szpulka .sz-kto { display: grid; gap: 40px; margin-top: 32px; }
+.szpulka .sz-autorka { margin: 0; max-width: 420px; }
+.szpulka .sz-autorka img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; border-radius: var(--sz-r-film); }
+.szpulka .sz-autorka figcaption { margin-top: 20px; }
+.szpulka .sz-autorka figcaption p + p { margin-top: 8px; }
+.szpulka .sz-czytajaca { display: block; width: auto; height: 160px; margin: 0 8px -2px auto; }
+.szpulka .sz-faq { border-top: 2px solid var(--sz-tekst); }
+.szpulka .sz-faq details { border-bottom: 1px solid var(--sz-linia); interpolate-size: allow-keywords; }
+.szpulka .sz-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; padding-block: 12px; cursor: pointer; list-style: none; font-size: 20px; font-weight: 600; line-height: 1.25; }
+.szpulka .sz-faq summary::-webkit-details-marker { display: none; }
+.szpulka .sz-faq summary::after { content: "+"; font-size: 28px; font-weight: 400; color: var(--sz-olowek); }
+.szpulka .sz-faq details[open] summary::after { content: "−"; }
+.szpulka .sz-faq details::details-content { height: 0; overflow: clip; transition: height 160ms ease, content-visibility 160ms allow-discrete; }
+.szpulka .sz-faq details[open]::details-content { height: auto; }
+.szpulka .sz-odpowiedz { padding-bottom: 24px; max-width: 60ch; color: var(--sz-tekst-2); }
+.szpulka .sz-schemat { display: grid; grid-template-columns: 1fr 1fr; margin-top: 20px; color: var(--sz-tekst); font-size: 14px; line-height: 20px; }
+.szpulka .sz-schemat > div { padding: 16px 12px; }
+.szpulka .sz-schemat > div:first-child { background: var(--sz-pole); border-radius: var(--sz-r-okno) 0 0 var(--sz-r-okno); }
+/* Czerwona przerywana kreska to granica: dalej tylko po zgodzie. */
+.szpulka .sz-schemat > div + div { border-left: 2px dashed var(--sz-olowek); }
+.szpulka .sz-schemat ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.szpulka .sz-wymagania { margin-top: 20px; }
+
+/* 9: zapis */
+.szpulka .sz-zapis { overflow: hidden; padding-bottom: 56px; }
+.szpulka .sz-zapis .sz-h2 { margin-inline: auto; text-align: center; }
+.szpulka .sz-zapis-srodek { display: flex; flex-direction: column; align-items: stretch; gap: 16px; max-width: 520px; margin: 32px auto 0; text-align: center; }
+.szpulka .sz-zapis-srodek > .sz-przycisk { align-self: center; }
+.szpulka .sz-formularz { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; text-align: left; }
+.szpulka .sz-etykieta { font-size: 14px; font-weight: 600; }
+.szpulka .sz-etykieta span { font-weight: 400; color: var(--sz-tekst-2); }
+.szpulka .sz-formularz input[type="email"] { width: 100%; min-height: 52px; padding-inline: 16px; border-radius: var(--sz-r-przycisk); border: 1px solid var(--sz-linia); background: var(--sz-pole); color: inherit; font-size: 17px; }
+.szpulka .sz-formularz input[aria-invalid="true"] { border-color: var(--sz-olowek); outline-color: var(--sz-olowek); }
+.szpulka .sz-wybor { border: 0; padding: 0; margin: 8px 0; min-width: 0; }
+.szpulka .sz-wybor legend { margin-bottom: 8px; }
+.szpulka .sz-wybor div { display: flex; flex-wrap: wrap; gap: 8px; }
+.szpulka .sz-wybor button { min-height: 44px; padding-inline: 18px; border-radius: var(--sz-r-przycisk); background: var(--sz-pole); transition: background 140ms, color 140ms; }
+.szpulka .sz-wybor button[aria-pressed="true"] { background: var(--sz-przycisk); color: var(--sz-przycisk-tekst); }
+.szpulka .sz-zgoda { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; font-size: 14px; line-height: 20px; cursor: pointer; }
+.szpulka .sz-zgoda input { width: 22px; height: 22px; flex: none; accent-color: var(--sz-przycisk); }
+.szpulka .sz-formularz .sz-drobny a { text-decoration: underline; }
+.szpulka .sz-przycisk:disabled { opacity: 0.5; }
+.szpulka .sz-blad { color: var(--sz-olowek); font-size: 14px; }
+.szpulka .sz-po-zapisie { text-align: left; }
+.szpulka .sz-po-zapisie ol { list-style: none; margin: 20px 0 32px; padding: 0; }
+.szpulka .sz-po-zapisie li { padding-block: 20px; border-top: 1px solid var(--sz-linia); }
+.szpulka .sz-po-zapisie h3 { font-size: 20px; font-weight: 650; margin-bottom: 6px; }
+.szpulka .sz-po-zapisie li p { color: var(--sz-tekst-2); }
+
+/* Oś: trzy puste tory na całą szerokość, biała kreska pośrodku, nad nią Szpulka. */
+.szpulka .sz-os { --rozmiar: 200px; position: relative; margin-top: 24px; padding-top: 212px; }
+.szpulka .sz-tor { display: block; height: 28px; margin-top: 6px; background: var(--sz-tlo-2); border-block: 1px solid var(--sz-linia); }
+.szpulka .sz-kreska { position: absolute; left: 50%; bottom: -8px; width: 2px; height: 128px; margin-left: -1px; background: #fff; }
+.szpulka .sz-poza { position: absolute; bottom: 102px; left: 50%; width: auto; max-width: none; height: var(--rozmiar); transform: translateX(-50%); }
+.szpulka .sz-kula { position: absolute; bottom: 102px; left: -80px; width: 72px; height: 72px; }
+/* Kciuk: arkusz 6×6 klatek z aplikacji, 12 klatek na sekundę. */
+.szpulka .sz-kciuk { width: var(--rozmiar); background-size: 600% 600%; animation: sz-kciuk-x 0.5s steps(6) infinite, sz-kciuk-y 3s steps(6) infinite; }
+@keyframes sz-kciuk-x { to { background-position-x: 120%; } }
+@keyframes sz-kciuk-y { to { background-position-y: 120%; } }
+.szpulka .sz-powitanie { opacity: 0; }
+.szpulka .sz-os[data-rusza] .sz-kula { animation: sz-toczy 1.3s cubic-bezier(0.3, 0.1, 0.3, 1) forwards; }
+.szpulka .sz-os[data-rusza] .sz-powitanie { animation: sz-wstaje 0.3s 1.3s ease-out forwards; }
+@keyframes sz-toczy { 0% { transform: none; opacity: 1; } 92% { opacity: 1; } 100% { transform: translateX(calc(50vw + 44px)) rotate(720deg); opacity: 0; } }
+@keyframes sz-wstaje { from { opacity: 0; transform: translateX(-50%) scale(0.6); transform-origin: bottom; } to { opacity: 1; transform: translateX(-50%) scale(1); transform-origin: bottom; } }
+
+@media (min-width: 768px) {
+  .szpulka .sz-kto { margin-top: 48px; }
+  .szpulka .sz-faq summary { font-size: 22px; }
+  .szpulka .sz-schemat > div { padding: 16px; }
+  .szpulka .sz-zapis { padding-bottom: 80px; }
+  .szpulka .sz-os { --rozmiar: 280px; padding-top: 292px; }
+}
+@media (min-width: 1024px) {
+  .szpulka .sz-kto { grid-template-columns: 420px minmax(0, 1fr); gap: 72px; align-items: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .szpulka .sz-faq details::details-content { transition: none; }
+  .szpulka .sz-kula { display: none; }
+  .szpulka .sz-kciuk { animation: none; }
+  .szpulka .sz-os .sz-powitanie { opacity: 1; }
+}

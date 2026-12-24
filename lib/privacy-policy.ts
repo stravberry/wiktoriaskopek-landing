@@ -22,15 +22,15 @@ export const PRIVACY_SECTIONS: { title: string; items: string[] }[] = [
       "Darmowa próba MontageFrames: e-mail, ustawienia marki (nazwa, kolory, font, styl, opcjonalnie logo, ton i odbiorcy), nagranie, które wgrywasz, i gotowa rolka próbna ze znakiem wodnym, a także treść i czas zgody na przetworzenie nagrania — żeby zmontować próbną rolkę (lit. b, a dla nagrania z Twoim wizerunkiem i głosem także Twoja zgoda, lit. a). Wgrywasz nagranie tylko z sobą albo z osobami, które się na to zgodziły. Montaż próby wykonuje program MontageFrames na komputerze administratora, a transkrypcja działa lokalnie, bez zewnętrznych usług AI.",
       "Dziennik zdarzeń sprzedaży po stronie serwera (np. kliknięcie „Kup”, rozpoczęcie płatności, zakup, etapy próby): bez plików cookies i bez identyfikatora urządzenia, a dla zalogowanych ze skrótem (hash) adresu e-mail — żeby mierzyć działanie sklepu i próby (lit. f). Zapisujemy też źródło wejścia z adresu strony (parametry utm_ i fbclid): w pamięci karty przeglądarki (sessionStorage, znika po zamknięciu karty), przy próbie i przy zamówieniu, żeby wiedzieć, z której kampanii przyszedł zakup (lit. f).",
       "Darmowy audyt Instagrama: szczegóły w sekcji 8.",
-      "Ochrona formularzy przed botami (formularz kontaktowy, zapis na darmową próbę, formularz odstąpienia, darmowy audyt Instagrama): Cloudflare Turnstile sprawdza, czy formularz wysyła człowiek. Przetwarza przy tym adres IP i techniczne cechy przeglądarki i urządzenia, a nam przekazuje tylko wynik sprawdzenia — żeby chronić formularze przed spamem i nadużyciami (lit. f). Bez tego sprawdzenia formularza nie da się wysłać.",
-      "Statystyki odwiedzin (Vercel Analytics) — tylko po Twojej zgodzie (lit. a). Marketing e-mail — tylko po osobnej zgodzie przy zamówieniu, przy zapisie na próbę albo przy audycie Instagrama (lit. a).",
+      "Ochrona formularzy przed botami (formularz kontaktowy, zapis na darmową próbę, formularz odstąpienia, darmowy audyt Instagrama, zapis na testy Szpulki): Cloudflare Turnstile sprawdza, czy formularz wysyła człowiek. Przetwarza przy tym adres IP i techniczne cechy przeglądarki i urządzenia, a nam przekazuje tylko wynik sprawdzenia — żeby chronić formularze przed spamem i nadużyciami (lit. f). Bez tego sprawdzenia formularza nie da się wysłać.",
+      "Statystyki odwiedzin (Vercel Analytics) — tylko po Twojej zgodzie (lit. a). Marketing e-mail — tylko po osobnej zgodzie przy zamówieniu, przy zapisie na próbę, przy audycie Instagrama albo przy zapisie na testy Szpulki (lit. a).",
     ],
   },
   {
     title: "3. Pliki cookies i podobne technologie",
     items: [
       "Niezbędne (bez zgody): ws_consent — zapamiętuje Twój wybór, 6 miesięcy; mf_session — logowanie do konta MontageFrames, httpOnly, 30 dni.",
-      "Niezbędne zabezpieczenie formularzy (bez zgody): Cloudflare Turnstile uruchamia się tylko na stronach z formularzem (kontakt, darmowa próba, odstąpienie, darmowy audyt Instagrama na stronie głównej) i odczytuje techniczne dane przeglądarki potrzebne do sprawdzenia, czy to nie bot. Nie służy do śledzenia ani reklam.",
+      "Niezbędne zabezpieczenie formularzy (bez zgody): Cloudflare Turnstile uruchamia się tylko na stronach z formularzem (kontakt, darmowa próba, odstąpienie, darmowy audyt Instagrama na stronie głównej, zapis na testy Szpulki) i odczytuje techniczne dane przeglądarki potrzebne do sprawdzenia, czy to nie bot. Nie służy do śledzenia ani reklam.",
       "Statystyki (po zgodzie): Vercel Analytics — zbiorcze statystyki odwiedzin bez plików cookies, dostawca Vercel Inc.",
       "Treści zewnętrzne (po zgodzie lub kliknięciu „Pokaż kalendarz”): kalendarz Cal.com, który może zapisywać własne pliki i odczytywać dane przeglądarki, dostawca Cal.com, Inc.",
       "Marketing: dziś nie używamy narzędzi reklamowych (np. Piksela Meta ani Google Ads). Jeśli je dodamy, poprosimy o zgodę ponownie.",
@@ -57,6 +57,7 @@ export const PRIVACY_SECTIONS: { title: string; items: string[] }[] = [
       "Dziennik zdarzeń sprzedaży: 14 miesięcy.",
       "Darmowy audyt Instagrama: niepotwierdzone zgłoszenia usuwamy po 7 dniach, pobrane dane profilu po 7 dniach, gotowy audyt po 30 dniach. Po 30 dniach zgłoszenie anonimizujemy (usuwamy e-mail, nazwę profilu, liczby i skrót IP), zostają tylko zbiorcze statystyki. Zgodę na porady i jej potwierdzenie przechowujemy do wypisu, a potem 5 lat jako dowód zgody.",
       "Oświadczenia o odstąpieniu: 6 lat od końca roku, w którym je złożono.",
+      "Lista testów Szpulki: szczegóły w sekcji 9.",
     ],
   },
   {
@@ -81,6 +82,16 @@ export const PRIVACY_SECTIONS: { title: string; items: string[] }[] = [
       "Po co i na jakiej podstawie: żeby przygotować audyt, o który prosisz, i wysłać go mailem (art. 6 ust. 1 lit. b RODO); żeby na końcu maila zaproponować jedną dopasowaną ofertę Wiktorii na podstawie Twoich odpowiedzi oraz chronić formularz przed nadużyciami (lit. f, uzasadniony interes). Wyniki liczymy w kodzie, a tekst audytu redaguje model AI firmy OpenAI na podstawie tych wyników, bio i podpisów rolek. Pierwsze audyty czyta i zatwierdza osobiście Wiktoria. Według warunków OpenAI dane przesyłane przez API nie służą do trenowania modeli.",
       "Porady e-mail (dobrowolne): tylko po zaznaczeniu osobnej zgody albo kliknięciu „Zapisuję się” i po potwierdzeniu adresu linkiem (lit. a). Audyt dostajesz bez względu na tę zgodę. Zgodę cofniesz w każdej chwili linkiem „Wypisz się” w każdym mailu. Zapisujemy treść i wersję zgody oraz daty udzielenia, potwierdzenia i cofnięcia.",
       "Masz prawo sprzeciwu wobec przetwarzania opartego na uzasadnionym interesie (art. 21 RODO). Jeśli ktoś zgłosił do audytu Twój profil bez Twojej wiedzy, napisz na adres z sekcji 1: usuniemy zgłoszenie i dane.",
+    ],
+  },
+  {
+    title: "9. Lista testów Szpulki",
+    items: [
+      "Jakie dane: e-mail, treść i wersja zgody, daty zapisu, potwierdzenia i wypisania, źródło wejścia z adresu strony (utm_), skrót (hash) adresu IP oraz, jeśli odpowiesz, co i na jakim sprzęcie chcesz montować.",
+      "Po co i na jakiej podstawie: żeby pisać o testach i starcie Szpulki, w tym wysyłać informacje handlowe o niej, na podstawie Twojej zgody (art. 6 ust. 1 lit. a RODO). Na podstawie uzasadnionego interesu (lit. f): skrót IP chroni formularz przed nadużyciami, odpowiedzi pomagają zaplanować testy, źródło wejścia pokazuje, skąd przychodzą zapisy, a dowód zgody pozwala wykazać, że ją mieliśmy, i bronić się przed roszczeniami. Podanie danych jest dobrowolne, ale bez e-maila nie możemy Cię zapisać.",
+      "Potwierdzenie i wypisanie: wysyłamy jeden mail z linkiem ważnym 7 dni. Bez potwierdzenia nie piszemy więcej. Zgodę wycofasz w każdej chwili linkiem w każdym mailu; nie wpływa to na zgodność z prawem wcześniejszego przetwarzania.",
+      "Jak długo: niepotwierdzone zapisy usuwamy po 7 dniach, skrót IP najpóźniej po 7 dniach. Potwierdzone dane trzymamy, aż się wypiszesz albo zamkniemy listę po starcie Szpulki. Potem usuwamy odpowiedzi i źródło wejścia, a e-mail, treść i wersję zgody oraz daty przechowujemy jeszcze 5 lat jako dowód zgody.",
+      "Masz prawo sprzeciwu wobec przetwarzania opartego na uzasadnionym interesie (art. 21 RODO). Odbiorców danych opisuje sekcja 4, a pozostałe prawa sekcja 6.",
     ],
   },
 ]
