@@ -14,7 +14,8 @@ export default function Footer({ lang = "pl" }: { lang?: Locale }) {
   const home = localeHref(lang, "/")
   if (pathname === home) return null
   // Strona produktu MontageFrames ma własne zamknięcie (app/[lang]/montageframes/layout.tsx)
-  if (pathname?.startsWith("/montageframes") || pathname?.includes("/dev/")) return null
+  // …podobnie Szpulka (app/[lang]/szpulka/layout.tsx)
+  if (pathname === "/szpulka" || pathname?.startsWith("/montageframes") || pathname?.includes("/dev/")) return null
   // Dokumenty prawne mają własną jasną stopkę (components/mf/legal-page.tsx).
   if (["/polityka-prywatnosci", "/regulamin", "/odstapienie"].includes(pathname ?? "")) return null
 

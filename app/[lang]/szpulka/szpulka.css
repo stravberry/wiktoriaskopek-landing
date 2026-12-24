@@ -1,0 +1,151 @@
+/* Szpulka: kolory, pismo i odstępy. Wszystko wewnątrz .szpulka, reszta strony bez zmian (1-design.md, pkt 5). */
+
+.szpulka {
+  --sz-tlo: #ffffff;
+  --sz-tlo-2: #f4f4f5;
+  --sz-pole: #ededef;
+  --sz-tekst: #171719;
+  --sz-tekst-2: #5f5f66;
+  --sz-olowek: #d0291c;
+  --sz-przycisk: #171719;
+  --sz-przycisk-tekst: #ffffff;
+  --sz-linia: rgba(23, 23, 25, 0.12);
+
+  /* klocki osi */
+  --sz-klip-napisy: #52411e;
+  --sz-klip-tytul: #2f5f8f;
+  --sz-klip-animacja: #6b4f96;
+  --sz-klip-dzwiek: #3f7d63;
+  --sz-klip-obraz: #3a3a3d;
+  --sz-klip-brzeg: rgba(255, 255, 255, 0.14);
+
+  /* zaokrąglenia i ruch */
+  --sz-r-przycisk: 14px;
+  --sz-r-film: 20px;
+  --sz-r-okno: 16px;
+  --sz-r-klip: 6px;
+  --sz-ruch: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --sz-cien-okna: 0 24px 64px rgba(23, 23, 25, 0.16);
+  --sz-bok: 20px;
+
+  min-height: 100dvh;
+  background: var(--sz-tlo);
+  color: var(--sz-tekst);
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.szpulka .sz-jasna { background: var(--sz-tlo); color: var(--sz-tekst); }
+.szpulka .sz-szara { background: var(--sz-tlo-2); color: var(--sz-tekst); }
+.szpulka .sz-ciemna {
+  --sz-tlo: #151516;
+  --sz-tlo-2: #1c1c1e;
+  --sz-pole: #29292b;
+  --sz-tekst: #f2f2f0;
+  --sz-tekst-2: #a5a5ab;
+  --sz-olowek: #ff5548;
+  --sz-przycisk: #f2f2f0;
+  --sz-przycisk-tekst: #171719;
+  --sz-linia: rgba(255, 255, 255, 0.14);
+  background: var(--sz-tlo);
+  color: var(--sz-tekst);
+}
+
+/* układ */
+.szpulka .sz-siatka { width: 100%; max-width: calc(1248px + 2 * var(--sz-bok)); margin-inline: auto; padding-inline: var(--sz-bok); }
+.szpulka .sz-sekcja { padding-block: 88px; scroll-margin-top: 0; }
+
+/* pismo */
+.szpulka .sz-h1, .szpulka .sz-h2 {
+  font-family: var(--sz-naglowek), -apple-system, "Segoe UI", sans-serif;
+  font-weight: 650;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.szpulka .sz-h1 { font-size: 44px; }
+.szpulka .sz-h2 { font-size: 36px; max-width: 18ch; }
+.szpulka .sz-h3 { font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+.szpulka .sz-tekst { max-width: 60ch; text-wrap: pretty; }
+.szpulka .sz-duzy { font-size: 17px; line-height: 25px; max-width: 60ch; text-wrap: pretty; }
+.szpulka .sz-drobny { font-size: 14px; line-height: 20px; color: var(--sz-tekst-2); }
+
+/* menu */
+.szpulka .sz-menu { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+.szpulka .sz-nazwa { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-family: var(--sz-naglowek), sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.szpulka .sz-menu nav { display: none; }
+.szpulka .sz-menu nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 16px; font-size: 17px; }
+.szpulka .sz-menu nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+/* przyciski */
+.szpulka .sz-przycisk {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; width: 100%; padding: 0 26px;
+  border-radius: var(--sz-r-przycisk);
+  background: var(--sz-przycisk); color: var(--sz-przycisk-tekst);
+  font-size: 17px; font-weight: 600; white-space: nowrap;
+  transition: transform 140ms ease-out, opacity 140ms ease-out;
+}
+.szpulka .sz-przycisk:hover { opacity: 0.88; }
+.szpulka .sz-przycisk:active { transform: scale(0.98); }
+.szpulka .sz-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.szpulka :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.szpulka .sz-przycisk:focus-visible { outline-color: var(--sz-tekst); }
+
+.szpulka .sz-pasek {
+  position: fixed; inset: auto 0 0; z-index: 40;
+  padding: 0 var(--sz-bok) calc(12px + env(safe-area-inset-bottom));
+  visibility: hidden; opacity: 0; transform: translateY(8px);
+  transition: opacity 140ms ease-out, transform 140ms ease-out, visibility 0s 140ms;
+}
+.szpulka .sz-pasek[data-widoczny="true"] { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+/* Pasek leży na jasnych i ciemnych sekcjach: jasna obwódka oddziela go od ciemnego tła. */
+.szpulka .sz-pasek .sz-przycisk { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28); }
+
+/* film (components/szpulka/film.tsx) */
+.szpulka .sz-film { position: relative; overflow: hidden; width: 100%; aspect-ratio: var(--sz-r-tel); border-radius: var(--sz-r-film); background: #1c1c1e; }
+.szpulka .sz-film img, .szpulka .sz-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.szpulka .sz-film video { opacity: 0; }
+.szpulka .sz-film video[data-ruszyl="true"] { opacity: 1; }
+.szpulka .sz-film-przycisk {
+  position: absolute; right: 8px; bottom: 8px;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 14px;
+  border-radius: var(--sz-r-przycisk); background: rgba(21, 21, 22, 0.78); color: #f2f2f0; font-size: 14px; font-weight: 600;
+}
+.szpulka .sz-film-przycisk svg { fill: currentColor; }
+
+/* stopka */
+.szpulka .sz-stopka { padding-block: 24px; font-size: 14px; color: var(--sz-tekst-2); border-top: 1px solid var(--sz-linia); }
+.szpulka .sz-stopka .sz-siatka { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
+.szpulka .sz-stopka a, .szpulka .sz-stopka button { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.szpulka .sz-stopka-nazwa { font-family: var(--sz-naglowek), sans-serif; font-size: 17px; font-weight: 700; color: var(--sz-tekst); }
+
+@media (min-width: 768px) {
+  .szpulka { --sz-bok: 24px; }
+  .szpulka .sz-sekcja { padding-block: 144px; }
+  .szpulka .sz-h1 { font-size: 68px; }
+  .szpulka .sz-h2 { font-size: 56px; }
+  .szpulka .sz-h3 { font-size: 32px; }
+  .szpulka .sz-duzy { font-size: 20px; line-height: 30px; }
+  .szpulka .sz-menu { height: 64px; }
+  .szpulka .sz-menu nav { display: flex; margin-right: -16px; }
+  .szpulka .sz-przycisk { width: auto; min-height: 56px; }
+  .szpulka .sz-pasek { display: none; }
+  .szpulka .sz-film { aspect-ratio: var(--sz-r); }
+  .szpulka .sz-stopka-nazwa { margin-right: auto; }
+}
+@media (min-width: 1440px) {
+  .szpulka .sz-h1 { font-size: 80px; }
+  .szpulka .sz-menu { height: 72px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .szpulka *, .szpulka *::before, .szpulka *::after { animation: none !important; transition: none !important; }
+}
+
+/* Oprawa z globals.css, która przeszkadza tylko tej stronie (przyklejone elementy i pierwszy kadr). */
+.page-transition:has(.szpulka) { animation: none; }
+html:has(.szpulka), body:has(.szpulka) { overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) { html:has(.szpulka) { scroll-behavior: auto; } }

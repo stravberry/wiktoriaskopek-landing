@@ -23,7 +23,7 @@ const REDIRECTS = {
   "/pl/montuj-bez-montazysty": "/montageframes",
   "/pl/montuj-bez-montazysty/regulamin": "/montageframes/regulamin",
 }
-const OK = ["/", "/montageframes", "/montageframes/regulamin", "/polityka-prywatnosci", "/regulamin", "/odstapienie", "/konsultacje", "/en", "/sitemap.xml", "/robots.txt", "/llms.txt"]
+const OK = ["/", "/montageframes", "/montageframes/regulamin", "/polityka-prywatnosci", "/regulamin", "/odstapienie", "/konsultacje", "/szpulka", "/en", "/sitemap.xml", "/robots.txt", "/llms.txt"]
 
 // Wszystkie usunięte podstrony w obu wariantach: jeden 301 prosto na stronę docelową (bez łańcucha), cel 200.
 const REMOVED = ["blog", "portfolio", "linki", "podcasty", "youtube", "transmisje-live", "live", "techno", "stara-strona", "old-mainpage", "formaty-eksperckie", "kursy-online"]
@@ -67,4 +67,13 @@ test("polskie strony, sitemap i llms.txt nie linkują do /pl ani do dawnego adre
     expect(body, path).not.toContain("montuj-bez-montazysty")
     expect(body, path).not.toMatch(/(?:href="|wiktoriaskopek\.pl)\/pl(?:["\/#?\s]|$)/m)
   }
+})
+
+test("Szpulka: 9 sekcji, noindex, tylko po polsku i poza mapą strony, menu i llms.txt", async ({ request }) => {
+  const html = await (await request.get("/szpulka")).text()
+  expect(html.match(/data-sekcja="/g)).toHaveLength(9)
+  expect(html).toMatch(/<meta name="robots" content="noindex, nofollow"/)
+  expect((await request.get("/en/szpulka", { maxRedirects: 0 })).status()).toBe(404)
+  for (const path of ["/", "/en", "/montageframes", "/konsultacje", "/sitemap.xml", "/robots.txt", "/llms.txt"])
+    expect((await (await request.get(path)).text()).toLowerCase(), path).not.toContain("szpulka")
 })

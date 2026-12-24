@@ -12,11 +12,12 @@ const PAGES = [
   "/odstapienie",
   "/polityka-prywatnosci",
   "/regulamin",
+  "/szpulka",
 ]
 const WIDTHS = [320, 360, 390, 430, 768, 1280]
 
 for (const path of PAGES) {
-  for (const width of WIDTHS) {
+  for (const width of path === "/szpulka" ? [...WIDTHS, 1440] : WIDTHS) {
     test(`${path} @ ${width}px`, async ({ browser }) => {
       const mobile = width < 768
       const ctx = await browser.newContext({ viewport: { width, height: 800 }, isMobile: mobile, hasTouch: mobile, locale: "pl-PL" })

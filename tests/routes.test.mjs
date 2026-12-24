@@ -10,6 +10,7 @@ test("polski w katalogu głównym: wewnętrzny rewrite na /pl", () => {
   assert.deepEqual(r("/montageframes"), { type: "rewrite", to: "/pl/montageframes" })
   assert.deepEqual(r("/montageframes/poradnik/instalacja"), { type: "rewrite", to: "/pl/montageframes/poradnik/instalacja" })
   assert.deepEqual(r("/konsultacje"), { type: "rewrite", to: "/pl/konsultacje" })
+  assert.deepEqual(r("/szpulka"), { type: "rewrite", to: "/pl/szpulka" })
 })
 
 test("stare /pl/* → 301 na adres bez /pl", () => {
