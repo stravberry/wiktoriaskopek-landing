@@ -6,9 +6,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
   return [
     { url: SITE, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE}/montuj-bez-montazysty`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE}/montageframes`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE}/konsultacje`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE}/montuj-bez-montazysty/regulamin`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${SITE}/montageframes/regulamin`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE}/polityka-prywatnosci`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
   ]
 }
