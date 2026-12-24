@@ -1,0 +1,91 @@
+/* Część B (sekcje 2–5). Kolory i odstępy ze zmiennych --sz-* w szpulka.css. Projektowane od telefonu. */
+.szpulka .sz-przelaczniki { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 32px; }
+.szpulka .sz-wybor { display: inline-flex; gap: 4px; padding: 4px; border-radius: 18px; background: var(--sz-pole); min-inline-size: 0; max-width: 100%; }
+.szpulka .sz-wybor label, .szpulka .sz-zmiany label { position: relative; cursor: pointer; }
+.szpulka .sz-wybor input, .szpulka .sz-zmiany input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.szpulka .sz-wybor span { display: flex; align-items: center; min-height: 44px; padding-inline: 18px; border-radius: var(--sz-r-przycisk); font-size: 15px; font-weight: 600; transition: background-color 140ms ease-out; }
+.szpulka .sz-wybor input:checked + span { background: var(--sz-przycisk); color: var(--sz-przycisk-tekst); }
+.szpulka .sz-wybor input:focus-visible + span, .szpulka .sz-zmiany input:focus-visible + span { outline: 2px solid var(--sz-tekst); outline-offset: 3px; }
+
+/* 2: trzy filmy w prawdziwych proporcjach */
+.szpulka .sz-trzy { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; margin-top: 32px; }
+.szpulka .sz-trzy figure { margin: 0; min-width: 0; cursor: pointer; }
+.szpulka .sz-trzy figure[data-id="rolka"] .sz-kadr { max-width: 240px; }
+.szpulka .sz-trzy figure[data-id="wakacje"] .sz-kadr { max-width: 300px; }
+.szpulka .sz-trzy figure[data-id="youtube"] .sz-kadr { margin-inline: calc(-1 * var(--sz-bok)); }
+.szpulka .sz-trzy figure[data-id="youtube"] .sz-film { border-radius: 0; }
+.szpulka .sz-trzy figcaption { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 20px; }
+.szpulka .sz-trzy figcaption p { text-wrap: pretty; }
+.szpulka .sz-dymek { padding: 12px 16px; border-radius: 16px 16px 16px 4px; background: var(--sz-tlo-2); font-size: 15px; line-height: 22px; }
+.szpulka .sz-trzy figure[data-wybrany="true"] .sz-dymek { background: var(--sz-przycisk); color: var(--sz-przycisk-tekst); }
+
+/* okno aplikacji: film o zaokrągleniu okna, na jasnym tle z cieniem */
+.szpulka .sz-okno { min-width: 0; }
+.szpulka .sz-okno .sz-film { border-radius: var(--sz-r-okno); }
+.szpulka .sz-jasna .sz-okno .sz-film { box-shadow: var(--sz-cien-okna); }
+.szpulka .sz-ciemna .sz-okno .sz-film { box-shadow: 0 0 0 1px var(--sz-linia); }
+
+/* 3: kroki, na telefonie film nad każdym */
+.szpulka .sz-kroki { position: relative; margin-top: 32px; }
+.szpulka .sz-progi { display: none; }
+.szpulka .sz-kroki ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
+.szpulka .sz-krok { display: flex; align-items: baseline; gap: 14px; width: 100%; min-height: 44px; margin-top: 16px; text-align: left; transition: color 140ms ease-out; }
+.szpulka .sz-krok span { font-family: var(--sz-naglowek), sans-serif; color: var(--sz-tekst-2); font-variant-numeric: tabular-nums; }
+.szpulka .sz-podpis { margin-top: 16px; }
+
+/* 4: siedem kadrów i panel */
+.szpulka .sz-kadry { display: flex; gap: 8px; margin-top: 32px; padding-block: 20px; overflow-x: auto; scrollbar-width: thin; }
+.szpulka .sz-kadry figure { position: relative; flex: 0 0 auto; width: 120px; height: 200px; margin: 0; }
+.szpulka .sz-kadry figure:nth-child(3n + 1) { width: 96px; }
+.szpulka .sz-kadry figure[data-wybrany="true"] { width: 156px; }
+.szpulka .sz-kadry img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--sz-r-klip); background: var(--sz-pole); }
+.szpulka .sz-kadry figure[data-wybrany="false"] img { opacity: 0.38; }
+.szpulka .sz-kadry svg { position: absolute; inset: -14px -6px; width: calc(100% + 12px); height: calc(100% + 28px); overflow: visible; pointer-events: none; }
+.szpulka .sz-kadry path { fill: none; stroke: var(--sz-olowek); stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.szpulka .sz-kadry[data-stan="czeka"] figure img { opacity: 1; }
+.szpulka .sz-kadry[data-stan="czeka"] svg { visibility: hidden; }
+.szpulka .sz-kadry[data-stan="rusza"] figure[data-wybrany="false"] img { animation: sz-przygas 140ms ease-out calc(var(--i) * 180ms + 300ms) both; }
+/* kreska o stałej grubości nie działa z dashoffset, więc kółko odsłaniamy od lewej */
+.szpulka .sz-kadry[data-stan="rusza"] svg { animation: sz-olowek 500ms ease-out 1.6s both; }
+@keyframes sz-przygas { from { opacity: 1; } }
+@keyframes sz-olowek { from { clip-path: inset(-20px 100% -20px -20px); } to { clip-path: inset(-20px -20px -20px -20px); } }
+
+.szpulka .sz-panel, .szpulka .sz-kontrola { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 32px; }
+
+/* 5: cztery przykłady */
+.szpulka .sz-zmiany { display: flex; flex-direction: column; min-inline-size: 0; }
+.szpulka .sz-zmiany span { display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid var(--sz-linia); color: var(--sz-tekst-2); font-size: 20px; font-weight: 600; transition: color 140ms ease-out; }
+.szpulka .sz-zmiany input:checked + span { color: var(--sz-tekst); border-bottom: 2px solid var(--sz-tekst); }
+.szpulka .sz-zmiany p { margin-top: 16px; }
+
+@media (min-width: 768px) {
+  .szpulka .sz-przelaczniki, .szpulka .sz-kroki, .szpulka .sz-kadry, .szpulka .sz-panel, .szpulka .sz-kontrola, .szpulka .sz-trzy { margin-top: 48px; }
+}
+@media (min-width: 1024px) {
+  /* wspólna dolna linia filmów: rzędy dzielone przez subgrid */
+  .szpulka .sz-trzy { grid-template-columns: 288fr 360fr 552fr; grid-template-rows: auto auto; gap: 0 24px; }
+  .szpulka .sz-trzy figure { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+  .szpulka .sz-trzy .sz-kadr { align-self: end; }
+  .szpulka .sz-trzy figure[data-id] .sz-kadr { max-width: none; margin-inline: 0; }
+  .szpulka .sz-trzy figure[data-id="youtube"] .sz-film { border-radius: var(--sz-r-film); }
+  .szpulka .sz-trzy figcaption { align-self: start; }
+  .szpulka .sz-trzy .sz-h3 { font-size: 24px; }
+  .szpulka .sz-kadry { gap: 14px; overflow: visible; }
+  .szpulka .sz-kadry figure, .szpulka .sz-kadry figure:nth-child(n) { flex: 1 1 0; width: auto; height: 300px; }
+  .szpulka .sz-kadry figure:nth-child(3n + 1) { flex-grow: 0.7; }
+  .szpulka .sz-kadry figure[data-wybrany="true"] { flex-grow: 1.5; width: auto; }
+  .szpulka .sz-panel { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: end; }
+  .szpulka .sz-kontrola { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: center; }
+}
+/* przyklejone okno: to samo zapytanie co PRZYKLEJONE w kroki.tsx */
+@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .szpulka .sz-kroki { height: 200vh; }
+  .szpulka .sz-progi { display: flex; flex-direction: column; position: absolute; inset: 0; pointer-events: none; }
+  .szpulka .sz-progi div { flex: 1; }
+  .szpulka .sz-kroki ol { position: sticky; top: 12vh; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: repeat(3, auto); align-content: center; gap: 8px 48px; min-height: 0; }
+  .szpulka .sz-kroki li { display: contents; }
+  .szpulka .sz-kroki .sz-okno { grid-column: 2; grid-row: 1 / 4; align-self: center; visibility: hidden; }
+  .szpulka .sz-kroki li[data-aktywny="true"] .sz-okno { visibility: visible; }
+  .szpulka .sz-krok { grid-column: 1; align-self: center; margin-top: 0; color: var(--sz-tekst-2); }
+  .szpulka .sz-krok[aria-current="step"] { color: var(--sz-tekst); }
+}

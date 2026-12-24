@@ -1,8 +1,62 @@
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+import { Film } from "../film"
 import { Sekcja } from "../sekcja"
-import { KOTWICE } from "../ustawienia"
-import { kroki } from "./teksty"
+import { KOTWICE, MATERIAL_PRZYKLADOWY } from "../ustawienia"
+import { useMedia } from "./media"
+import { PRZYKLADOWE, kroki as t } from "./teksty"
+import "./pokaz.css"
+
+// To samo zapytanie co w pokaz.css: tylko wtedy okno jest przyklejone obok kroków.
+const PRZYKLEJONE = "(min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)"
 
 /** Sekcja 3: jak działa (część B). */
 export function Kroki() {
-  return <Sekcja id={KOTWICE.kroki} scena="ciemna" naglowek={kroki.naglowek} />
+  const [krok, setKrok] = useState(0)
+  const przyklejone = useMedia(PRZYKLEJONE)
+  const progi = useRef<(HTMLDivElement | null)[]>([])
+
+  useEffect(() => {
+    if (!przyklejone) return
+    const o = new IntersectionObserver(
+      (wpisy) => wpisy.forEach((w) => w.isIntersecting && setKrok(Number((w.target as HTMLElement).dataset.krok))),
+      { rootMargin: "-50% 0px -50% 0px" },
+    )
+    progi.current.forEach((p) => p && o.observe(p))
+    return () => o.disconnect()
+  }, [przyklejone])
+
+  return (
+    <Sekcja id={KOTWICE.kroki} scena="ciemna" naglowek={t.naglowek}>
+      <div className="sz-kroki">
+        <div className="sz-progi" aria-hidden="true">
+          {t.lista.map((k, i) => <div key={k.plik} data-krok={i} ref={(el) => void (progi.current[i] = el)} />)}
+        </div>
+        <ol>
+          {t.lista.map((k, i) => (
+            <li key={k.plik} data-aktywny={krok === i}>
+              <div className="sz-okno">
+                <Film plik={k.plik} proporcje="16/10" proporcjeTel="4/5" opis={k.opis} aktywny={!przyklejone || krok === i} />
+              </div>
+              <button
+                type="button"
+                className="sz-krok sz-h3"
+                aria-current={krok === i ? "step" : undefined}
+                style={{ gridRow: i + 1 }}
+                onClick={() => {
+                  setKrok(i)
+                  if (przyklejone) progi.current[i]?.scrollIntoView({ block: "center" })
+                }}
+              >
+                <span>{i + 1}</span>
+                {k.tytul}
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+      {PRZYKLADOWE && <p className="sz-drobny sz-podpis">{MATERIAL_PRZYKLADOWY}</p>}
+    </Sekcja>
+  )
 }
