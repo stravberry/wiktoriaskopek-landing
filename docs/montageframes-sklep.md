@@ -1,6 +1,6 @@
 # Sklep MontageFrames: jak działa i jak uruchomić
 
-Landing: `/pl/montuj-bez-montazysty`. Sprzedaż tylko po polsku, tylko tryb testowy Stripe, dopóki Wiktoria nie zatwierdzi produkcji.
+Landing: `/montageframes`. Sprzedaż tylko po polsku, tylko tryb testowy Stripe, dopóki Wiktoria nie zatwierdzi produkcji.
 
 ## Ścieżka zakupu
 

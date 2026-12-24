@@ -15,7 +15,7 @@ export default function SubpageNav({ lang }: SubpageNavProps) {
 
   const navItems = [
     { href: localeHref(lang, "/"), label: "HOME" },
-    { href: "/montuj-bez-montazysty", label: "MONTAGEFRAMES" },
+    { href: "/montageframes", label: "MONTAGEFRAMES" },
     { href: localeHref(lang, "/konsultacje"), label: isEnglish ? "CONSULTING" : "KONSULTACJE" },
   ]
 

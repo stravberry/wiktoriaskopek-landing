@@ -1,5 +1,5 @@
 // SZKIC regulaminu sprzedaży MontageFrames (25.11.2026). Nie jest poradą prawną; do przeglądu przed startem sprzedaży.
-// Jedno źródło dla strony /montuj-bez-montazysty/regulamin i załącznika w mailu (trwały nośnik).
+// Jedno źródło dla strony /montageframes/regulamin i załącznika w mailu (trwały nośnik).
 // Zmiana treści = nowa wartość MF_TERMS_VERSION w config.ts.
 import { MF_PRODUCTS, MF_REQUIREMENTS, MF_TERMS_VERSION, MF_TEXT, SELLER } from "./config.ts"
 

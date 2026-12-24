@@ -7,7 +7,7 @@ import { nobr } from "@/lib/typo"
 export const metadata: Metadata = {
   title: "Regulamin sprzedaży MontageFrames | Wiktoria Skopek",
   description: "Regulamin sprzedaży programu MontageFrames i konsultacji 1:1: zamówienie, płatność, dostawa, odstąpienie od umowy, reklamacje i gwarancja działania.",
-  alternates: { canonical: "https://www.wiktoriaskopek.pl/montuj-bez-montazysty/regulamin" },
+  alternates: { canonical: "https://www.wiktoriaskopek.pl/montageframes/regulamin" },
 }
 
 // Kotwica #proba (§14, darmowa próba) jest używana w linkach z próby.

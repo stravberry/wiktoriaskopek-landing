@@ -12,15 +12,20 @@ export const REMOVED_ROUTES: Record<string, string> = {
   youtube: "/",
   "transmisje-live": "/",
   live: "/", // skrót, pod którym bywała podstrona z transmisjami
-  kursy: "/montuj-bez-montazysty",
+  kursy: "/montageframes",
   podcast: "/",
   kontakt: "/",
   techno: "/",
   "stara-strona": "/",
   "old-mainpage": "/",
   "formaty-eksperckie": "/konsultacje",
-  "kursy-online": "/montuj-bez-montazysty",
-  proba: "/montuj-bez-montazysty/proba", // krótki adres do bio i reklam
+  "kursy-online": "/montageframes",
+  proba: "/montageframes/proba", // krótki adres do bio i reklam
+}
+
+/** Sekcje przeniesione pod nowy adres razem z podstronami (24.12): stare linki z maili, reklam i wyszukiwarki dalej działają. */
+export const MOVED_SECTIONS: Record<string, string> = {
+  "montuj-bez-montazysty": "montageframes",
 }
 
 const PASS = /^\/(?:api|_next|admin|images)(?:\/|$)/
@@ -32,6 +37,8 @@ export function resolveRoute(pathname: string): RouteDecision {
   const rest = lang ? parts.slice(1) : parts
   const removed = rest[0] ? REMOVED_ROUTES[rest[0]] : undefined
   if (removed) return { type: "redirect", to: lang === "en" && removed === "/" ? "/en" : removed }
+  const moved = lang !== "en" && rest[0] ? MOVED_SECTIONS[rest[0]] : undefined
+  if (moved) return { type: "redirect", to: "/" + [moved, ...rest.slice(1)].join("/") }
   if (lang === "pl") return { type: "redirect", to: "/" + rest.join("/") }
   if (lang === "en") return { type: "next" }
   return { type: "rewrite", to: "/pl" + (parts.length ? "/" + parts.join("/") : "") }

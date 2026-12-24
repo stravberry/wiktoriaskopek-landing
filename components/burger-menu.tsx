@@ -24,7 +24,7 @@ export default function BurgerMenu({ lang, variant = "main" }: BurgerMenuProps) 
 
   const navItems = [
     { href: localeHref(lang, "/"), label: isEnglish ? "HOME" : "START" },
-    { href: "/montuj-bez-montazysty", label: "MONTAGEFRAMES" },
+    { href: "/montageframes", label: "MONTAGEFRAMES" },
     { href: localeHref(lang, "/konsultacje"), label: isEnglish ? "CONSULTING" : "KONSULTACJE" },
   ]
 

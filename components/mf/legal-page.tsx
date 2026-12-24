@@ -66,7 +66,7 @@ export function LegalPage({ eyebrow, title, updated, toc, children, bare = false
       <header className="mf-wrap flex items-center justify-between gap-4 pt-5 md:pt-8">
         <Link href="/" className="inline-flex min-h-11 items-center text-[17px] font-bold tracking-[-0.01em]">Wiktoria Skopek</Link>
         <nav className="flex items-center gap-1 text-[15px] font-semibold">
-          <Link href="/montuj-bez-montazysty" className="inline-flex min-h-11 items-center rounded-full px-4 hover:bg-[var(--h-surface)]">MontageFrames</Link>
+          <Link href="/montageframes" className="inline-flex min-h-11 items-center rounded-full px-4 hover:bg-[var(--h-surface)]">MontageFrames</Link>
           <Link href="/konsultacje" className="hidden min-h-11 items-center rounded-full px-4 hover:bg-[var(--h-surface)] sm:inline-flex">Konsultacje</Link>
         </nav>
       </header>
@@ -79,7 +79,7 @@ export function LegalPage({ eyebrow, title, updated, toc, children, bare = false
           <ul className="flex flex-wrap gap-x-5 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:underline [&_button]:min-h-11">
             <li><Link href="/polityka-prywatnosci">Polityka prywatności</Link></li>
             <li><Link href="/regulamin">Regulamin strony</Link></li>
-            <li><Link href="/montuj-bez-montazysty/regulamin">Regulamin sprzedaży</Link></li>
+            <li><Link href="/montageframes/regulamin">Regulamin sprzedaży</Link></li>
             <li><Link href="/odstapienie">Odstąp od umowy</Link></li>
             <li><CookieSettingsLink /></li>
           </ul>

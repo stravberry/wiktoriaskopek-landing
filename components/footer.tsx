@@ -13,8 +13,8 @@ export default function Footer({ lang = "pl" }: { lang?: Locale }) {
   const pathname = usePathname()?.replace(/^\/pl(?=\/|$)/, "") || "/"
   const home = localeHref(lang, "/")
   if (pathname === home) return null
-  // Strona produktu MontageFrames ma własne zamknięcie (app/[lang]/montuj-bez-montazysty/layout.tsx)
-  if (pathname?.startsWith("/montuj-bez-montazysty") || pathname?.includes("/dev/")) return null
+  // Strona produktu MontageFrames ma własne zamknięcie (app/[lang]/montageframes/layout.tsx)
+  if (pathname?.startsWith("/montageframes") || pathname?.includes("/dev/")) return null
   // Dokumenty prawne mają własną jasną stopkę (components/mf/legal-page.tsx).
   if (["/polityka-prywatnosci", "/regulamin", "/odstapienie"].includes(pathname ?? "")) return null
 
@@ -23,7 +23,7 @@ export default function Footer({ lang = "pl" }: { lang?: Locale }) {
   const navLinks = [
     { name: "Strona główna", href: home },
     { name: "Konsultacje", href: localeHref(lang, "/konsultacje") },
-    { name: "MontageFrames: montuj bez montażysty", href: "/montuj-bez-montazysty" },
+    { name: "MontageFrames: montuj bez montażysty", href: "/montageframes" },
     { name: "Studio (podcastkatowice.pl)", href: "https://podcastkatowice.pl", external: true },
     { name: "Kontakt", href: `${home}#rezerwacja` },
   ]
@@ -135,7 +135,7 @@ export default function Footer({ lang = "pl" }: { lang?: Locale }) {
               >
                 Regulamin
               </Link>
-              <Link href="/montuj-bez-montazysty/regulamin" className="flex min-h-11 items-center font-sans text-[10px] uppercase tracking-widest text-white/20 hover:text-white transition-colors duration-500 font-bold">
+              <Link href="/montageframes/regulamin" className="flex min-h-11 items-center font-sans text-[10px] uppercase tracking-widest text-white/20 hover:text-white transition-colors duration-500 font-bold">
                 Regulamin sprzedaży MontageFrames
               </Link>
               <Link href="/odstapienie" className="flex min-h-11 items-center font-sans text-[10px] uppercase tracking-widest text-white/20 hover:text-white transition-colors duration-500 font-bold">
