@@ -51,7 +51,10 @@ test.describe("sekcja „co jeszcze potrafi” (7)", () => {
   test("Czysty głos: przełącznik Przed / Po", async ({ page }) => {
     await page.goto("/szpulka")
     const sekcja = page.locator("#reszta")
+    const film = sekcja.locator(".sz-d-glos video")
+    await expect(film).toHaveJSProperty("muted", true)
     await sekcja.getByRole("button", { name: "Po", exact: true }).click()
+    await expect(film).toHaveJSProperty("muted", false)
     await expect(sekcja.getByRole("button", { name: "Po", exact: true })).toHaveAttribute("aria-pressed", "true")
     await expect(sekcja.locator(".sz-d-glos video")).toHaveAttribute("aria-label", /po oczyszczeniu/)
   })
@@ -68,3 +71,18 @@ for (const szer of SZEROKOSCI) {
     expect(szerokosc.dok).toBeLessThanOrEqual(szerokosc.okno)
   })
 }
+
+// Formularz jest tylko przy włączonych zapisach (SZPULKA_ZAPISY_ENABLED=true przy budowaniu). Wysyłkę udaje test, nic nie trafia do bazy.
+test("wybór „YouTube” z sekcji 2 trafia do formularza i do wysyłki", async ({ page }) => {
+  await page.goto("/szpulka")
+  test.skip((await page.locator('#zapis input[type="email"]').count()) === 0, "zapisy wyłączone")
+  let wyslane = null
+  await page.route("**/api/szpulka/zapis", (r) => { wyslane = r.request().postDataJSON(); return r.fulfill({ json: { ok: true } }) })
+  await page.getByRole("button", { name: "Odrzucam wszystkie" }).click()
+  await page.locator("#co-zrobisz").getByText("YouTube", { exact: true }).click()
+  await expect(page.locator("#zapis").getByRole("button", { name: "YouTube" })).toHaveAttribute("aria-pressed", "true")
+  await page.locator('#zapis input[type="email"]').fill("test@example.com")
+  await page.locator('#zapis input[type="checkbox"]').check()
+  await page.locator('#zapis button[type="submit"]').click()
+  await expect.poll(() => wyslane?.cel).toBe("youtube")
+})

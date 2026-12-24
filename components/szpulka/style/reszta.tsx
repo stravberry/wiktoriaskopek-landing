@@ -22,6 +22,9 @@ function Kafel({ klasa, tytul, podpis, children }: { klasa: string; tytul: strin
 /** Sekcja 7: kafle. Film pilnuje limitu dwóch grających naraz; „Czysty głos” pokazuje przed/po. */
 export function Reszta() {
   const [glos, setGlos] = useState<"przed" | "po">("przed")
+  // Dźwięk dopiero po kliknięciu „Przed” albo „Po”: wcześniej film gra wyciszony.
+  const [dzwiek, setDzwiek] = useState(false)
+  const posluchaj = (co: "przed" | "po") => { setGlos(co); setDzwiek(true) }
   const [wszystkie, setWszystkie] = useState(false)
 
   return (
@@ -38,10 +41,10 @@ export function Reszta() {
         <Kafel klasa="sz-d-sredni" tytul={K.czystyGlos.tytul} podpis={K.czystyGlos.podpis}>
           <div className="sz-d-glos" role="group" aria-label="Porównanie: przed i po">
             <div className="sz-d-glos-przelacznik">
-              <button type="button" aria-pressed={glos === "przed"} onClick={() => setGlos("przed")}>{reszta.przyciskCzystyGlos.przed}</button>
-              <button type="button" aria-pressed={glos === "po"} onClick={() => setGlos("po")}>{reszta.przyciskCzystyGlos.po}</button>
+              <button type="button" aria-pressed={glos === "przed"} onClick={() => posluchaj("przed")}>{reszta.przyciskCzystyGlos.przed}</button>
+              <button type="button" aria-pressed={glos === "po"} onClick={() => posluchaj("po")}>{reszta.przyciskCzystyGlos.po}</button>
             </div>
-            <Film key={glos} plik={glos === "przed" ? "/szpulka/style/glos-przed" : "/szpulka/style/glos-po"} proporcje="16/10" opis={`Czysty głos, ${glos === "przed" ? "przed" : "po"} oczyszczeniu`} petla przycisk />
+            <Film key={glos} plik={glos === "przed" ? "/szpulka/style/glos-przed" : "/szpulka/style/glos-po"} proporcje="16/10" opis={`Czysty głos, ${glos === "przed" ? "przed" : "po"} oczyszczeniu`} dzwiek={dzwiek} petla przycisk />
           </div>
           <p className="sz-d-uwaga">{reszta.uwagaCzystyGlos}</p>
         </Kafel>
