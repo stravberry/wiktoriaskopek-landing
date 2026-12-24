@@ -15,5 +15,5 @@ test("sitemap: bez /pl, bez kopii /en i bez strony próby (noindex)", () => {
   const urls = sitemap().map((u) => u.url)
   assert.ok(urls.every((u) => !u.includes("/en") && !u.includes("/pl")), "brak /en i /pl")
   assert.ok(!urls.some((u) => u.endsWith("/proba")), "brak /proba")
-  assert.ok(urls.includes("https://www.wiktoriaskopek.pl/montuj-bez-montazysty"))
+  assert.ok(urls.includes("https://www.wiktoriaskopek.pl/montageframes"))
 })

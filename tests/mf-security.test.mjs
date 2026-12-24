@@ -14,7 +14,7 @@ test("S1: sesję konta ustawia tylko link z maila (/api/mf/auth), nie strona po 
   assert.deepEqual(setters, ["app/api/mf/auth/route.ts"])
   const po = readFileSync("app/api/mf/po-zakupie/route.ts", "utf8")
   assert.ok(!/cookies\.set|SESSION_COOKIE|stripe\(/.test(po), "po-zakupie nie może logować")
-  const thanks = readFileSync("app/[lang]/montuj-bez-montazysty/dziekujemy/page.tsx", "utf8")
+  const thanks = readFileSync("app/[lang]/montageframes/dziekujemy/page.tsx", "utf8")
   assert.ok(!thanks.includes("/api/mf/po-zakupie"), "brak przycisku logowania po płatności")
 })
 

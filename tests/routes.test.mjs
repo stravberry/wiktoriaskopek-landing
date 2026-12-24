@@ -1,21 +1,21 @@
 // node --test: trasy po porządkach (27.11): polski w katalogu głównym, /pl/* → 301, usunięte podstrony → 301, /en zostaje.
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { resolveRoute } from "../lib/routes.ts"
+import { REMOVED_ROUTES, resolveRoute } from "../lib/routes.ts"
 
 const r = (p) => resolveRoute(p)
 
 test("polski w katalogu głównym: wewnętrzny rewrite na /pl", () => {
   assert.deepEqual(r("/"), { type: "rewrite", to: "/pl" })
-  assert.deepEqual(r("/montuj-bez-montazysty"), { type: "rewrite", to: "/pl/montuj-bez-montazysty" })
-  assert.deepEqual(r("/montuj-bez-montazysty/poradnik/instalacja"), { type: "rewrite", to: "/pl/montuj-bez-montazysty/poradnik/instalacja" })
+  assert.deepEqual(r("/montageframes"), { type: "rewrite", to: "/pl/montageframes" })
+  assert.deepEqual(r("/montageframes/poradnik/instalacja"), { type: "rewrite", to: "/pl/montageframes/poradnik/instalacja" })
   assert.deepEqual(r("/konsultacje"), { type: "rewrite", to: "/pl/konsultacje" })
 })
 
 test("stare /pl/* → 301 na adres bez /pl", () => {
   assert.deepEqual(r("/pl"), { type: "redirect", to: "/" })
   assert.deepEqual(r("/pl/"), { type: "redirect", to: "/" })
-  assert.deepEqual(r("/pl/montuj-bez-montazysty/proba"), { type: "redirect", to: "/montuj-bez-montazysty/proba" })
+  assert.deepEqual(r("/pl/montageframes/proba"), { type: "redirect", to: "/montageframes/proba" })
   assert.deepEqual(r("/pl/polityka-prywatnosci"), { type: "redirect", to: "/polityka-prywatnosci" })
 })
 
@@ -24,9 +24,9 @@ test("usunięte podstrony → 301 na najbliższą sensowną stronę (z /pl, /en 
     assert.deepEqual(r(p), { type: "redirect", to: "/" }, p)
   assert.deepEqual(r("/en/portfolio"), { type: "redirect", to: "/en" })
   assert.deepEqual(r("/pl/formaty-eksperckie"), { type: "redirect", to: "/konsultacje" })
-  assert.deepEqual(r("/kursy-online"), { type: "redirect", to: "/montuj-bez-montazysty" })
-  assert.deepEqual(r("/proba"), { type: "redirect", to: "/montuj-bez-montazysty/proba" })
-  assert.deepEqual(r("/pl/proba"), { type: "redirect", to: "/montuj-bez-montazysty/proba" })
+  assert.deepEqual(r("/kursy-online"), { type: "redirect", to: "/montageframes" })
+  assert.deepEqual(r("/proba"), { type: "redirect", to: "/montageframes/proba" })
+  assert.deepEqual(r("/pl/proba"), { type: "redirect", to: "/montageframes/proba" })
 })
 
 test("/en, /api, /admin i pliki przechodzą bez zmian", () => {
@@ -41,4 +41,23 @@ test("każda usunięta podstrona: bez prefiksu, z /pl i głębiej → jeden 301 
     assert.equal(resolveRoute(target).type, "rewrite", `cel ${target} jest stroną (nie kolejne przekierowanie)`)
   }
   assert.deepEqual(r("/pl/live"), { type: "redirect", to: "/" })
+})
+
+test("dawny adres produktu → 301 jednym skokiem na /montageframes, razem z podstronami", () => {
+  for (const pre of ["", "/pl"]) {
+    assert.deepEqual(r(`${pre}/montuj-bez-montazysty`), { type: "redirect", to: "/montageframes" })
+    for (const sub of ["konto", "poradnik", "poradnik/instalacja", "proba", "regulamin", "dziekujemy"])
+      assert.deepEqual(r(`${pre}/montuj-bez-montazysty/${sub}`), { type: "redirect", to: `/montageframes/${sub}` }, `${pre} ${sub}`)
+  }
+  assert.deepEqual(r("/pl/montageframes"), { type: "redirect", to: "/montageframes" })
+  assert.deepEqual(r("/kursy"), { type: "redirect", to: "/montageframes" })
+  // /en bez zmian: produkt jest tylko po polsku
+  assert.deepEqual(r("/en/montuj-bez-montazysty"), { type: "next" })
+})
+
+test("żaden cel przekierowania nie zawiera /pl ani dawnego adresu", () => {
+  for (const to of Object.values(REMOVED_ROUTES)) {
+    assert.doesNotMatch(to, /^\/pl(\/|$)|montuj-bez-montazysty/)
+    assert.equal(r(to).type, "rewrite", to) // cel jest stroną, nie kolejnym przekierowaniem
+  }
 })
