@@ -188,7 +188,7 @@ export default function ConfirmationEmail({ name }: ConfirmationEmailProps) {
 
             {/* CTA Button */}
             <Section style={{ textAlign: "center" as const, paddingTop: "24px" }}>
-              <Link href="https://wiktoriaskopek.pl/pl#qualification" style={ctaButtonStyle}>
+              <Link href="https://wiktoriaskopek.pl/#rezerwacja" style={ctaButtonStyle}>
                 UMÓW BEZPŁATNĄ KONSULTACJĘ →
               </Link>
             </Section>
