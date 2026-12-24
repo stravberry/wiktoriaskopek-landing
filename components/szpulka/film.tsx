@@ -61,6 +61,8 @@ export type FilmProps = {
   petla?: boolean
   /** Przycisk „Zatrzymaj / Odtwórz” na filmie. Wymagany przy pętli dłuższej niż 5 s, chyba że sekcja ma własny. */
   przycisk?: boolean
+  /** Dźwięk: tylko po kliknięciu (np. „Czysty głos”), inaczej przeglądarka nie puści filmu. Domyślnie wyciszony. */
+  dzwiek?: boolean
   /** Pierwszy ekran: okładka ładuje się od razu. */
   pierwszy?: boolean
   onCzas?: (s: number) => void
@@ -70,7 +72,7 @@ export type FilmProps = {
   ref?: Ref<FilmUchwyt>
 }
 
-export function Film({ plik, plikTel, proporcje, proporcjeTel, opis, aktywny = true, petla = true, przycisk = true, pierwszy = false, onCzas, onKoniec, onStan, className = "", ref }: FilmProps) {
+export function Film({ plik, plikTel, proporcje, proporcjeTel, opis, aktywny = true, petla = true, przycisk = true, dzwiek = false, pierwszy = false, onCzas, onKoniec, onStan, className = "", ref }: FilmProps) {
   const video = useRef<HTMLVideoElement>(null)
   const wpis = useRef<Wpis | null>(null)
   const bezRuchu = useBezRuchu()
@@ -153,7 +155,7 @@ export function Film({ plik, plikTel, proporcje, proporcjeTel, opis, aktywny = t
       <video
         ref={video}
         src={zrodlo}
-        muted
+        muted={!dzwiek}
         loop={petla}
         playsInline
         disablePictureInPicture
