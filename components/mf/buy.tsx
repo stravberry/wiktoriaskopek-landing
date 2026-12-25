@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { EMAIL_WORD, nobr } from "@/lib/typo"
 import { ArrowDown, ArrowRight, Loader2, X } from "lucide-react"
-import { MF_BASE_PATH, MF_PRODUCTS, MF_TEXT, type MfProductId } from "@/lib/mf/config"
+import { MF_BASE_PATH, MF_PRODUCTS, MF_TEXT, SELLER, type MfProductId } from "@/lib/mf/config"
 import { hasAnalyticsConsent, trackEvent, useConsent } from "@/components/consent/consent-provider"
 import { captureUtm, getUtm, utmForEvents } from "@/lib/mf/utm-client"
 import type { ClientEvent } from "@/lib/mf/events"
@@ -204,6 +204,7 @@ function WaitlistForm() {
       <input id="mf-lista-email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)}
         className="mt-1 min-h-12 w-full rounded-2xl bg-[var(--h-bg)] px-4 text-[17px] outline-none focus:outline-2 focus:outline-[var(--h-accent)]" />
       <div className="mt-4"><Consent checked={consent} set={setConsent} required>{MF_TEXT.marketing}</Consent></div>
+      <p className="mt-2 pl-9 text-[14px] leading-[1.45] text-[var(--h-ink-2)]">Administrator: {SELLER.name}. Szczegóły: <Link className="underline" href="/polityka-prywatnosci" target="_blank">Polityka prywatności</Link>.</p>
       {error && <p role="alert" className="mt-4 rounded-2xl bg-[var(--h-accent)]/15 p-4 text-[15px] font-semibold">{error}</p>}
       <button type="submit" disabled={busy} className="mt-4 flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-[var(--h-accent)] px-7 text-[17px] font-bold text-[#111111] disabled:opacity-60">
         {busy ? <Loader2 className="size-5 animate-spin" /> : null}Dajcie znać, gdy ruszy

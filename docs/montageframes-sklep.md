@@ -48,4 +48,12 @@ stripe listen --forward-to localhost:3000/api/stripe/webhook \
   --events checkout.session.completed,checkout.session.async_payment_succeeded,charge.refunded,charge.dispute.created
 ```
 
+Lista oczekujących (`mf_waitlist`), wypis i czyszczenie. Kolejność przy publikacji, każdy krok na produkcji za zgodą Wiktorii:
+
+1. `20261226000100_mf_lista_wypis.sql`: data cofnięcia zgody i codzienne czyszczenie. Obecna strona działa po nim bez zmian. Sprawdź, czy w `cron.job` jest `mf-lista-retencja`.
+2. Publikacja kodu.
+3. `20261226000200_mf_lista_ponowny_zapis.sql`: ponowny zapis po cofnięciu zgody. Dopiero po publikacji, bo starszy kod zapisu zwraca po nim błąd. Dlatego `pnpm db:migrate`, który uruchamia wszystkie pliki naraz, puszczaj na produkcji dopiero po publikacji.
+
+Link wypisu tworzy `linkWypisu()` z `lib/mf/lista.ts`. Musi być w każdym mailu do tej listy (dziś strona takich maili nie wysyła). Zmiana `MF_SECRET` unieważnia wysłane linki.
+
 Stripe: webhook na `https://<domena>/api/stripe/webhook` z 4 zdarzeniami powyżej. W Resend wyłącz śledzenie otwarć i kliknięć dla domeny nadawcy.

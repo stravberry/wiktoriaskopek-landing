@@ -111,6 +111,8 @@ for (const zgoda of [false, true]) {
     await page.goto(ADRES)
     await (zgoda ? przyjmij : odrzuc)(page)
     const f = page.locator("form", { has: page.locator("#mf-lista-email") }).first()
+    await expect(f.getByText("Administrator: Wiktoria Skopek.")).toBeVisible()
+    await expect(f.getByRole("link", { name: "Polityka prywatności" })).toHaveAttribute("href", "/polityka-prywatnosci")
     await f.locator("#mf-lista-email").fill("test@example.com")
     await f.getByRole("checkbox").check()
     await f.getByRole("button", { name: "Dajcie znać, gdy ruszy" }).click()
@@ -151,3 +153,14 @@ for (const zgoda of [false, true]) {
     expect(await pamiec(page)).toEqual({})
   })
 }
+
+test("wypis z listy: pytanie z przyciskiem, zły link i wynik", async ({ page }) => {
+  await page.goto("/lista/wypis?t=1.zly")
+  await expect(page.getByRole("heading", { name: "Wypisać Cię z listy?" })).toBeVisible()
+  await expect(page.locator("form[action='/api/mf/lista/wypis'] input[name=t]")).toHaveValue("1.zly")
+  await expect(page.locator("meta[name=robots]")).toHaveAttribute("content", /noindex/)
+  for (const [adres, tytul] of [["/lista/wypis", "Ten link nie działa"], ["/lista/wypis?s=ok", "Wypisano z listy"], ["/lista/wypis?s=limit", "Za dużo prób naraz"], ["/lista/wypis?s=blad", "Nie udało się wypisać"]]) {
+    await page.goto(adres)
+    await expect(page.getByRole("heading", { name: tytul })).toBeVisible()
+  }
+})

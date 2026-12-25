@@ -44,7 +44,8 @@ export const MF_TERMS_VERSION = "regulamin-mf-2026-11-26-2"
 // 25.12: dodana lista testów Szpulki i zdarzenia na jej stronie; poprzednia treść: wersja polityka-2026-11-27-4 w historii repo (commit db171a2).
 // 11-26-3: Cloudflare Turnstile (ochrona formularzy przed botami, szkic 26.11). 11-27-4: darmowy audyt Instagrama i porady (27.11).
 // -2: własny dziennik zdarzeń w sklepie (wejścia, kliknięcia, źródło) i na stronie Szpulki tylko po zgodzie na statystyki, sekcje 2–5; poprzednia treść: wersja polityka-2026-12-25-1 w historii repo (commit efd6613).
-export const POLICY_VERSION = "polityka-2026-12-25-2"
+// 26.12: lista oczekujących w sklepie, sekcje 2 i 5; poprzednia treść: wersja polityka-2026-12-25-2 w historii repo (commit 288dd64). Datę ustawić na dzień publikacji.
+export const POLICY_VERSION = "polityka-2026-12-26-1"
 // 26.11: krótszy, niski baner (audyt Ecom P1.1); poprzednia treść: wersja baner-2026-11-25 w historii repo.
 // 25.12: statystyki obejmują też własny dziennik zdarzeń w sklepie i na stronie Szpulki, więc pytamy wszystkich ponownie; poprzednia treść: wersja baner-2026-11-26 w historii repo (commit efd6613).
 export const BANNER_VERSION = "baner-2026-12-25"

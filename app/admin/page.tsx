@@ -14,7 +14,7 @@ export default async function AdminHome() {
   const [t] = await db`select count(*)::int as all, count(*) filter (where created_at > now() - interval '7 days')::int as week,
               count(*) filter (where status = 'done')::int as ok
        from mf_trials`
-  const [w] = await db`select count(*)::int as all, count(*) filter (where marketing_consent)::int as consent from mf_waitlist`
+  const [w] = await db`select count(*)::int as all, count(*) filter (where marketing_consent)::int as consent from mf_waitlist where withdrawn_at is null`
   const [f] = await db`select coalesce(sum(views), 0)::int as views, coalesce(sum(buy_clicks), 0)::int as buy, coalesce(sum(trial_clicks), 0)::int as trial
        from mf_funnel_weekly where week > now() - interval '28 days'`
   const recent = await db`select email, product, amount_total, status, created_at from mf_orders order by created_at desc limit 6`

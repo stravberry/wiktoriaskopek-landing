@@ -18,7 +18,7 @@ export default async function Crm({ searchParams }: { searchParams: Promise<{ q?
     with src as (
       select lower(email) as email, 'zakup' as source, created_at, coalesce(amount_total, 0) as amount, status = 'delivered' and session_id not like 'cs_test_%' as paid from mf_orders
       union all select lower(email), 'proba', created_at, 0, false from mf_trials
-      union all select lower(email), 'zapis', created_at, 0, false from mf_waitlist
+      union all select lower(email), 'zapis', created_at, 0, false from mf_waitlist where withdrawn_at is null
     )
     select email, array_agg(distinct source) as sources, min(created_at) as first_seen, max(created_at) as last_seen,
            count(*) filter (where source = 'zakup' and paid)::int as orders,
