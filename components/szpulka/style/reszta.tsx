@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react"
 import { Sekcja } from "../sekcja"
 import { Film } from "../film"
-import { reszta } from "./teksty"
+import { reszta, style } from "./teksty"
 
 const K = reszta.kafle
 
@@ -24,7 +24,7 @@ export function Reszta() {
   const [glos, setGlos] = useState<"przed" | "po">("przed")
   // Dźwięk dopiero po kliknięciu „Przed” albo „Po”: wcześniej film gra wyciszony.
   const [dzwiek, setDzwiek] = useState(false)
-  const posluchaj = (co: "przed" | "po") => { setGlos(co); setDzwiek(true) }
+  const posluchaj = (co: "przed" | "po") => { setGlos(co); setDzwiek(reszta.czystyGlosGra) }
   const [wszystkie, setWszystkie] = useState(false)
 
   return (
@@ -35,7 +35,7 @@ export function Reszta() {
         </Kafel>
 
         <Kafel klasa="sz-d-sredni" tytul={K.wielkieSlowo.tytul} podpis={K.wielkieSlowo.podpis}>
-          <Film plik="/szpulka/style/slowo" proporcje="16/10" opis="Wielkie słowo za głową" petla przycisk />
+          <Film plik="/szpulka/style/slowo" plikTel="/szpulka/style/slowo-tel" proporcje="16/10" opis="Wielkie słowo za głową" petla przycisk />
         </Kafel>
 
         <Kafel klasa="sz-d-sredni" tytul={K.czystyGlos.tytul} podpis={K.czystyGlos.podpis}>
@@ -46,7 +46,7 @@ export function Reszta() {
             </div>
             <Film key={glos} plik={glos === "przed" ? "/szpulka/style/glos-przed" : "/szpulka/style/glos-po"} proporcje="16/10" opis={`Czysty głos, ${glos === "przed" ? "przed" : "po"} oczyszczeniu`} dzwiek={dzwiek} petla przycisk />
           </div>
-          <p className="sz-d-uwaga">{reszta.uwagaCzystyGlos}</p>
+          {reszta.czystyGlosGra && <p className="sz-d-uwaga">{reszta.uwagaCzystyGlos}</p>}
         </Kafel>
 
         <Kafel klasa="sz-d-maly" tytul={K.przejscia.tytul} podpis={K.przejscia.podpis}>
@@ -65,6 +65,8 @@ export function Reszta() {
           <div className="sz-d-klawisze" aria-hidden="true">{reszta.klawisze.map((k) => <kbd key={k}>{k}</kbd>)}</div>
         </Kafel>
       </div>
+
+      <p className="sz-d-podpis">{style.podpisMaterialu}</p>
 
       <div className="sz-d-wszystkie">
         <button type="button" className="sz-przycisk sz-przycisk-cichy" aria-expanded={wszystkie} aria-controls="sz-d-lista" onClick={() => setWszystkie((v) => !v)}>

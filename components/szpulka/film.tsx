@@ -94,8 +94,15 @@ export function Film({ plik, plikTel, proporcje, proporcjeTel, opis, aktywny = t
     const w: Wpis = { v, widac: 0, chce: false, kolej: licznik++ }
     wpis.current = w
     wpisy.add(w)
+    const wybierz = () => setEkran((jest) => jest ?? (window.matchMedia(TELEFON).matches ? "telefon" : "komputer"))
+    // Pierwszy ekran: film czeka, aż strona z okładką się załaduje i narysuje, żeby nie zabierał jej łącza.
+    let klatka = 0
+    const poOkladce = () => (klatka = requestAnimationFrame(() => (klatka = requestAnimationFrame(wybierz))))
     const laduj = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) setEkran((jest) => jest ?? (window.matchMedia(TELEFON).matches ? "telefon" : "komputer"))
+      if (!e.isIntersecting) return
+      if (!pierwszy) wybierz()
+      else if (document.readyState === "complete") poOkladce()
+      else window.addEventListener("load", poOkladce, { once: true })
     }, { rootMargin: "300px 0px" })
     const widok = new IntersectionObserver(
       ([e]) => {
@@ -107,13 +114,15 @@ export function Film({ plik, plikTel, proporcje, proporcjeTel, opis, aktywny = t
     laduj.observe(v)
     widok.observe(v)
     return () => {
+      window.removeEventListener("load", poOkladce)
+      cancelAnimationFrame(klatka)
       laduj.disconnect()
       widok.disconnect()
       wpisy.delete(w)
       v.pause()
       rozdziel()
     }
-  }, [])
+  }, [pierwszy])
 
   useEffect(() => {
     if (!wpis.current) return

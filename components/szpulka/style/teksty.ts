@@ -42,6 +42,8 @@ export const reszta = {
   klawisze: ["Q", "W", "E", "Spacja"],
   przyciskWszystkie: "Pokaż wszystkie funkcje",
   przyciskCzystyGlos: { przed: "Przed", po: "Po" },
+  /** Pliki glos-przed i glos-po nie mają jeszcze dźwięku. Po wstawieniu prawdziwych nagrań: true. */
+  czystyGlosGra: false as boolean,
   uwagaCzystyGlos: "Dźwięk włącza się dopiero po Twoim kliknięciu.",
   /** Lista z planu, punkt 4. Programista potwierdza przed scaleniem. */
   listaFunkcji: ["Ręczny montaż na warstwach", "Stop-klatka i odwrócenie", "Cięcie do rytmu", "Rozdziały do opisu", "Krótkie filmy z odcinka"],

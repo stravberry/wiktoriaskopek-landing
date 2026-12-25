@@ -1,114 +1,43 @@
-/* Pierwszy ekran Szpulki (część A). Wymiary: 1-design.md pkt 3. Wszystko wewnątrz .szpulka. */
+/* Pierwszy ekran Szpulki (część A). Wszystko wewnątrz .szpulka. */
 
-.szpulka .sz-start {
-  --film: 200px;
-  --odstep: 24px; /* od filmu do osi */
-  --kreska: 50cqw; /* środek filmu */
-  --sek: 38px; /* szerokość jednej sekundy montażu */
-  container-type: inline-size;
-  overflow-x: clip;
-}
-.szpulka .sz-start-gora { padding-top: 20px; }
-.szpulka .sz-start-tekst .sz-duzy { margin-top: 12px; }
+.szpulka .sz-start-gora { padding-block: 20px 24px; }
+.szpulka .sz-start-gora .sz-duzy { margin-top: 12px; }
 .szpulka .sz-start-przyciski { margin-top: 18px; }
 .szpulka .sz-start-przyciski .sz-link { width: 100%; justify-content: center; }
 .szpulka .sz-start-dopisek { margin-top: 8px; text-align: center; }
-.szpulka .sz-start-gora .sz-start-film { width: var(--film); margin: 16px auto var(--odstep); }
-.szpulka .sz-start-podpis { padding-block: 14px 0; }
 
-/* oś */
-.szpulka .sz-os { position: relative; padding-block: 13px; }
-.szpulka .sz-os-gora { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 44px; margin-bottom: 4px; }
-.szpulka .sz-polecenie { display: flex; align-items: center; min-width: 0; min-height: 36px; padding: 0 14px; border-radius: var(--sz-r-przycisk); background: #f2f2f0; color: #171719; font-size: 14px; line-height: 18px; white-space: nowrap; }
-.szpulka .sz-polecenie [data-pisze="true"]::after { content: ""; display: inline-block; width: 2px; height: 16px; margin-left: 2px; vertical-align: -3px; background: #d0291c; }
-.szpulka .sz-os-przycisk { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 8px; min-width: 44px; height: 44px; border-radius: var(--sz-r-przycisk); background: var(--sz-pole); color: var(--sz-tekst); font-size: 14px; font-weight: 600; }
-.szpulka .sz-os-przycisk svg { fill: currentColor; }
-.szpulka .sz-os-przycisk span { display: none; }
+/* Pas ma dokładnie kolor tła filmu, więc krawędzi filmu nie widać. */
+.szpulka .sz-start-pas { padding-bottom: 20px; background: #1c1c1e; }
+.szpulka .sz-start-ramka { width: clamp(300px, calc((100svh - 340px) * 0.8), 100%); margin-inline: auto; }
+.szpulka .sz-start-film { border-radius: 0; }
+.szpulka .sz-start-pas .sz-drobny { text-align: center; }
 
-.szpulka .sz-warstwy { --y-teksty: 4px; --y-napisy: 8px; --y-film: 52px; --y-dzwiek: 84px; position: relative; overflow: hidden; }
-.szpulka .sz-tasma { display: grid; gap: 4px; transform: translateX(calc(var(--kreska) - var(--p) * var(--sek))); will-change: transform; }
-.szpulka .sz-w { position: relative; height: 30px; }
-.szpulka .sz-w::before { content: ""; position: absolute; inset: 0 -200vw; background: var(--sz-tlo-2); }
-.szpulka .sz-w-teksty { display: none; }
-.szpulka .sz-w-film { height: 56px; }
-.szpulka .sz-w-dzwiek { height: 28px; }
-.szpulka .sz-klip {
-  position: absolute; inset-block: 1px; left: calc(var(--s) * var(--sek)); width: calc(var(--d) * var(--sek) - 2px);
-  overflow: hidden; padding-inline: 7px; border-radius: var(--sz-r-klip); box-shadow: inset 0 0 0 1px var(--sz-klip-brzeg);
-  color: #fff; font-size: 12px; font-weight: 600; line-height: 27px; text-overflow: ellipsis; white-space: nowrap;
-}
-.szpulka .sz-w-teksty .sz-klip { background: var(--sz-klip-tytul); }
-.szpulka .sz-w-napisy .sz-klip { background: var(--sz-klip-napisy); }
-.szpulka .sz-w-dzwiek .sz-klip { background: var(--sz-klip-dzwiek); }
-.szpulka .sz-ujecie { inset-block: 0; padding: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='20'%3E%3Cpath d='M1 11v9M4 9v11M7 8v12M10 6v14M13 11v9M16 8v12M19 18v2M22 16v4M25 10v10M28 15v5M31 12v8M34 18v2M37 18v2M40 18v2M43 17v3M46 16v4M49 18v2M52 18v2M55 18v2M58 10v10M61 11v9M64 18v2M67 10v10M70 18v2M73 12v8M76 18v2M79 18v2M82 6v14M85 18v2M88 18v2M91 6v14M94 9v11M97 18v2M100 9v11M103 15v5M106 14v6M109 18v2M112 12v8M115 15v5M118 13v7M121 14v6M124 18v2M127 18v2M130 18v2M133 18v2M136 18v2M139 18v2M142 14v6M145 18v2M148 12v8M151 17v3M154 17v3M157 7v13M160 14v6M163 17v3M166 14v6M169 11v9M172 18v2M175 7v13M178 18v2M181 12v8M184 11v9M187 18v2M190 13v7M193 18v2M196 17v3M199 18v2M202 18v2M205 18v2M208 12v8M211 18v2M214 13v7M217 10v10M220 9v11M223 17v3M226 17v3M229 14v6M232 9v11M235 18v2M238 8v12' stroke='%23a5a5ab' stroke-width='1.6'/%3E%3C/svg%3E") 0 100% / 240px 16px repeat-x, var(--k) 0 0 / auto 38px repeat-x, var(--sz-klip-obraz); }
-.szpulka .sz-ujecie i { display: none; }
-.szpulka .sz-ujecie[data-ciety="true"]::after { content: ""; position: absolute; inset: 0; border: 2px solid #ff5548; border-radius: inherit; background: linear-gradient(to top right, transparent calc(50% - 1.5px), #ff5548 calc(50% - 1.5px), #ff5548 calc(50% + 1.5px), transparent calc(50% + 1.5px)), rgba(80, 14, 8, 0.5); }
-.szpulka .sz-zblizenie { position: absolute; bottom: 22px; left: calc(var(--s) * var(--sek)); width: 9px; height: 9px; background: #fff; box-shadow: 0 0 0 1.5px #b84e08; transform: rotate(45deg); }
-
-.szpulka .sz-warstwy-nazwy { display: none; }
-.szpulka .sz-kreska { position: absolute; z-index: 2; top: calc(-1 * var(--odstep)); bottom: 0; left: calc(var(--kreska) - 1px); width: 2px; background: linear-gradient(#171719 var(--odstep), #fff var(--odstep)); }
-
-.szpulka .sz-kursor { position: absolute; z-index: 4; top: 0; left: 0; display: flex; align-items: flex-start; color: var(--kolor); pointer-events: none; }
-.szpulka .sz-kursor svg { flex: none; overflow: visible; fill: currentColor; stroke: #fff; stroke-width: 2; stroke-linejoin: round; }
-.szpulka .sz-kursor em { margin: 13px 0 0 -4px; padding: 0 8px; border-radius: 8px; box-shadow: 0 0 0 2px #fff; background: var(--kolor); color: #fff; font-size: 12px; font-style: normal; font-weight: 600; line-height: 22px; white-space: nowrap; }
-.szpulka .sz-kursor-ciecia { --kolor: #5f5f66; }
-.szpulka .sz-kursor-napisy { --kolor: #0b74b4; }
-.szpulka .sz-kursor-tytul { --kolor: #6e56cf; }
-.szpulka .sz-kursor-zblizenia { --kolor: #b84e08; }
-.szpulka .sz-kursor-dzwiek { --kolor: #18794e; }
-
-@media (max-width: 767px) {
-  /* Na telefonie najwyżej jeden podpis naraz. Bez warstwy Teksty kursor „Tytuł” nie ma czego nieść. */
-  .szpulka .sz-kursor-tytul, .szpulka .sz-kursor-zblizenia em { display: none; }
+/* Niski telefon: ciaśniejsze odstępy, żeby film był widać bez przewijania także z drugim linkiem. */
+@media (max-width: 767px) and (max-height: 720px) {
+  .szpulka .sz-start-gora { padding-block: 12px 16px; }
+  .szpulka .sz-start-gora .sz-duzy { margin-top: 8px; }
+  .szpulka .sz-start-przyciski { margin-top: 12px; }
+  .szpulka .sz-start-dopisek { margin-top: 4px; }
 }
 
 @media (min-width: 768px) {
-  .szpulka .sz-start {
-    --film: 256px;
-    --odstep: 33px;
-    --bok-filmu: 0px;
-    --kreska: calc(50cqw + min(624px, 50cqw - var(--sz-bok)) - var(--bok-filmu) - var(--film) / 2);
-    --sek: calc(var(--kreska) / 16.5);
-  }
-  .szpulka .sz-start-gora { position: relative; display: flex; justify-content: space-between; height: 504px; padding-top: 0; }
-  .szpulka .sz-start-tekst { flex: 1; padding: 44px 24px 0 0; }
-  .szpulka .sz-start-tekst .sz-h1 { max-width: 8.4em; font-size: 48px; }
-  .szpulka .sz-start-tekst .sz-duzy { max-width: 520px; margin-top: 20px; font-size: 18px; line-height: 28px; }
-  .szpulka .sz-start-przyciski { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-top: 24px; }
+  .szpulka .sz-start-gora { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 48px; align-items: start; padding-block: 24px 28px; }
+  .szpulka .sz-start-gora .sz-h1 { grid-column: 1 / -1; font-size: 52px; }
+  .szpulka .sz-start-gora .sz-h1 span { display: block; }
+  .szpulka .sz-start-gora .sz-duzy { max-width: 580px; margin-top: 0; font-size: 18px; line-height: 28px; }
+  .szpulka .sz-start-przyciski { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-top: 0; }
   .szpulka .sz-start-przyciski .sz-link { width: auto; }
-  .szpulka .sz-start-dopisek { margin-top: 12px; text-align: left; }
-  .szpulka .sz-start-gora .sz-start-film { flex: none; align-self: flex-start; margin: 16px var(--bok-filmu) 0 0; }
+  .szpulka .sz-start-dopisek { text-align: left; }
 
-  .szpulka .sz-os-przycisk { padding-inline: 16px; }
-  .szpulka .sz-os-przycisk span { display: inline; }
-  .szpulka .sz-polecenie { font-size: 15px; }
-  .szpulka .sz-warstwy { --y-teksty: 8px; --y-napisy: 39px; --y-film: 76px; --y-dzwiek: 120px; }
-  .szpulka .sz-w { height: 28px; }
-  .szpulka .sz-w-teksty { display: block; }
-  .szpulka .sz-w-film { height: 62px; }
-  .szpulka .sz-klip { line-height: 26px; }
-  .szpulka .sz-ujecie { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='20'%3E%3Cpath d='M1 11v9M4 9v11M7 8v12M10 6v14M13 11v9M16 8v12M19 18v2M22 16v4M25 10v10M28 15v5M31 12v8M34 18v2M37 18v2M40 18v2M43 17v3M46 16v4M49 18v2M52 18v2M55 18v2M58 10v10M61 11v9M64 18v2M67 10v10M70 18v2M73 12v8M76 18v2M79 18v2M82 6v14M85 18v2M88 18v2M91 6v14M94 9v11M97 18v2M100 9v11M103 15v5M106 14v6M109 18v2M112 12v8M115 15v5M118 13v7M121 14v6M124 18v2M127 18v2M130 18v2M133 18v2M136 18v2M139 18v2M142 14v6M145 18v2M148 12v8M151 17v3M154 17v3M157 7v13M160 14v6M163 17v3M166 14v6M169 11v9M172 18v2M175 7v13M178 18v2M181 12v8M184 11v9M187 18v2M190 13v7M193 18v2M196 17v3M199 18v2M202 18v2M205 18v2M208 12v8M211 18v2M214 13v7M217 10v10M220 9v11M223 17v3M226 17v3M229 14v6M232 9v11M235 18v2M238 8v12' stroke='%23a5a5ab' stroke-width='1.6'/%3E%3C/svg%3E") 0 100% / 240px 16px repeat-x, var(--k) 0 16px / auto 30px repeat-x, var(--sz-klip-obraz); }
-  .szpulka .sz-ujecie i { display: block; padding-inline: 6px; color: #d6d6d2; font-size: 11px; font-style: normal; font-weight: 500; line-height: 16px; }
-  .szpulka .sz-warstwy-nazwy { position: absolute; inset: 0 auto 0 0; z-index: 2; display: grid; grid-template-rows: 28px 28px 62px 28px; gap: 4px; align-items: center; width: 84px; padding-left: 20px; background: var(--sz-tlo); box-shadow: 1px 0 0 var(--sz-linia); color: var(--sz-tekst-2); font-size: 13px; font-weight: 500; }
-}
-@media (min-width: 1024px) {
-  .szpulka .sz-start { --bok-filmu: 64px; }
-  .szpulka .sz-start-tekst .sz-h1 { font-size: 60px; }
+  /* Nagranie ma 1440 px bez podwójnej gęstości, dlatego najwyżej 1100 px szerokości. */
+  .szpulka .sz-start-ramka { width: min(100%, 1100px, max(820px, (100svh - 300px) * 1.6)); }
+  /* W filmie prawy dół zajmuje oś, a prawą górę podpis: przycisk stoi między nimi. */
+  .szpulka .sz-start-film .sz-film-przycisk { right: 5%; bottom: calc(46% + 14px); }
 }
 @media (min-width: 1200px) {
-  .szpulka .sz-start { --bok-filmu: 112px; }
-  .szpulka .sz-start-tekst .sz-h1 { font-size: 68px; }
+  .szpulka .sz-start-gora .sz-h1 { font-size: 64px; }
 }
 @media (min-width: 1440px) {
-  .szpulka .sz-start { --film: 296px; --odstep: 26px; }
-  .szpulka .sz-start-gora { height: 568px; }
-  .szpulka .sz-start-tekst { padding-top: 72px; }
-  .szpulka .sz-start-tekst .sz-h1 { font-size: 80px; }
-  .szpulka .sz-start-tekst .sz-duzy { font-size: 20px; line-height: 30px; }
-  .szpulka .sz-warstwy { --y-teksty: 10px; --y-napisy: 48px; --y-film: 92px; --y-dzwiek: 148px; }
-  .szpulka .sz-w { height: 34px; }
-  .szpulka .sz-w-film { height: 72px; }
-  .szpulka .sz-klip { line-height: 32px; font-size: 13px; }
-  .szpulka .sz-ujecie { background-size: 240px 18px, auto 38px, auto; }
-  .szpulka .sz-warstwy-nazwy { grid-template-rows: 34px 34px 72px 34px; width: 92px; padding-left: 24px; }
+  .szpulka .sz-start-gora { padding-block: 32px 32px; }
+  .szpulka .sz-start-gora .sz-h1 { font-size: 72px; }
 }

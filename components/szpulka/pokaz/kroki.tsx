@@ -1,11 +1,11 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { Film } from "../film"
 import { NaglowekSekcji, Sekcja } from "../sekcja"
-import { KOTWICE, MATERIAL_PRZYKLADOWY } from "../ustawienia"
+import { KOTWICE } from "../ustawienia"
 import { useMedia } from "./media"
-import { PRZYKLADOWE, kroki as t } from "./teksty"
+import { kroki as t, podpisFilmu } from "./teksty"
 import "./pokaz.css"
 
 // To samo zapytanie co w pokaz.css: tylko wtedy okno jest przyklejone obok kroków.
@@ -38,8 +38,9 @@ export function Kroki() {
           <ol>
             {t.lista.map((k, i) => (
               <li key={k.plik} data-aktywny={krok === i}>
-                <div className="sz-okno">
-                  <Film plik={k.plik} proporcje="16/10" proporcjeTel="4/5" opis={k.opis} aktywny={!przyklejone || krok === i} />
+                <div className="sz-okno" style={"kadrTel" in k ? ({ "--sz-kadr": k.kadrTel } as CSSProperties) : undefined}>
+                  <Film plik={k.plik} proporcje="16/10" proporcjeTel={"szerokoTel" in k ? "16/10" : "4/5"} opis={k.opis} aktywny={!przyklejone || krok === i} />
+                  <p className="sz-drobny sz-podpis">{podpisFilmu(k)}</p>
                 </div>
                 <button
                   type="button"
@@ -57,7 +58,6 @@ export function Kroki() {
               </li>
             ))}
           </ol>
-          {PRZYKLADOWE && <p className="sz-drobny sz-podpis">{MATERIAL_PRZYKLADOWY}</p>}
         </div>
       </div>
     </Sekcja>

@@ -56,7 +56,6 @@ export function Style() {
             opis={`Styl: ${style.etykiety[wybrany]}`}
             petla
             przycisk
-            pierwszy={wybrany === 0}
             className="sz-d-film"
           />
         </div>

@@ -7,7 +7,7 @@ import { KOTWICE, MATERIAL_PRZYKLADOWY, ZASTOSOWANIA, type Zastosowanie } from "
 import { ustawWybor } from "../wybor"
 import { zdarzenie } from "../zdarzenie"
 import { useMedia } from "./media"
-import { PRZYKLADOWE, zastosowania as t } from "./teksty"
+import { PODPIS_EKSPORTU, zastosowania as t } from "./teksty"
 import "./pokaz.css"
 
 /** Sekcja 2: zastosowania (część B). Gra jeden film naraz. */
@@ -108,7 +108,7 @@ export function Zastosowania() {
               <p>{f.opis}</p>
               <p className="sz-dymek">{f.polecenie}</p>
               {"drobne" in f && <p className="sz-drobny">{f.drobne}</p>}
-              {PRZYKLADOWE && <p className="sz-drobny">{MATERIAL_PRZYKLADOWY}</p>}
+              <p className="sz-drobny">{"eksport" in f && wersja === "gotowe" ? PODPIS_EKSPORTU : MATERIAL_PRZYKLADOWY}</p>
             </figcaption>
           </figure>
         ))}

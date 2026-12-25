@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Film, useBezRuchu } from "../film"
 import { Sekcja } from "../sekcja"
-import { MATERIAL_PRZYKLADOWY } from "../ustawienia"
-import { PRZYKLADOWE, ujecia as t } from "./teksty"
+import { podpisFilmu, ujecia as t } from "./teksty"
 import "./pokaz.css"
 
 /** Sekcja 4: wybór ujęć (część B). Bez powodów odrzucenia: aplikacja ich nie pokazuje. */
@@ -53,7 +52,7 @@ export function Ujecia() {
         </div>
         <div>
           <p className="sz-duzy">{t.dopisek}</p>
-          {PRZYKLADOWE && <p className="sz-drobny">{MATERIAL_PRZYKLADOWY}</p>}
+          <p className="sz-drobny">{podpisFilmu(t)}</p>
         </div>
       </div>
     </Sekcja>

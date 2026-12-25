@@ -24,6 +24,8 @@
 .szpulka .sz-okno .sz-film { border-radius: var(--sz-r-okno); }
 .szpulka .sz-jasna .sz-okno .sz-film { box-shadow: var(--sz-cien-okna); }
 .szpulka .sz-ciemna .sz-okno .sz-film { box-shadow: 0 0 0 1px var(--sz-linia); }
+/* na telefonie widać połowę szerokości okna: --sz-kadr ustawia, którą */
+@media (max-width: 767px) { .szpulka .sz-okno .sz-film :is(img, video) { object-position: var(--sz-kadr, 50%) 50%; } }
 
 /* 3: kroki, na telefonie film nad każdym */
 .szpulka .sz-kroki { position: relative; }
@@ -31,7 +33,7 @@
 .szpulka .sz-kroki ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 32px; }
 .szpulka .sz-krok { display: flex; align-items: baseline; gap: 14px; width: 100%; min-height: 44px; margin-top: 16px; text-align: left; transition: color 140ms ease-out; }
 .szpulka .sz-krok span { font-family: var(--sz-naglowek), sans-serif; color: var(--sz-tekst-2); font-variant-numeric: tabular-nums; }
-.szpulka .sz-podpis { margin-top: 16px; }
+.szpulka .sz-podpis { margin-top: 12px; }
 
 /* 4: siedem kadrów i panel */
 .szpulka .sz-kadry { display: flex; gap: 8px; margin-top: 32px; padding-block: 20px; overflow-x: auto; scrollbar-width: thin; }
@@ -88,8 +90,6 @@
   .szpulka .sz-kroki ol { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: repeat(3, auto); align-content: center; gap: 8px 48px; min-height: 0; }
   .szpulka .sz-kroki li { display: contents; }
   .szpulka .sz-kroki .sz-okno { grid-column: 2; grid-row: 1 / 4; align-self: center; max-width: calc((100vh - 270px) * 1.6); visibility: hidden; }
-  /* podpis zaczyna się pod filmem, czyli w drugiej kolumnie */
-  .szpulka .sz-kroki .sz-podpis { margin-top: 12px; padding-left: calc((100% - 48px) / 3 + 48px); }
   .szpulka .sz-kroki li[data-aktywny="true"] .sz-okno { visibility: visible; }
   .szpulka .sz-krok { grid-column: 1; align-self: center; margin-top: 0; color: var(--sz-tekst-2); }
   .szpulka .sz-krok[aria-current="step"] { color: var(--sz-tekst); }

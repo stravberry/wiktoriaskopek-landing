@@ -1,21 +1,20 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type CSSProperties } from "react"
 import { Film } from "../film"
 import { Sekcja } from "../sekcja"
-import { MATERIAL_PRZYKLADOWY } from "../ustawienia"
 import { zdarzenie } from "../zdarzenie"
-import { PRZYKLADOWE, kontrola as t } from "./teksty"
+import { kontrola as t, podpisFilmu } from "./teksty"
 import "./pokaz.css"
 
 /** Sekcja 5: rozmowa i ręczne poprawki (część B). Wybór zmiany to cięcie na nagrany przykład. */
 export function Kontrola() {
-  const [n, setN] = useState(0)
+  const [n, setN] = useState<number>(t.start)
   const z = t.zmiany[n]
   return (
     <Sekcja id="kontrola" scena="ciemna" naglowek={t.naglowek}>
       <div className="sz-kontrola">
-        <div className="sz-okno">
+        <div className="sz-okno" style={"kadrTel" in z ? ({ "--sz-kadr": z.kadrTel } as CSSProperties) : undefined}>
           <Film plik={z.plik} proporcje="16/10" proporcjeTel="4/5" opis={`Przykład zmiany: ${z.nazwa}`} />
         </div>
         <fieldset className="sz-zmiany">
@@ -34,7 +33,7 @@ export function Kontrola() {
               <span>{zm.nazwa}</span>
             </label>
           ))}
-          <p className="sz-drobny">{PRZYKLADOWE ? MATERIAL_PRZYKLADOWY : t.podpis}</p>
+          <p className="sz-drobny">{podpisFilmu(z)}</p>
         </fieldset>
       </div>
     </Sekcja>

@@ -54,7 +54,9 @@ test.describe("sekcja „co jeszcze potrafi” (7)", () => {
     const film = sekcja.locator(".sz-d-glos video")
     await expect(film).toHaveJSProperty("muted", true)
     await sekcja.getByRole("button", { name: "Po", exact: true }).click()
-    await expect(film).toHaveJSProperty("muted", false)
+    // Pliki przykładowe są nieme, więc strona nie obiecuje dźwięku. Z prawdziwym nagraniem: muted false.
+    await expect(film).toHaveJSProperty("muted", true)
+    await expect(sekcja.getByText("Dźwięk włącza się")).toHaveCount(0)
     await expect(sekcja.getByRole("button", { name: "Po", exact: true })).toHaveAttribute("aria-pressed", "true")
     await expect(sekcja.locator(".sz-d-glos video")).toHaveAttribute("aria-label", /po oczyszczeniu/)
   })
@@ -130,7 +132,7 @@ test("przyklejony przycisk nie zasłania przycisków filmu, a bez zapisów znika
       const p = pasek.getBoundingClientRect()
       if (kroki.getBoundingClientRect().top < innerHeight) w.odKrokow++
       else w.nadKrokami++
-      for (const b of document.querySelectorAll(".sz-film-przycisk, .sz-os-przycisk")) {
+      for (const b of document.querySelectorAll(".sz-film-przycisk")) {
         const r = b.getBoundingClientRect()
         if (r.height && r.bottom > p.top + 10 && r.top < p.bottom) w.zaslonil++
       }
@@ -152,8 +154,8 @@ test("sekcja 3: nagłówek, film i podpis stoją razem, a przewijanie zmienia kr
   for (const [i, ile] of [[0, -95], [1, 225], [2, 545]]) {
     await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), gora + ile)
     await expect(kroki.nth(i)).toHaveAttribute("aria-current", "step")
-    for (const co of ["#jak-dziala-naglowek", "#jak-dziala .sz-podpis"]) await expect(page.locator(co)).toBeInViewport({ ratio: 1 })
-    await expect(page.locator("#jak-dziala .sz-film").nth(i)).toBeInViewport({ ratio: 1 })
+    await expect(page.locator("#jak-dziala-naglowek")).toBeInViewport({ ratio: 1 })
+    for (const co of [".sz-film", ".sz-podpis"]) await expect(page.locator(`#jak-dziala ${co}`).nth(i)).toBeInViewport({ ratio: 1 })
   }
 })
 
