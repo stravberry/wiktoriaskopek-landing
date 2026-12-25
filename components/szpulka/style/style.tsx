@@ -40,29 +40,31 @@ export function Style() {
         <p className="sz-d-dopisek">{style.dopisek}</p>
         <p className="sz-d-zdanie">{style.zdanie}</p>
         <p className="sz-d-podpowiedz">{style.podpowiedz}</p>
+      </div>
 
-        <div className="sz-d-karuzela" role="group" aria-roledescription="karuzela" aria-label="Style napisów" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onKeyDown={onKey}>
-          <div className="sz-d-obok sz-d-lewo" aria-hidden="true">
-            {obok(-1).map((i) => <img key={i} src={`${PLIK(i)}.jpg`} alt="" loading="lazy" className="sz-d-okladka" onClick={() => wybierz(i)} />)}
-          </div>
-          <div className="sz-d-srodek" key={wybrany}>
-            <Film
-              plik={PLIK(wybrany)}
-              proporcje="9/16"
-              opis={`Styl: ${style.etykiety[wybrany]}`}
-              petla
-              przycisk
-              pierwszy={wybrany === 0}
-              className="sz-d-film"
-            />
-          </div>
-          <div className="sz-d-obok sz-d-prawo" aria-hidden="true">
-            {obok(1).map((i) => <img key={i} src={`${PLIK(i)}.jpg`} alt="" loading="lazy" className="sz-d-okladka" onClick={() => wybierz(i)} />)}
-          </div>
-          <button type="button" className="sz-d-strzalka sz-d-lewa" onClick={() => wybierz(wybrany - 1)} aria-label={style.przycisk.poprzedni}>‹</button>
-          <button type="button" className="sz-d-strzalka sz-d-prawa" onClick={() => wybierz(wybrany + 1)} aria-label={style.przycisk.nastepny}>›</button>
+      <div className="sz-d-karuzela" role="group" aria-roledescription="karuzela" aria-label="Style napisów" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onKeyDown={onKey}>
+        <div className="sz-d-obok sz-d-lewo" aria-hidden="true">
+          {obok(-1).map((i) => <img key={i} src={`${PLIK(i)}.jpg`} alt="" loading="lazy" className="sz-d-okladka" onClick={() => wybierz(i)} />)}
         </div>
+        <div className="sz-d-srodek" key={wybrany}>
+          <Film
+            plik={PLIK(wybrany)}
+            proporcje="9/16"
+            opis={`Styl: ${style.etykiety[wybrany]}`}
+            petla
+            przycisk
+            pierwszy={wybrany === 0}
+            className="sz-d-film"
+          />
+        </div>
+        <div className="sz-d-obok sz-d-prawo" aria-hidden="true">
+          {obok(1).map((i) => <img key={i} src={`${PLIK(i)}.jpg`} alt="" loading="lazy" className="sz-d-okladka" onClick={() => wybierz(i)} />)}
+        </div>
+        <button type="button" className="sz-d-strzalka sz-d-lewa" onClick={() => wybierz(wybrany - 1)} aria-label={style.przycisk.poprzedni}>‹</button>
+        <button type="button" className="sz-d-strzalka sz-d-prawa" onClick={() => wybierz(wybrany + 1)} aria-label={style.przycisk.nastepny}>›</button>
+      </div>
 
+      <div className="sz-siatka">
         <div className="sz-d-przyciski">
           <button type="button" className="sz-przycisk sz-d-mobilny" onClick={() => wybierz(wybrany - 1)}>{style.przycisk.poprzedni}</button>
           <button type="button" className="sz-przycisk sz-d-mobilny" onClick={() => wybierz(wybrany + 1)}>{style.przycisk.nastepny}</button>
