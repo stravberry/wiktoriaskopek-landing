@@ -186,35 +186,39 @@ export default function ConsentProvider({ children, lang = "pl" }: { children: R
 
       {settingsOpen && (
         <div className="fixed inset-0 z-[110] grid place-items-center bg-black/50 p-3" role="dialog" aria-modal="true" aria-labelledby="consent-settings-title">
-          <div className="max-h-[90dvh] w-full max-w-[640px] overflow-y-auto rounded-[24px] bg-white p-6 text-[#1d1d1f]">
-            <h2 id="consent-settings-title" className="text-[21px] font-bold">Ustawienia cookies</h2>
+          {/* Tytuł i przyciski zawsze widoczne, przewijają się same opisy (na telefonie są długie). */}
+          <div className="flex max-h-[calc(100dvh-24px)] w-full max-w-[640px] flex-col overflow-hidden rounded-[24px] bg-white text-[#1d1d1f] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)]">
+            <h2 id="consent-settings-title" className="px-5 pb-3 pt-4 text-[21px] font-bold tracking-[-0.01em] sm:px-7 sm:pb-4 sm:pt-6 sm:text-[24px]">Ustawienia cookies</h2>
+            <div className="min-h-0 divide-y divide-black/10 overflow-y-auto overscroll-contain border-y border-black/10 px-5 sm:px-7">
             {[
               { key: null, title: "Niezbędne (zawsze włączone)", text: "Zapamiętanie Twojego wyboru (ws_consent, 6 miesięcy), logowanie do konta MontageFrames (mf_session, httpOnly, 30 dni), płatność w Stripe po przejściu na stronę Stripe. Dostawcy: Vercel (hosting), Stripe." },
-              { key: "analytics" as const, title: "Statystyki", text: "Vercel Analytics: liczba odwiedzin i zdarzenia na stronie, np. kroki zakupu; dane zbiorcze. Dostawca: Vercel Inc. (USA). W sklepie MontageFrames i na stronie Szpulki nasz własny dziennik zapisuje też wejścia, kliknięcia i to, czy ekran jest telefonem czy komputerem. W sklepie także źródło wejścia (utm_, fbclid; w pamięci karty przeglądarki) i, jeśli jesteś zalogowany/-a, skrót (hash) adresu e-mail. Po co: żeby ocenić, co na stronie jest przydatne i z której kampanii przyszedł zakup. Dziennik przechowujemy 14 miesięcy. Bez plików cookies." },
+              { key: "analytics" as const, title: "Statystyki", text: "Vercel Analytics: liczba odwiedzin i zdarzenia na stronie, np. kroki zakupu; dane zbiorcze. Dostawca: Vercel Inc. (USA). Nasz własny dziennik w sklepie MontageFrames i na stronie Szpulki zapisuje kliknięcia i to, czy ekran jest telefonem czy komputerem. W sklepie także wejścia, kroki próby, źródło wejścia (utm_ i informację, że był fbclid, czyli identyfikator kliknięcia z Facebooka lub Instagrama) i, jeśli jesteś zalogowany/-a, skrót (hash) adresu e-mail. Pełne źródło wejścia (utm_, fbclid) trzymamy w sklepie w pamięci karty przeglądarki i dopisujemy do próby, zamówienia (dostaje je też Stripe) i zgłoszenia audytu Instagrama. Do zapisu na testy Szpulki dopisujemy tylko utm_. Po co: żeby ocenić, co na stronie jest przydatne i z której kampanii przyszły zakupy i zgłoszenia. Dziennik przechowujemy 14 miesięcy, pozostałe okresy podaje polityka prywatności. Bez plików cookies." },
               { key: "external" as const, title: "Treści zewnętrzne", text: "Kalendarz rezerwacji Cal.com na stronie. Po włączeniu Cal.com może zapisywać własne pliki i odczytywać dane przeglądarki. Dostawca: Cal.com, Inc. (USA)." },
               { key: "marketing" as const, title: "Marketing", text: "Dziś nie używamy żadnych narzędzi reklamowych (np. Piksela Meta). Jeśli je dodamy, zapytamy ponownie." },
             ].map((c) => (
-              <div key={c.title} className="mt-5 flex items-start justify-between gap-4 border-t border-black/10 pt-5">
-                <div>
-                  <h3 className="text-[17px] font-semibold">{c.title}</h3>
-                  <p className="mt-1 text-[15px] leading-[1.5] text-[#3a3a3f]">{c.text}</p>
+              <div key={c.title} className="py-4">
+                <div className="flex items-center justify-between gap-4">
+                  <h3 className="flex-1 text-[17px] font-semibold">
+                    {c.key ? <label htmlFor={`zgoda-${c.key}`} className="flex min-h-11 cursor-pointer items-center">{c.title}</label> : c.title}
+                  </h3>
+                  {c.key && (
+                    <input
+                      id={`zgoda-${c.key}`}
+                      type="checkbox"
+                      role="switch"
+                      aria-label={c.title}
+                      checked={draft[c.key]}
+                      onChange={(e) => setDraft((d) => ({ ...d, [c.key!]: e.target.checked }))}
+                      className="przelacznik"
+                    />
+                  )}
                 </div>
-                {c.key ? (
-                  <input
-                    type="checkbox"
-                    role="switch"
-                    aria-label={c.title}
-                    checked={draft[c.key]}
-                    onChange={(e) => setDraft((d) => ({ ...d, [c.key!]: e.target.checked }))}
-                    className="mt-1 size-6 shrink-0 accent-[#ff6a13]"
-                  />
-                ) : (
-                  <span className="mt-1 text-[15px] font-semibold text-[#5c5c62]">zawsze</span>
-                )}
+                <p className="mt-1 text-[15px] leading-[1.5] text-[#3a3a3f]">{c.text}</p>
               </div>
             ))}
-            <div className="mt-6 flex flex-col gap-2 sm:flex-row">
-              <button type="button" className={`${btn} bg-white`} onClick={() => save(draft, state ? (draft.analytics || draft.external || draft.marketing ? "custom" : "withdraw") : "custom", "settings")}>Zapisz wybór</button>
+            </div>
+            <div className="okno-zgod-dol grid grid-cols-2 gap-2 p-4 sm:grid-cols-3 sm:px-7 sm:py-5">
+              <button type="button" className={`${btn} bg-white max-sm:col-span-2`} onClick={() => save(draft, state ? (draft.analytics || draft.external || draft.marketing ? "custom" : "withdraw") : "custom", "settings")}>Zapisz wybór</button>
               <button type="button" className={`${btn} bg-[#1d1d1f] text-white`} onClick={() => save(none, state ? "withdraw" : "reject_all", "settings")}>Odrzucam wszystkie</button>
               <button type="button" className={`${btn} bg-[#1d1d1f] text-white`} onClick={() => save(all, "accept_all", "settings")}>Akceptuję wszystkie</button>
             </div>

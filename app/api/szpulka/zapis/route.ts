@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { parseUtm } from "@/lib/mf/core"
-import { clientIp, ipHash, rateLimited } from "@/lib/mf/server"
+import { clientIp, ipHash, rateLimited, statsConsent } from "@/lib/mf/server"
 import { verifyTurnstile } from "@/lib/turnstile"
 import { zapis, ZGODA } from "@/components/szpulka/zapis/teksty"
 import { ZASTOSOWANIA } from "@/components/szpulka/ustawienia"
@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
   if (!t.ok) return no(t.error, t.status)
   const cel = ZASTOSOWANIA.find((c) => c.id === b.cel)?.id ?? null
   try {
-    const r = await zapisz({ email, cel, utm: parseUtm(b.utm), ipHash: ipHash(request.headers) })
+    const r = await zapisz({ email, cel, utm: statsConsent(request) ? parseUtm(b.utm) : {}, ipHash: ipHash(request.headers) })
     return r === "ok" ? NextResponse.json({ ok: true }) : no(zapis.bledy.zapis, 429)
   } catch (e) {
     console.error("[szpulka] zapis:", e instanceof Error ? e.message : e)

@@ -47,3 +47,33 @@ test("niski telefon: cała treść banera jest dostępna przez przewinięcie, li
     expect(r.y >= okno.y && r.y + r.height <= okno.y + okno.height).toBe(true)
   }
 })
+
+for (const [width, height] of [[320, 568], [375, 667], [390, 664], [1440, 900]]) {
+  test(`ustawienia cookies ${width}×${height}: przyciski widoczne od razu, opis „Statystyki” da się doczytać do końca`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto("/szpulka")
+    await page.getByRole("button", { name: "Ustawienia", exact: true }).locator("visible=true").click()
+    const okno = page.getByRole("dialog", { name: "Ustawienia cookies" })
+    const przyciski = ["Zapisz wybór", "Odrzucam wszystkie", "Akceptuję wszystkie"].map((name) => okno.getByRole("button", { name }))
+    const widoczne = async () => {
+      await expect(okno.getByRole("heading", { name: "Ustawienia cookies" })).toBeInViewport({ ratio: 1 })
+      for (const p of przyciski) {
+        await expect(p).toBeInViewport({ ratio: 1 })
+        await p.click({ trial: true })
+      }
+    }
+    await widoczne()
+    const [zapisz, nie, tak] = await Promise.all(przyciski.map((p) => p.boundingBox()))
+    expect([nie.width, nie.height]).toEqual([tak.width, tak.height])
+    for (const p of [zapisz, nie, tak]) expect(p.height).toBe(44) // jeden wiersz tekstu i pole dotyku 44 px
+    // Koniec najdłuższego opisu i ostatnia kategoria: przewijają się opisy, przyciski stoją.
+    const opis = okno.getByText(/^Vercel Analytics: .*Bez plików cookies\.$/)
+    await opis.evaluate((el) => el.scrollIntoView({ block: "end" }))
+    const dol = await opis.evaluate((el) => { const r = document.createRange(); r.selectNodeContents(el); return [...r.getClientRects()].at(-1).bottom })
+    expect(dol).toBeLessThan(zapisz.y)
+    await okno.getByRole("switch", { name: "Marketing" }).check()
+    await expect(okno.getByRole("switch", { name: "Marketing" })).toBeInViewport({ ratio: 1 })
+    await widoczne()
+    expect(await okno.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0)
+  })
+}

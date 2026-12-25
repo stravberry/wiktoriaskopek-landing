@@ -1,7 +1,7 @@
 // Lista testów Szpulki: zapis, potwierdzenie (double opt-in), wypis. Tylko serwer.
 import { createHmac } from "node:crypto"
 import { Resend } from "resend"
-import { randomToken, resendConfigured, sha256 } from "@/lib/mf/core"
+import { onlyUtm, randomToken, resendConfigured, sha256 } from "@/lib/mf/core"
 import { SELLER } from "@/lib/mf/config"
 import { sql } from "@/lib/mf/db"
 import { mailFrom, origin, replyTo, secret } from "@/lib/mf/server"
@@ -54,10 +54,11 @@ export async function zapisz(d: { email: string; cel: string | null; utm: Record
     from szpulka_zapisy`
   if (ip >= 5 || doba >= limitDzienny()) return "limit"
   const token = randomToken()
+  const utm = onlyUtm(d.utm)
   // Po wypisaniu powstaje nowy wiersz: starego dowodu zgody nie nadpisujemy.
   const rows = await db`
     insert into szpulka_zapisy (email, use_case, consent_version, consent_text, utm, ip_hash, confirm_hash, confirm_expires_at, unsub_hash, mail_sent_at)
-    values (${d.email}, ${d.cel}, ${ZGODA.wersja}, ${ZGODA.tekst}, ${db.json(d.utm)}, ${d.ipHash}, ${sha256(token)}, now() + interval '7 days', ${sha256(unsubToken(d.email))}, now())
+    values (${d.email}, ${d.cel}, ${ZGODA.wersja}, ${ZGODA.tekst}, ${db.json(utm)}, ${d.ipHash}, ${sha256(token)}, now() + interval '7 days', ${sha256(unsubToken(d.email))}, now())
     on conflict (email) where unsubscribed_at is null do update set
       use_case = coalesce(excluded.use_case, szpulka_zapisy.use_case), consent_version = excluded.consent_version, consent_text = excluded.consent_text,
       utm = excluded.utm, ip_hash = excluded.ip_hash, confirm_hash = excluded.confirm_hash, confirm_expires_at = excluded.confirm_expires_at,

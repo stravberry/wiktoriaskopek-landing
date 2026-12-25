@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import { hasAnalyticsConsent } from "@/components/consent/consent-provider"
 import { Turnstile, TURNSTILE_SITE_KEY } from "@/components/turnstile"
 import { SELLER } from "@/lib/mf/config"
 import { Przycisk } from "../przycisk"
@@ -72,7 +73,8 @@ export function Zapis({ zapisy }: { zapisy: boolean }) {
     if (!/^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/.test(email.trim())) return setBlad({ pole: "email", tekst: zapis.bledy.email })
     if (!zgoda) return setBlad({ pole: "zgoda", tekst: zapis.bledy.zgoda })
     setWysylam(true)
-    const utm = Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => k.startsWith("utm_")))
+    // Źródło wejścia czytamy z adresu dopiero po zgodzie na statystyki. Bez fbclid i bez pamięci karty ze sklepu, więc nie getUtm().
+    const utm = hasAnalyticsConsent() ? Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => k.startsWith("utm_"))) : {}
     const r = await post("/api/szpulka/zapis", { email, cel, zgoda, wersja: ZGODA.wersja, utm, turnstileToken: token }).catch(() => null)
     setWysylam(false)
     if (r?.ok) { zdarzenie("szp_signup", cel ?? undefined); return setWidok("wyslane") }

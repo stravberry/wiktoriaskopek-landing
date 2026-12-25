@@ -104,6 +104,25 @@ test("wybór „YouTube” z sekcji 2 trafia do formularza i do wysyłki", async
   await expect.poll(() => wyslane?.cel).toBe("youtube")
 })
 
+for (const zgoda of [false, true]) {
+  test(`zapis na testy ${zgoda ? "ze zgodą na statystyki wysyła samo utm_, bez fbclid" : "bez zgody na statystyki działa i nie wysyła źródła wejścia"}`, async ({ page }) => {
+    // Źródło ze sklepu w pamięci karty nie może tu trafić.
+    await page.addInitScript(() => sessionStorage.setItem("mf_utm", '{"utm_source":"sklep","fbclid":"zesklepu"}'))
+    await page.goto("/szpulka?utm_source=ig&utm_campaign=bio&fbclid=abc123")
+    test.skip((await page.locator('#zapis input[type="email"]').count()) === 0, "zapisy wyłączone")
+    const wyslane = []
+    await page.route("**/api/consent", (r) => r.fulfill({ json: { ok: true } }))
+    await page.route("**/api/mf/event", (r) => r.fulfill({ status: 204 }))
+    await page.route("**/api/szpulka/zapis", (r) => { wyslane.push(r.request().postDataJSON()); return r.fulfill({ json: { ok: true } }) })
+    await page.getByRole("button", { name: zgoda ? "Akceptuję wszystkie" : "Odrzucam wszystkie" }).click()
+    await page.locator('#zapis input[type="email"]').fill("test@example.com")
+    await page.locator('#zapis input[type="checkbox"]').check()
+    await page.locator('#zapis button[type="submit"]').click()
+    await expect(page.locator('#zapis input[type="email"]')).toBeHidden()
+    expect(wyslane.map((w) => w.utm)).toEqual([zgoda ? { utm_source: "ig", utm_campaign: "bio" } : {}])
+  })
+}
+
 test.describe("baner cookies", () => {
   const baner = (page) => page.getByRole("dialog", { name: "Wiktoria Skopek: pliki cookies." })
   const wysokosc = async (page) => (await baner(page).boundingBox()).height
@@ -294,7 +313,7 @@ test.describe("zgoda na statystyki i zdarzenia", () => {
     expect(zdarzenia).toEqual([])
     await page.getByRole("button", { name: "Ustawienia", exact: true }).click()
     await expect(page.getByRole("switch", { name: "Statystyki" })).not.toBeChecked()
-    await expect(page.getByText(/W sklepie MontageFrames i na stronie Szpulki nasz własny dziennik zapisuje też wejścia, kliknięcia .* Dziennik przechowujemy 14 miesięcy\. Bez plików cookies\./)).toBeVisible()
+    await expect(page.getByText(/Nasz własny dziennik w sklepie MontageFrames i na stronie Szpulki zapisuje kliknięcia .* Do zapisu na testy Szpulki dopisujemy tylko utm_\. .* Bez plików cookies\./)).toBeVisible()
     await page.getByRole("switch", { name: "Statystyki" }).check()
     await page.getByRole("button", { name: "Zapisz wybór" }).click()
     await page.locator("#co-zrobisz").getByRole("radio", { name: "YouTube" }).check()

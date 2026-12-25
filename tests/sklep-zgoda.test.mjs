@@ -4,7 +4,7 @@ import { globSync, readFileSync } from "node:fs"
 import test from "node:test"
 import { BANNER_VERSION } from "../lib/mf/config.ts"
 import { parseConsent } from "../lib/mf/consent.ts"
-import { ATTR_KEYS, NO_SOURCE } from "../lib/mf/core.ts"
+import { ATTR_KEYS, NO_SOURCE, onlyUtm, parseUtm } from "../lib/mf/core.ts"
 import { purchaseProps, purchaseSource } from "../lib/mf/db.ts"
 import { CLIENT_EVENTS } from "../lib/mf/events.ts"
 import { cleanEventLog } from "../lib/mf/retention.ts"
@@ -22,7 +22,15 @@ test("zgoda: liczy się tylko zapisany wybór z obecnej wersji banera", () => {
 })
 
 test("serwer: zdarzenia, próba, kasa i audyt sprawdzają zgodę, zanim zapiszą zdarzenie albo źródło", () => {
-  for (const p of ["mf/event", "mf/trial/start", "mf/checkout", "audyt"]) assert.match(plik(`app/api/${p}/route.ts`), /statsConsent\(request\)/, p)
+  for (const p of ["mf/event", "mf/trial/start", "mf/checkout", "audyt", "szpulka/zapis"]) assert.match(plik(`app/api/${p}/route.ts`), /statsConsent\(request\)/, p)
+})
+
+test("lista testów Szpulki: źródło tylko po zgodzie, zapisujemy samo utm_ bez fbclid", () => {
+  const u = parseUtm({ utm_source: "ig", utm_campaign: "bio", fbclid: "abc", inne: "x" })
+  assert.equal(u.fbclid, "abc") // sklep go potrzebuje
+  assert.deepEqual(onlyUtm(u), { utm_source: "ig", utm_campaign: "bio" })
+  assert.match(plik("app/api/szpulka/zapis/route.ts"), /utm: statsConsent\(request\) \? parseUtm\(b\.utm\) : \{\}/)
+  assert.match(plik("app/api/szpulka/_serwer.ts"), /const utm = onlyUtm\(d\.utm\)[\s\S]*db\.json\(utm\)/)
 })
 
 test("własny dziennik: strona wysyła tylko nazwy, które serwer przyjmuje; lista oczekujących zostaje poza nim", () => {
@@ -59,8 +67,11 @@ test("czyszczenie po 14 miesiącach: raz na dobę w zadaniu z bazy, nie przy ruc
 })
 
 test("polityka: sklep w sekcjach 2–5 zgodnie z działaniem strony", () => {
-  assert.match(punkt(2, "Dziennik zdarzeń sprzedaży po stronie serwera"), /Tylko po Twojej zgodzie na statystyki zapisujemy też wejście na stronę sklepu.*przyszły \(lit\. a\)\. Na stronie Szpulki, tylko po Twojej zgodzie/)
+  assert.match(punkt(2, "Dziennik zdarzeń sprzedaży po stronie serwera"), /Tylko po Twojej zgodzie na statystyki zapisujemy w nim też wejście na stronę sklepu.*braki w formularzu zamówienia.*przyszły \(lit\. a\)\. Na stronie Szpulki, tylko po Twojej zgodzie/)
   assert.ok(punkt(3, "Statystyki (po zgodzie)").endsWith("mf_utm (źródło wejścia) i mf_seen (znacznik, że wejście już policzono). Oba wpisy znikają po zamknięciu karty albo po wycofaniu zgody."))
   assert.ok(punkt(4, "Vercel Inc.").includes("Jeśli zgodzisz się na statystyki, Stripe dostaje z zamówieniem także źródło wejścia (utm_, fbclid)."))
   assert.ok(punkt(5, "Dziennik zdarzeń sprzedaży i źródło wejścia przy próbie: 14 miesięcy."))
+  // Audyt i lista testów: źródło wejścia tylko po zgodzie na statystyki; przy liście testów bez fbclid.
+  assert.match(punkt(8, "Jakie dane:"), /tylko po Twojej zgodzie na statystyki, źródło wejścia z adresu strony \(utm_ i fbclid\)/)
+  assert.match(punkt(9, "Jakie dane:"), /tylko po Twojej zgodzie na statystyki, źródło wejścia z adresu strony \(utm_\)\.$/)
 })

@@ -97,6 +97,9 @@ export function parseUtm(raw: unknown): Record<string, string> {
   return utm
 }
 
+/** Samo utm_, bez fbclid (parseUtm przepuszcza go dla sklepu). Lista testów Szpulki zapisuje tylko utm_, tak jak mówi polityka. */
+export const onlyUtm = (utm: Record<string, string>) => Object.fromEntries(Object.entries(utm).filter(([k]) => k.startsWith("utm_")))
+
 export function parseCheckoutInput(body: unknown): CheckoutInput {
   if (!body || typeof body !== "object") throw new InputError("Nieprawidłowe dane")
   const b = body as Record<string, unknown>
