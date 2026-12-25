@@ -99,7 +99,7 @@ export default function Home() {
 
       <main>
         {/* 1. Hero (z formularzem audytu, gdy audyt włączony) */}
-        <section id={audyt ? "audyt" : "start"} aria-labelledby="home-title" className="mf-wrap scroll-mt-6 pt-10 md:pt-16 lg:grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-start lg:gap-14">
+        <section id={audyt ? "audyt" : "start"} aria-labelledby="home-title" className="mf-wrap start-niski scroll-mt-6 pt-10 md:pt-16 lg:grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-start lg:gap-14">
           <div className="min-w-0">
             <h1 id="home-title" className="max-w-[16ch] text-balance text-[clamp(2.6rem,7vw,5.6rem)] font-extrabold leading-[0.96] tracking-[-0.04em]">
               Rolki, które przyprowadzają klientów do Twojej firmy
@@ -114,7 +114,7 @@ export default function Home() {
             ) : (
               <>
                 <p className="mf-lead mt-6 max-w-[46ch]">Nagrania, montaż i reklamy Meta dla małych firm. Zacznij od 20 minut rozmowy o Twoich rolkach.</p>
-                <a href="#rezerwacja" className="mf-press mt-8 inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-[var(--h-ink)] px-7 text-[16px] font-bold text-[var(--h-bg)] hover:opacity-90">
+                <a href="#rezerwacja" className="mf-press start-przycisk mt-8 inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-[var(--h-ink)] px-7 text-[16px] font-bold text-[var(--h-bg)] hover:opacity-90">
                   Umów rozmowę <ArrowRight className="size-[18px]" strokeWidth={2.25} aria-hidden />
                 </a>
               </>

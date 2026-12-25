@@ -305,6 +305,36 @@ html:has(.mf-page), body:has(.mf-page) { overflow-x: clip; }
 .mf-lead { font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.45; color: var(--h-ink-2); }
 .mf-num { font-size: clamp(3.4rem, 6.4vw, 5.75rem); font-weight: 800; line-height: 0.9; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
 .mf-tone-dark { background: var(--mf-dark); color: var(--mf-dark-ink); --h-ink: var(--mf-dark-ink); --h-ink-2: var(--mf-dark-ink-2); --h-surface: var(--mf-dark-surface); --h-surface-hover: #2c2c2e; --h-bg: var(--mf-dark); }
+/* Baner zgód. Linki w osobnym wierszu z polem dotyku 44 px. Na niskim telefonie przewija się tylko treść: linki i oba przyciski są zawsze widoczne. */
+.zgody-linki > * { display: inline-flex; min-height: 44px; align-items: center; }
+.zgody button { white-space: nowrap; }
+@media (max-width: 767px) {
+  .zgody-linki { margin-top: -6px; }
+  .zgody-tekst { max-height: max(4.05em, calc(100svh - 720px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .zgody-tekst::-webkit-scrollbar { display: none; }
+  .zgody-tekst:focus-visible { outline: 2px solid #1d1d1f; outline-offset: 2px; border-radius: 4px; }
+  .zgody-tekst[data-dalej] { mask-image: linear-gradient(#000 calc(100% - 1.5em), rgb(0 0 0 / 0.25)); }
+}
+@media (max-width: 359px) {
+  .zgody { padding: 10px; }
+  .zgody .grid > button { padding-inline: 4px; font-size: 13px; letter-spacing: -0.01em; }
+}
+/* Niski ekran telefonu: ciaśniejszy pierwszy ekran, żeby główny przycisk był nad otwartym banerem zgód. */
+@media (max-width: 767px) and (max-height: 760px) {
+  .start-niski { padding-top: 20px; }
+  .start-niski h1 { font-size: clamp(2.2rem, 11.2vw, 2.75rem); }
+  .start-niski .mf-lead { margin-top: 14px; font-size: 1.0625rem; line-height: 1.4; }
+  .start-niski .start-przycisk { margin-top: 18px; }
+}
+@media (min-width: 768px) and (max-height: 900px) { .start-sklep { padding-top: 56px; } }
+/* Bardzo niski (np. iPhone SE z paskami przeglądarki): w sklepie przycisk zaraz pod hasłem, bo nad nim bywa jeszcze pasek trybu testowego. */
+@media (max-width: 767px) and (max-height: 600px) {
+  .start-niski { padding-top: 10px; }
+  .start-niski h1 { font-size: 2.2rem; }
+  .start-sklep { display: flex; flex-direction: column; }
+  .start-sklep > * { width: 100%; }
+  .start-sklep > h1, .start-sklep > .start-przycisk { order: -1; }
+}
 /* Pas klientów: monochromatycznie, kolor po najechaniu / fokusie. */
 .mf-client > * { opacity: 0.72; transition: opacity 0.3s ease, filter 0.3s ease; }
 .mf-client > img { filter: brightness(0) invert(1); }

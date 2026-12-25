@@ -70,12 +70,12 @@ export default function MontujBezMontazysty() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
 
       {/* 0f: pierwszy ekran w stylu Apple. Hasło bez zmian (decyzja Wiktorii), jedno zdanie, dwie akcje, gwarancja. Telefon z rolką obraca się przy przewijaniu. */}
-      <section className="mf-wrap pt-14 text-center md:pt-24" aria-labelledby="hero-title">
+      <section className="mf-wrap start-niski start-sklep pt-14 text-center md:pt-24" aria-labelledby="hero-title">
         <h1 id="hero-title" className="mf-display mx-auto max-w-[13ch] md:max-w-[16ch]">Montuj swoje filmy i rolki w AI! Bez montażysty</h1>
         <p className="mf-lead mx-auto mt-7 max-w-[40ch]">
           Wrzucasz nagranie z telefonu, wybierasz styl i dostajesz gotową rolkę w kolorach swojej firmy. W Claude Code, na Twoim komputerze.
         </p>
-        <div id="hero-cta" className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
+        <div id="hero-cta" className="start-przycisk mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
           <BuyButton source="hero">Kupuję za {p.priceLabel}</BuyButton>
           {TRIAL ? (
             <Link href={TRIAL} className="inline-flex min-h-11 items-center text-[17px] font-semibold underline decoration-[var(--h-accent)] decoration-2 underline-offset-4">Wypróbuj za darmo na 1 rolce</Link>
