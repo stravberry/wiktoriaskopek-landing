@@ -7,14 +7,16 @@ import { ArrowDown, ArrowRight, Loader2, X } from "lucide-react"
 import { MF_BASE_PATH, MF_PRODUCTS, MF_TEXT, type MfProductId } from "@/lib/mf/config"
 import { hasAnalyticsConsent, trackEvent, useConsent } from "@/components/consent/consent-provider"
 import { captureUtm, getUtm, utmForEvents } from "@/lib/mf/utm-client"
+import type { ClientEvent } from "@/lib/mf/events"
 
 // Szybki zakup (00-PLAN 0e, pkt 1): ten sam formularz w okienku (z każdego przycisku „Kup”) i w sekcji #zamowienie.
 // Do kasy: wariant (domyślnie program) + 2 wymagane zgody + przycisk. E-mail podaje się w Stripe, login GitHub po zakupie na koncie.
 
 const BUY_EVENT = "mf:buy"
 
-/** Zdarzenie do własnego dziennika i do Vercel Analytics. Oba tylko po zgodzie na statystyki: bez niej nic nie czytamy i nic nie wysyłamy. */
-export function logFunnel(event: string, props: Record<string, string> = {}) {
+/** Zdarzenie do własnego dziennika i do Vercel Analytics. Oba tylko po zgodzie na statystyki: bez niej nic nie czytamy i nic nie wysyłamy.
+ *  Typ ClientEvent pilnuje, żeby nie wysyłać nazw, które serwer odrzuci (400). */
+export function logFunnel(event: ClientEvent, props: Record<string, string> = {}) {
   if (!hasAnalyticsConsent()) return
   if (document.documentElement.dataset.mfPreview) return // strona podglądu układu (dev): bez zdarzeń
   const body = JSON.stringify({ event, props: { ...utmForEvents(), ...props, device: window.matchMedia("(max-width: 767px)").matches ? "mobile" : "desktop" } })
@@ -104,7 +106,8 @@ export function BuyForm({ initialProduct = "paczka", compact = false }: { initia
       if (data.waitlist) {
         setWaitlist(true)
         setBusy(false)
-        logFunnel("waitlist_shown", { product })
+        // Tylko Vercel Analytics: własnego dziennika listy oczekujących nie opisuje polityka prywatności.
+        trackEvent("waitlist_shown", { product })
         return
       }
       if (!res.ok || !data.url) throw new Error(data.error || "Nie udało się rozpocząć płatności.")
@@ -190,7 +193,7 @@ function WaitlistForm() {
     setBusy(false)
     if (!res || !res.ok) return setError(data.error || "Nie udało się zapisać. Spróbuj ponownie.")
     setOk(true)
-    logFunnel("waitlist_joined")
+    trackEvent("waitlist_joined") // tylko Vercel Analytics, jak wyżej
   }
   if (ok) return <p role="status" className="rounded-2xl bg-[var(--h-bg)] p-5 text-[17px] font-semibold">Zapisane. Napiszemy, gdy sprzedaż ruszy.</p>
   return (

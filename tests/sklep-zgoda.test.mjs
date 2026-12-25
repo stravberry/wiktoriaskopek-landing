@@ -1,11 +1,12 @@
 // Sklep: dziennik zdarzeń z przeglądarki i źródło wejścia tylko po zgodzie na statystyki.
 import assert from "node:assert/strict"
-import { readFileSync } from "node:fs"
+import { globSync, readFileSync } from "node:fs"
 import test from "node:test"
 import { BANNER_VERSION } from "../lib/mf/config.ts"
 import { parseConsent } from "../lib/mf/consent.ts"
 import { ATTR_KEYS, NO_SOURCE } from "../lib/mf/core.ts"
 import { purchaseProps, purchaseSource } from "../lib/mf/db.ts"
+import { CLIENT_EVENTS } from "../lib/mf/events.ts"
 import { cleanEventLog } from "../lib/mf/retention.ts"
 import { PRIVACY_SECTIONS } from "../lib/privacy-policy.ts"
 
@@ -22,6 +23,16 @@ test("zgoda: liczy się tylko zapisany wybór z obecnej wersji banera", () => {
 
 test("serwer: zdarzenia, próba, kasa i audyt sprawdzają zgodę, zanim zapiszą zdarzenie albo źródło", () => {
   for (const p of ["mf/event", "mf/trial/start", "mf/checkout", "audyt"]) assert.match(plik(`app/api/${p}/route.ts`), /statsConsent\(request\)/, p)
+})
+
+test("własny dziennik: strona wysyła tylko nazwy, które serwer przyjmuje; lista oczekujących zostaje poza nim", () => {
+  const zrodla = globSync("components/**/*.tsx").map(plik).join("\n")
+  const nazwy = [...zrodla.matchAll(/(?:logFunnel|zdarzenie)\("(\w+)"/g)].map((m) => m[1])
+  assert.ok(nazwy.includes("buy_click") && nazwy.includes("szp_signup"))
+  assert.deepEqual(nazwy.filter((n) => !CLIENT_EVENTS.includes(n)), [])
+  // Polityka i baner nie opisują zdarzeń listy oczekujących w dzienniku, więc ani strona ich nie wysyła, ani serwer nie przyjmuje.
+  assert.deepEqual(CLIENT_EVENTS.filter((n) => n.startsWith("waitlist")), [])
+  assert.match(plik("app/api/mf/event/route.ts"), /CLIENT_EVENTS/)
 })
 
 test("zakup bez zgody nie dostaje źródła zapisanego przy próbie, a próba zostaje policzona", () => {

@@ -10,12 +10,13 @@ const kup = (page) => page.getByRole("button", { name: /Kupuję za/ }).first()
 const odrzuc = (page) => page.getByRole("button", { name: "Odrzucam wszystkie" }).click()
 const przyjmij = (page) => page.getByRole("button", { name: "Akceptuję wszystkie" }).click()
 
-async function podstaw(page) {
-  const w = { zdarzenia: [], kasa: [], proba: [], audyt: [] }
+async function podstaw(page, { lista = false } = {}) {
+  const w = { zdarzenia: [], kasa: [], proba: [], audyt: [], lista: [] }
   const lapie = (co, odp) => async (r) => { w[co].push(r.request().postDataJSON()); await r.fulfill(odp) }
   await page.route("**/api/consent", (r) => r.fulfill({ json: { ok: true } }))
   await page.route("**/api/mf/event", lapie("zdarzenia", { status: 204 }))
-  await page.route("**/api/mf/checkout", (r) => r.request().method() === "GET" ? r.fulfill({ json: { waitlist: false } }) : lapie("kasa", { json: { url: "/regulamin?kasa=1" } })(r))
+  await page.route("**/api/mf/checkout", (r) => r.request().method() === "GET" ? r.fulfill({ json: { waitlist: lista } }) : lapie("kasa", { json: { url: "/regulamin?kasa=1" } })(r))
+  await page.route("**/api/mf/lista", lapie("lista", { json: { ok: true } }))
   await page.route("**/api/mf/trial/start", lapie("proba", { json: { ok: true } }))
   await page.route("**/api/audyt/profil?*", (r) => r.fulfill({ json: { status: "nieznany" } }))
   await page.route("**/api/audyt", lapie("audyt", { json: { ok: true } }))
@@ -103,6 +104,22 @@ for (const zgoda of [false, true]) {
     await kupuj(page)
     expect(w.kasa).toEqual([{ product: "paczka", terms: true, digital: true, serviceStart: false, marketing: false, utm: zgoda ? ZRODLO : {} }])
     if (!zgoda) expect(w.zdarzenia).toEqual([])
+  })
+
+  test(`lista oczekujących: zapis działa ${zgoda ? "ze zgodą, a jego zdarzenie idzie tylko do Vercel Analytics" : "bez zgody i bez zdarzeń"}`, async ({ page }) => {
+    const w = await podstaw(page, { lista: true })
+    await page.goto(ADRES)
+    await (zgoda ? przyjmij : odrzuc)(page)
+    const f = page.locator("form", { has: page.locator("#mf-lista-email") }).first()
+    await f.locator("#mf-lista-email").fill("test@example.com")
+    await f.getByRole("checkbox").check()
+    await f.getByRole("button", { name: "Dajcie znać, gdy ruszy" }).click()
+    await expect(page.getByText("Zapisane. Napiszemy, gdy sprzedaż ruszy.")).toBeVisible()
+    expect(w.lista).toEqual([{ email: "test@example.com", marketing: true }])
+    await page.waitForTimeout(400)
+    expect(w.zdarzenia.map((z) => z.event)).toEqual(zgoda ? ["landing_view"] : [])
+    const vercel = await page.evaluate(() => (window.vaq ?? []).filter(([t]) => t === "event").map(([, e]) => e.name))
+    expect(vercel.includes("waitlist_joined")).toBe(zgoda)
   })
 
   test(`darmowa próba: ${opis}`, async ({ page }) => {
