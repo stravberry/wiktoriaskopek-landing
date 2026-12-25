@@ -135,7 +135,8 @@ export function Zapis({ zapisy }: { zapisy: boolean }) {
               <Turnstile action="szpulka-zapis" onToken={setToken} resetKey={reset} />
               <button type="submit" className="sz-przycisk" disabled={wysylam || (Boolean(TURNSTILE_SITE_KEY) && !token)}>{wysylam ? zapis.wysylam : PRZYCISK.zapis}</button>
               {bladPola("zapis")}
-              <p className="sz-drobny">Administratorem Twoich danych jest {SELLER.name}, {SELLER.address}, {SELLER.email}. Użyjemy ich, żeby pisać o testach i starcie {NAZWA.d}. Możesz wycofać zgodę, zażądać dostępu do danych lub ich usunięcia i złożyć skargę do Prezesa UODO. Szczegóły: <Link href="/polityka-prywatnosci">polityka prywatności, sekcja 9</Link>.</p>
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- przejście przez Link zostawiało czytelnika na górze polityki zamiast w sekcji 9 */}
+              <p className="sz-drobny">Administratorem Twoich danych jest {SELLER.name}, {SELLER.address}, {SELLER.email}. Użyjemy ich, żeby pisać o testach i starcie {NAZWA.d}. Możesz wycofać zgodę, zażądać dostępu do danych lub ich usunięcia i złożyć skargę do Prezesa UODO. Szczegóły: <a href="/polityka-prywatnosci#9-lista-testow-szpulki">polityka prywatności, sekcja 9</a>.</p>
             </form>
           )}
 

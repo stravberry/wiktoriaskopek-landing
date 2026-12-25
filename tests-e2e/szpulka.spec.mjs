@@ -188,6 +188,7 @@ test.describe("przycisk filmu pod obrazem (sekcje 2, 3 i 5)", () => {
       await page.setViewportSize({ width: szer, height: wys })
       await page.goto("/szpulka")
       await page.locator("#co-zrobisz").getByRole("radio", { name: "YouTube" }).check()
+      await page.mouse.move(0, 0) // kursor nad inną kartą przełącza grający film, a z nim przycisk
       const wiersze = page.locator(".sz-film-wiersz")
       await expect(wiersze).toHaveCount(5)
       for (const w of await wiersze.all()) {
@@ -215,5 +216,95 @@ test.describe("przycisk filmu pod obrazem (sekcje 2, 3 i 5)", () => {
       expect(k.pole).toBeGreaterThanOrEqual(44)
       if (i) { expect(k.gora - kroki[i - 1].dol).toBeGreaterThanOrEqual(56); expect(k.gora - kroki[i - 1].dol).toBeLessThanOrEqual(64) }
     })
+  })
+})
+
+// Zdarzenia z /szpulka idą na serwer tylko po zgodzie na statystyki. Test przechwytuje żądania, nic nie trafia do bazy.
+test.describe("zgoda na statystyki i zdarzenia", () => {
+  async function podsluch(page) {
+    const zdarzenia = []
+    await page.route("**/api/consent", (r) => r.fulfill({ json: { ok: true } }))
+    await page.route("**/api/mf/event", (r) => { zdarzenia.push(r.request().postDataJSON()); return r.fulfill({ status: 204 }) })
+    return zdarzenia
+  }
+  // Zakładka, film, pytanie i główny przycisk: wszystko, co na stronie wysyła zdarzenia bez zapisów.
+  async function klikaj(page) {
+    await page.locator("#co-zrobisz").getByRole("radio", { name: "Wakacje" }).check()
+    await page.locator("#kontrola input[type=radio]").nth(2).check({ force: true })
+    await page.locator("#pytania summary").nth(1).click()
+    await page.locator(".sz-start-film .sz-film-przycisk").click()
+    await page.locator(".sz-start-film .sz-film-przycisk").click()
+    await page.locator("[data-sekcja=start] a.sz-przycisk").click()
+    await page.waitForTimeout(600)
+  }
+
+  test("bez decyzji i po odmowie: zero żądań, także bez odczytu typu urządzenia", async ({ page }) => {
+    const zdarzenia = await podsluch(page)
+    await page.goto("/szpulka")
+    await klikaj(page)
+    expect(zdarzenia).toEqual([])
+    await page.getByRole("button", { name: "Odrzucam wszystkie" }).click()
+    // Otwarcie pytania nie robi nic poza zdarzeniem, więc każdy odczyt szerokości ekranu pochodziłby z niego.
+    // Najpierw przewijamy: filmy mijane po drodze też czytają szerokość, żeby wybrać plik.
+    await page.locator("#pytania summary").nth(2).scrollIntoViewIfNeeded()
+    await page.waitForTimeout(1500)
+    await page.evaluate(() => {
+      window.odczyty = 0
+      const stare = window.matchMedia.bind(window)
+      window.matchMedia = (q) => { if (q === "(max-width: 767px)") window.odczyty++; return stare(q) }
+    })
+    await page.locator("#pytania summary").nth(2).click()
+    await page.waitForTimeout(400)
+    expect(await page.evaluate(() => window.odczyty)).toBe(0)
+    expect(zdarzenia).toEqual([])
+    await page.reload()
+    await page.waitForTimeout(400)
+    expect(zdarzenia).toEqual([])
+  })
+
+  test("zgoda: zdarzenie wysłane, bez zaległych sprzed zgody; po cofnięciu znów zero", async ({ page }) => {
+    const zdarzenia = await podsluch(page)
+    await page.goto("/szpulka")
+    await page.locator("#co-zrobisz").getByRole("radio", { name: "Wakacje" }).check()
+    await page.getByRole("button", { name: "Akceptuję wszystkie" }).click()
+    await page.waitForTimeout(400)
+    expect(zdarzenia).toEqual([])
+    await page.locator("#co-zrobisz").getByRole("radio", { name: "YouTube" }).check()
+    await expect.poll(() => zdarzenia).toEqual([{ event: "szp_tab", props: { device: "desktop", placement: "youtube" } }])
+
+    await page.getByRole("button", { name: "Ustawienia cookies" }).click()
+    const statystyki = page.getByRole("switch", { name: "Statystyki" })
+    await expect(statystyki).toBeChecked()
+    const przeladowanie = page.waitForEvent("load")
+    await statystyki.uncheck()
+    await page.getByRole("button", { name: "Zapisz wybór" }).click()
+    await przeladowanie
+    zdarzenia.length = 0
+    await klikaj(page)
+    expect(zdarzenia).toEqual([])
+  })
+
+  test("zapis na testy działa bez zgody na statystyki i nie wysyła zdarzeń", async ({ page }) => {
+    const zdarzenia = await podsluch(page)
+    await page.goto("/szpulka")
+    test.skip((await page.locator('#zapis input[type="email"]').count()) === 0, "zapisy wyłączone")
+    let wyslane = 0
+    await page.route("**/api/szpulka/zapis", (r) => { wyslane++; return r.fulfill({ json: { ok: true } }) })
+    await page.getByRole("button", { name: "Odrzucam wszystkie" }).click()
+    await page.locator('#zapis input[type="email"]').fill("test@example.com")
+    await page.locator('#zapis input[type="checkbox"]').check()
+    await page.locator('#zapis button[type="submit"]').click()
+    await expect.poll(() => wyslane).toBe(1)
+    await expect(page.locator('#zapis input[type="email"]')).toHaveCount(0)
+    expect(zdarzenia).toEqual([])
+  })
+
+  test("link „polityka prywatności, sekcja 9” otwiera sekcję 9", async ({ page }) => {
+    await page.goto("/szpulka")
+    test.skip((await page.locator('#zapis input[type="email"]').count()) === 0, "zapisy wyłączone")
+    await page.getByRole("button", { name: "Odrzucam wszystkie" }).click()
+    await page.getByRole("link", { name: "polityka prywatności, sekcja 9" }).click()
+    await expect(page).toHaveURL(/\/polityka-prywatnosci#9-lista-testow-szpulki$/)
+    await expect(page.getByRole("heading", { name: "9. Lista testów Szpulki" })).toBeInViewport()
   })
 })

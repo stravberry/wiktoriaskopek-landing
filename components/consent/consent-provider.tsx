@@ -40,6 +40,9 @@ type Ctx = { state: ConsentState | null; ready: boolean; open: () => void; grant
 const ConsentCtx = createContext<Ctx>({ state: null, ready: false, open: () => {}, grant: () => {} })
 export const useConsent = () => useContext(ConsentCtx)
 
+/** Czy jest teraz ważna zgoda na statystyki. Czyta zapisany wybór za każdym razem, więc cofnięcie działa od razu. */
+export const hasAnalyticsConsent = () => !!read()?.analytics
+
 /** Zdarzenie analityczne tylko po zgodzie „analytics”. */
 export function trackEvent(name: string, props?: Record<string, string | number | boolean>) {
   if (read()?.analytics) track(name, props)

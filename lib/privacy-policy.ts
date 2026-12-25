@@ -2,7 +2,7 @@
 // Wersja: POLICY_VERSION w lib/mf/config.ts (zapisywana w dzienniku zgód). Nie jest poradą prawną.
 import { SELLER } from "./mf/config.ts"
 
-export const PRIVACY_UPDATED = "27 listopada 2026 (wersja polityka-2026-11-27-4: darmowy audyt Instagrama i porady e-mail)"
+export const PRIVACY_UPDATED = "25 grudnia 2026 (wersja polityka-2026-12-25-1: dodana lista testów Szpulki i zdarzenia na jej stronie)"
 
 export const PRIVACY_SECTIONS: { title: string; items: string[] }[] = [
   {
@@ -20,7 +20,7 @@ export const PRIVACY_SECTIONS: { title: string; items: string[] }[] = [
       "Formularz „Odstąp od umowy”: imię i nazwisko, e-mail, numer zamówienia i treść oświadczenia (lit. c).",
       "Zgody na cookies: losowy identyfikator zgody, data, wybór kategorii, wersja banera i polityki, język i adres podstrony. Bez adresu IP i bez odcisku przeglądarki (lit. c w zw. z art. 7 ust. 1 RODO).",
       "Darmowa próba MontageFrames: e-mail, ustawienia marki (nazwa, kolory, font, styl, opcjonalnie logo, ton i odbiorcy), nagranie, które wgrywasz, i gotowa rolka próbna ze znakiem wodnym, a także treść i czas zgody na przetworzenie nagrania — żeby zmontować próbną rolkę (lit. b, a dla nagrania z Twoim wizerunkiem i głosem także Twoja zgoda, lit. a). Wgrywasz nagranie tylko z sobą albo z osobami, które się na to zgodziły. Montaż próby wykonuje program MontageFrames na komputerze administratora, a transkrypcja działa lokalnie, bez zewnętrznych usług AI.",
-      "Dziennik zdarzeń sprzedaży po stronie serwera (np. kliknięcie „Kup”, rozpoczęcie płatności, zakup, etapy próby): bez plików cookies i bez identyfikatora urządzenia, a dla zalogowanych ze skrótem (hash) adresu e-mail — żeby mierzyć działanie sklepu i próby (lit. f). Zapisujemy też źródło wejścia z adresu strony (parametry utm_ i fbclid): w pamięci karty przeglądarki (sessionStorage, znika po zamknięciu karty), przy próbie i przy zamówieniu, żeby wiedzieć, z której kampanii przyszedł zakup (lit. f).",
+      "Dziennik zdarzeń sprzedaży po stronie serwera (np. kliknięcie „Kup”, rozpoczęcie płatności, zakup, etapy próby): bez plików cookies i bez identyfikatora urządzenia, a dla zalogowanych ze skrótem (hash) adresu e-mail — żeby mierzyć działanie sklepu i próby (lit. f). Zapisujemy też źródło wejścia z adresu strony (parametry utm_ i fbclid): w pamięci karty przeglądarki (sessionStorage, znika po zamknięciu karty), przy próbie i przy zamówieniu, żeby wiedzieć, z której kampanii przyszedł zakup (lit. f). Na stronie Szpulki, tylko po Twojej zgodzie na statystyki, zapisujemy też kliknięcia (przycisk, zakładka, film, pytanie, formularz) i to, czy ekran jest telefonem czy komputerem, żeby ocenić, co na stronie jest przydatne (lit. a).",
       "Darmowy audyt Instagrama: szczegóły w sekcji 8.",
       "Ochrona formularzy przed botami (formularz kontaktowy, zapis na darmową próbę, formularz odstąpienia, darmowy audyt Instagrama, zapis na testy Szpulki): Cloudflare Turnstile sprawdza, czy formularz wysyła człowiek. Przetwarza przy tym adres IP i techniczne cechy przeglądarki i urządzenia, a nam przekazuje tylko wynik sprawdzenia — żeby chronić formularze przed spamem i nadużyciami (lit. f). Bez tego sprawdzenia formularza nie da się wysłać.",
       "Statystyki odwiedzin (Vercel Analytics) — tylko po Twojej zgodzie (lit. a). Marketing e-mail — tylko po osobnej zgodzie przy zamówieniu, przy zapisie na próbę, przy audycie Instagrama albo przy zapisie na testy Szpulki (lit. a).",
@@ -87,10 +87,11 @@ export const PRIVACY_SECTIONS: { title: string; items: string[] }[] = [
   {
     title: "9. Lista testów Szpulki",
     items: [
+      "Ta sekcja dotyczy osób, które zapiszą się na testy Szpulki. Dopóki formularz zapisu nie jest dostępny na stronie, nie zbieramy tych danych.",
       "Jakie dane: e-mail, treść i wersja zgody, daty zapisu, potwierdzenia i wypisania, źródło wejścia z adresu strony (utm_), skrót (hash) adresu IP oraz, jeśli odpowiesz, co i na jakim sprzęcie chcesz montować.",
       "Po co i na jakiej podstawie: żeby pisać o testach i starcie Szpulki, w tym wysyłać informacje handlowe o niej, na podstawie Twojej zgody (art. 6 ust. 1 lit. a RODO). Na podstawie uzasadnionego interesu (lit. f): skrót IP chroni formularz przed nadużyciami, odpowiedzi pomagają zaplanować testy, źródło wejścia pokazuje, skąd przychodzą zapisy, a dowód zgody pozwala wykazać, że ją mieliśmy, i bronić się przed roszczeniami. Podanie danych jest dobrowolne, ale bez e-maila nie możemy Cię zapisać.",
       "Potwierdzenie i wypisanie: wysyłamy jeden mail z linkiem ważnym 7 dni. Bez potwierdzenia nie piszemy więcej. Zgodę wycofasz w każdej chwili linkiem w każdym mailu; nie wpływa to na zgodność z prawem wcześniejszego przetwarzania.",
-      "Jak długo: niepotwierdzone zapisy usuwamy po 7 dniach, skrót IP najpóźniej po 7 dniach. Potwierdzone dane trzymamy, aż się wypiszesz albo zamkniemy listę po starcie Szpulki. Potem usuwamy odpowiedzi i źródło wejścia, a e-mail, treść i wersję zgody oraz daty przechowujemy jeszcze 5 lat jako dowód zgody.",
+      "Jak długo: niepotwierdzone zapisy i skrót IP usuwamy po 7 dniach (czyszczenie działa raz dziennie). Potwierdzone dane trzymamy, aż się wypiszesz albo zamkniemy listę po starcie Szpulki. Potem usuwamy odpowiedzi i źródło wejścia, a e-mail, treść i wersję zgody oraz daty przechowujemy jeszcze 5 lat jako dowód zgody.",
       "Masz prawo sprzeciwu wobec przetwarzania opartego na uzasadnionym interesie (art. 21 RODO). Odbiorców danych opisuje sekcja 4, a pozostałe prawa sekcja 6.",
     ],
   },
