@@ -75,6 +75,7 @@
   .szpulka .sz-kadry figure, .szpulka .sz-kadry figure:nth-child(n) { flex: 1 1 0; width: auto; height: 300px; }
   .szpulka .sz-kadry figure:nth-child(3n + 1) { flex-grow: 0.7; }
   .szpulka .sz-kadry figure[data-wybrany="true"] { flex-grow: 1.5; width: auto; }
+  .szpulka .sz-kadry svg { inset: -6px 0; width: 100%; height: calc(100% + 12px); }
   .szpulka .sz-panel { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: start; }
   .szpulka .sz-kontrola { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: center; }
 }
