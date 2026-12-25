@@ -305,12 +305,12 @@ html:has(.mf-page), body:has(.mf-page) { overflow-x: clip; }
 .mf-lead { font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.45; color: var(--h-ink-2); }
 .mf-num { font-size: clamp(3.4rem, 6.4vw, 5.75rem); font-weight: 800; line-height: 0.9; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
 .mf-tone-dark { background: var(--mf-dark); color: var(--mf-dark-ink); --h-ink: var(--mf-dark-ink); --h-ink-2: var(--mf-dark-ink-2); --h-surface: var(--mf-dark-surface); --h-surface-hover: #2c2c2e; --h-bg: var(--mf-dark); }
-/* Baner zgód. Linki w osobnym wierszu z polem dotyku 44 px. Na niskim telefonie przewija się tylko treść: linki i oba przyciski są zawsze widoczne. */
+/* Baner zgód. Linki w osobnym wierszu z polem dotyku 44 px. Treść na telefonie mieści się cała; gdy ekran jest bardzo niski albo czcionka powiększona, przewija się tylko ona: linki i oba przyciski są zawsze widoczne. */
 .zgody-linki > * { display: inline-flex; min-height: 44px; align-items: center; }
 .zgody button { white-space: nowrap; }
 @media (max-width: 767px) {
   .zgody-linki { margin-top: -6px; }
-  .zgody-tekst { max-height: max(4.05em, calc(100svh - 720px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .zgody-tekst { max-height: max(4.05em, calc(100svh - 490px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
   .zgody-tekst::-webkit-scrollbar { display: none; }
   .zgody-tekst:focus-visible { outline: 2px solid #1d1d1f; outline-offset: 2px; border-radius: 4px; }
   .zgody-tekst[data-dalej] { mask-image: linear-gradient(#000 calc(100% - 1.5em), rgb(0 0 0 / 0.25)); }
@@ -342,6 +342,24 @@ html:has(.mf-page), body:has(.mf-page) { overflow-x: clip; }
   .start-niski .start-przycisk { margin-top: 18px; }
 }
 @media (min-width: 768px) and (max-height: 900px) { .start-sklep { padding-top: 56px; } }
+/* Komputer z niskim oknem (typowy laptop): baner w jednym rzędzie (treść obok przycisków), a pierwszy ekran dopasowany do wysokości okna, żeby główny przycisk był nad banerem. */
+@media (min-width: 768px) and (max-height: 880px) {
+  .start-niski { padding-top: 32px; }
+  .start-niski h1 { font-size: clamp(3rem, min(7vw, calc(23svh - 93px)), 5.6rem); }
+  .start-niski .mf-lead { margin-top: 18px; font-size: 1.1875rem; }
+  .start-niski .start-przycisk { margin-top: 22px; }
+  .start-niski .start-przycisk + a { margin-top: 10px; }
+  .start-sklep { padding-top: 24px; }
+  .start-sklep h1 { font-size: clamp(3rem, min(7.2vw, calc(24svh - 88px)), 6rem); }
+  .start-sklep .mf-lead { max-width: 58ch; text-wrap: balance; }
+}
+@media (min-width: 1024px) and (max-height: 880px) {
+  .zgody { display: grid; grid-template-columns: minmax(0, 1fr) 372px; align-items: center; gap: 32px; max-width: 1160px; bottom: 12px; padding: 14px 20px 16px; }
+  .zgody > p { font-size: 14px; line-height: 1.45; }
+  .zgody > div { display: block; margin: 0; }
+  .zgody > div > .grid { width: auto; }
+  .zgody-linki { margin-top: -4px; font-size: 14px; }
+}
 /* Bardzo niski (np. iPhone SE z paskami przeglądarki): w sklepie przycisk zaraz pod hasłem, bo nad nim bywa jeszcze pasek trybu testowego. */
 @media (max-width: 767px) and (max-height: 600px) {
   .start-niski { padding-top: 10px; }

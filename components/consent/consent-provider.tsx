@@ -68,7 +68,7 @@ export default function ConsentProvider({ children, lang = "pl" }: { children: R
   useEffect(() => {
     if (bannerOpen) document.fonts.ready.then(() => setFontsReady(true))
   }, [bannerOpen])
-  // Niski ekran telefonu: przewija się sam tekst banera (app/globals.css, .zgody-tekst). „dalej” = poniżej jest jeszcze tekst.
+  // Zabezpieczenie (bardzo niski ekran, powiększona czcionka): przewija się sam tekst banera (app/globals.css, .zgody-tekst). „dalej” = poniżej jest jeszcze tekst.
   const tekst = useRef<HTMLParagraphElement>(null)
   const [przewijanie, setPrzewijanie] = useState({ jest: false, dalej: false })
   const zmierz = useCallback(() => {
@@ -82,7 +82,7 @@ export default function ConsentProvider({ children, lang = "pl" }: { children: R
   const [draft, setDraft] = useState({ analytics: false, marketing: false, external: false })
   const pathname = usePathname()
   // Strona główna ma od 27.11 własną stopkę z linkiem „Ustawienia cookies” (components/home/home.tsx), więc pływający przycisk nie jest potrzebny.
-  // Landing Szpulki na telefonie: krótszy tekst banera, bo pełny zasłania film na pierwszym ekranie. Komputer i inne strony bez zmian.
+  // Telefon (poniżej 768 px): krótszy tekst banera (Prawnik, 25.12.2026), żeby cel, kalendarz i cofnięcie zgody było widać bez przewijania. Szpulka ma swój wariant z linkami w tekście. Komputer: pełny tekst.
   const krotki = /^(\/pl)?\/szpulka\/?$/.test(pathname ?? "")
   const noFooter = false && pathname === localeHref(lang, "/")
 
@@ -168,8 +168,10 @@ export default function ConsentProvider({ children, lang = "pl" }: { children: R
         <div role="dialog" aria-modal="false" aria-labelledby="consent-title" style={fontsReady ? undefined : { visibility: "hidden" }} className="zgody fixed inset-x-2 bottom-2 z-[100] mx-auto max-w-[760px] rounded-[22px] bg-white p-3 text-[#1d1d1f] shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_16px_48px_-12px_rgba(0,0,0,0.5)] md:bottom-4 md:p-5">
           <p ref={tekst} onScroll={zmierz} tabIndex={przewijanie.jest ? 0 : undefined} data-dalej={przewijanie.dalej || undefined} className={`${krotki ? "" : "zgody-tekst "}text-[14px] leading-[1.35] text-[#3a3a3f] md:text-[15px] md:leading-[1.45]`}>
             <strong id="consent-title" className="text-[#1d1d1f]">Wiktoria Skopek: pliki cookies.</strong>{" "}
-            {krotki && <span className="md:hidden">Za zgodą włączymy statystyki (Vercel Analytics i własny dziennik zdarzeń w sklepie i na stronie Szpulki) i kalendarz (Cal.com). Zgodę cofniesz w stopce.</span>}
-            <span className={krotki ? "max-md:hidden" : undefined}>Niezbędne pliki zapewniają działanie strony i zakupów. Za zgodą
+            <span className="md:hidden">{krotki
+              ? "Za zgodą włączymy statystyki (Vercel Analytics i własny dziennik zdarzeń w sklepie i na stronie Szpulki) i kalendarz (Cal.com). Zgodę cofniesz w stopce."
+              : "Za zgodą włączymy statystyki (Vercel i własne) i kalendarz Cal.com. Zgodę cofniesz w stopce."}</span>
+            <span className="max-md:hidden">Niezbędne pliki zapewniają działanie strony i zakupów. Za zgodą
             włączymy statystyki (Vercel Analytics i własny dziennik zdarzeń w sklepie i na stronie Szpulki) i kalendarz rezerwacji (Cal.com). Zgodę zmienisz lub cofniesz w „Ustawieniach cookies” w stopce, a zapisywanie
             plików ograniczysz też w przeglądarce. Strona działa także po odrzuceniu.</span>
             {krotki && <span className="md:hidden">{" "}{linki}</span>}

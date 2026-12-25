@@ -127,7 +127,7 @@ test.describe("baner cookies", () => {
   const baner = (page) => page.getByRole("dialog", { name: "Wiktoria Skopek: pliki cookies." })
   const wysokosc = async (page) => (await baner(page).boundingBox()).height
 
-  test("telefon: na /szpulka niski, z celem zgody i odmową tak samo widoczną jak zgoda; gdzie indziej pełny", async ({ page }) => {
+  test("telefon: na /szpulka niski, z celem zgody i odmową tak samo widoczną jak zgoda; gdzie indziej jeszcze krótszy", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 664 })
     await page.goto("/szpulka")
     await expect(baner(page)).toBeVisible()
@@ -139,7 +139,8 @@ test.describe("baner cookies", () => {
     expect(nie.height).toBe(tak.height)
     expect(nie.height).toBeGreaterThanOrEqual(44)
     await page.goto("/polityka-prywatnosci")
-    await expect(baner(page).getByText(/Niezbędne pliki zapewniają/)).toBeVisible()
+    await expect(baner(page).getByText("Za zgodą włączymy statystyki (Vercel i własne) i kalendarz Cal.com. Zgodę cofniesz w stopce.")).toBeVisible()
+    await expect(baner(page).getByText(/Niezbędne pliki zapewniają/)).toBeHidden()
   })
 
   test("komputer: na /szpulka pełny tekst", async ({ page }) => {
