@@ -79,7 +79,7 @@ test("wybór „YouTube” z sekcji 2 trafia do formularza i do wysyłki", async
   let wyslane = null
   await page.route("**/api/szpulka/zapis", (r) => { wyslane = r.request().postDataJSON(); return r.fulfill({ json: { ok: true } }) })
   await page.getByRole("button", { name: "Odrzucam wszystkie" }).click()
-  await page.locator("#co-zrobisz").getByText("YouTube", { exact: true }).click()
+  await page.locator("#co-zrobisz").getByRole("radio", { name: "YouTube" }).check()
   await expect(page.locator("#zapis").getByRole("button", { name: "YouTube" })).toHaveAttribute("aria-pressed", "true")
   await page.locator('#zapis input[type="email"]').fill("test@example.com")
   await page.locator('#zapis input[type="checkbox"]').check()
