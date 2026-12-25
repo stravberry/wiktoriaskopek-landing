@@ -123,7 +123,7 @@ test("przyklejony przycisk nie zasłania przycisków filmu, a bez zapisów znika
     const klatka = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 30))))
     const pasek = document.querySelector(".sz-pasek"), kroki = document.getElementById("jak-dziala")
     const w = { nadKrokami: 0, odKrokow: 0, zaslonil: 0 }
-    for (let y = 0; y < document.documentElement.scrollHeight; y += 80) {
+    for (let y = 0; y < document.documentElement.scrollHeight; y += 40) {
       window.scrollTo({ top: y, behavior: "instant" })
       await klatka()
       if (pasek.dataset.widoczny !== "true") continue

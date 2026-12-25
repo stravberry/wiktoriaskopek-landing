@@ -34,9 +34,14 @@ export function PasekTelefonu({ zapisy }: { zapisy: boolean }) {
       klatka = 0
       const wysokosc = pasek.current?.offsetHeight
       if (!wysokosc) return // komputer: paska nie ma
-      const widac = (el: Element | null, od = 0) => {
+      const widac = (el: Element | null) => {
         const r = el?.getBoundingClientRect()
-        return !!r && r.height > 0 && r.bottom > od && r.top < innerHeight
+        return !!r && r.height > 0 && r.bottom > 0 && r.top < innerHeight
+      }
+      // Przycisk filmu bywa dorysowany dopiero, gdy film rusza, więc liczy się jego stałe miejsce: 44 px, 8 px nad dołem filmu.
+      const naPrzycisku = (film: Element) => {
+        const dol = film.getBoundingClientRect().bottom - 8
+        return dol > innerHeight - wysokosc && dol - 44 < innerHeight
       }
       const kroki = zapisy ? null : document.getElementById(KOTWICE.kroki)
       setPoza(
@@ -44,7 +49,7 @@ export function PasekTelefonu({ zapisy }: { zapisy: boolean }) {
         !widac(document.getElementById(KOTWICE.zapis)) &&
         !widac(document.querySelector("[data-stopka]")) &&
         !(kroki && kroki.getBoundingClientRect().top < innerHeight) &&
-        ![...document.querySelectorAll(".sz-film-przycisk, .sz-os-przycisk")].some((el) => widac(el, innerHeight - wysokosc)),
+        ![...document.querySelectorAll(".szpulka .sz-film")].some(naPrzycisku),
       )
     }
     const plan = () => { klatka ||= requestAnimationFrame(licz) }
