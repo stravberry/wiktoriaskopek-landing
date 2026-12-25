@@ -11,7 +11,7 @@
 .szpulka .sz-faq details { border-bottom: 1px solid var(--sz-linia); interpolate-size: allow-keywords; }
 .szpulka .sz-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; padding-block: 12px; cursor: pointer; list-style: none; font-size: 20px; font-weight: 600; line-height: 1.25; }
 .szpulka .sz-faq summary::-webkit-details-marker { display: none; }
-.szpulka .sz-faq summary::after { content: "+"; font-size: 28px; font-weight: 400; color: var(--sz-olowek); }
+.szpulka .sz-faq summary::after { content: "+"; font-size: 28px; font-weight: 400; color: var(--sz-tekst); }
 .szpulka .sz-faq details[open] summary::after { content: "−"; }
 .szpulka .sz-faq details::details-content { height: 0; overflow: clip; transition: height 160ms ease, content-visibility 160ms allow-discrete; }
 .szpulka .sz-faq details[open]::details-content { height: auto; }
@@ -39,7 +39,7 @@
 .szpulka .sz-cel div { display: flex; flex-wrap: wrap; gap: 8px; }
 .szpulka .sz-cel button { min-height: 44px; padding-inline: 18px; border-radius: var(--sz-r-przycisk); background: var(--sz-pole); transition: background 140ms, color 140ms; }
 .szpulka .sz-cel button[aria-pressed="true"] { background: var(--sz-przycisk); color: var(--sz-przycisk-tekst); }
-.szpulka .sz-zgoda { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; font-size: 14px; line-height: 20px; cursor: pointer; }
+.szpulka .sz-zgoda { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; margin-bottom: 8px; font-size: 14px; line-height: 20px; cursor: pointer; }
 .szpulka .sz-zgoda input { width: 22px; height: 22px; flex: none; accent-color: var(--sz-przycisk); }
 .szpulka .sz-formularz .sz-drobny a { text-decoration: underline; }
 .szpulka .sz-przycisk:disabled { opacity: 0.5; }

@@ -63,6 +63,8 @@ export default function ConsentProvider({ children, lang = "pl" }: { children: R
   const [draft, setDraft] = useState({ analytics: false, marketing: false, external: false })
   const pathname = usePathname()
   // Strona główna ma od 27.11 własną stopkę z linkiem „Ustawienia cookies” (components/home/home.tsx), więc pływający przycisk nie jest potrzebny.
+  // Landing Szpulki na telefonie: krótszy tekst i niższy baner, bo pełny zasłania film na pierwszym ekranie. Komputer i inne strony bez zmian.
+  const krotki = /^(\/pl)?\/szpulka\/?$/.test(pathname ?? "")
   const noFooter = false && pathname === localeHref(lang, "/")
 
   useEffect(() => {
@@ -128,15 +130,17 @@ export default function ConsentProvider({ children, lang = "pl" }: { children: R
 
       {/* Niski baner (audyt Ecom P1.1): na telefonie ok. 200 px, nie zasłania formularza zamówienia. Wersja banera: BANNER_VERSION. */}
       {bannerOpen && !settingsOpen && (
-        <div role="dialog" aria-modal="false" aria-labelledby="consent-title" style={fontsReady ? undefined : { visibility: "hidden" }} className="fixed inset-x-2 bottom-2 z-[100] mx-auto max-w-[760px] rounded-[20px] bg-white p-4 text-[#1d1d1f] shadow-[0_12px_40px_-12px_rgba(0,0,0,0.45)] md:p-5">
-          <p className="text-[14px] leading-[1.45] text-[#3a3a3f] md:text-[15px]">
-            <strong id="consent-title" className="text-[#1d1d1f]">Wiktoria Skopek: pliki cookies.</strong> Niezbędne pliki zapewniają działanie strony i zakupów. Za zgodą
+        <div role="dialog" aria-modal="false" aria-labelledby="consent-title" style={fontsReady ? undefined : { visibility: "hidden" }} className={`fixed inset-x-2 bottom-2 z-[100] mx-auto max-w-[760px] rounded-[20px] bg-white p-4 text-[#1d1d1f] shadow-[0_12px_40px_-12px_rgba(0,0,0,0.45)] md:p-5 ${krotki ? "max-md:p-3" : ""}`}>
+          <p className={`text-[14px] leading-[1.45] text-[#3a3a3f] md:text-[15px] ${krotki ? "max-md:leading-[1.35]" : ""}`}>
+            <strong id="consent-title" className="text-[#1d1d1f]">Wiktoria Skopek: pliki cookies.</strong>{" "}
+            {krotki && <span className="md:hidden">Za zgodą włączymy statystyki (Vercel Analytics) i kalendarz (Cal.com). Zgodę cofniesz w stopce.</span>}
+            <span className={krotki ? "max-md:hidden" : undefined}>Niezbędne pliki zapewniają działanie strony i zakupów. Za zgodą
             włączymy statystyki (Vercel Analytics) i kalendarz rezerwacji (Cal.com). Zgodę zmienisz lub cofniesz w „Ustawieniach cookies” w stopce, a zapisywanie
-            plików ograniczysz też w przeglądarce. Strona działa także po odrzuceniu.{" "}
+            plików ograniczysz też w przeglądarce. Strona działa także po odrzuceniu.</span>{" "}
             <Link href="/polityka-prywatnosci" className="underline">Polityka prywatności</Link> ·{" "}
             <button type="button" className="font-semibold underline" onClick={() => { setDraft(none); setSettingsOpen(true) }}>Ustawienia</button>
           </p>
-          <div className="mt-3 grid grid-cols-2 gap-2">
+          <div className={`mt-3 grid grid-cols-2 gap-2 ${krotki ? "max-md:mt-2" : ""}`}>
             <button type="button" className={`${btn} bg-[#1d1d1f] text-white`} onClick={() => save(all, "accept_all", "banner")}>Akceptuję wszystkie</button>
             <button type="button" className={`${btn} bg-[#1d1d1f] text-white`} onClick={() => save(none, "reject_all", "banner")}>Odrzucam wszystkie</button>
           </div>

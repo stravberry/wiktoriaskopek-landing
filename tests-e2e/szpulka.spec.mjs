@@ -86,3 +86,81 @@ test("wybór „YouTube” z sekcji 2 trafia do formularza i do wysyłki", async
   await page.locator('#zapis button[type="submit"]').click()
   await expect.poll(() => wyslane?.cel).toBe("youtube")
 })
+
+test.describe("baner cookies", () => {
+  const baner = (page) => page.getByRole("dialog", { name: "Wiktoria Skopek: pliki cookies." })
+  const wysokosc = async (page) => (await baner(page).boundingBox()).height
+
+  test("telefon: na /szpulka niski, z celem zgody i odmową tak samo widoczną jak zgoda; gdzie indziej pełny", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 664 })
+    await page.goto("/szpulka")
+    await expect(baner(page)).toBeVisible()
+    expect(await wysokosc(page)).toBeLessThanOrEqual(165)
+    await expect(baner(page).getByText(/Za zgodą włączymy statystyki .* i kalendarz \(Cal\.com\)\. Zgodę cofniesz w stopce\./)).toBeVisible()
+    await expect(baner(page).getByText(/Niezbędne pliki zapewniają/)).toBeHidden()
+    const [tak, nie] = [await baner(page).getByRole("button", { name: "Akceptuję wszystkie" }).boundingBox(), await baner(page).getByRole("button", { name: "Odrzucam wszystkie" }).boundingBox()]
+    expect(nie.width).toBeCloseTo(tak.width, 0)
+    expect(nie.height).toBe(tak.height)
+    expect(nie.height).toBeGreaterThanOrEqual(44)
+    await page.goto("/polityka-prywatnosci")
+    await expect(baner(page).getByText(/Niezbędne pliki zapewniają/)).toBeVisible()
+  })
+
+  test("komputer: na /szpulka pełny tekst", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto("/szpulka")
+    await expect(baner(page).getByText(/Niezbędne pliki zapewniają/)).toBeVisible()
+    await expect(baner(page).getByText(/Zgodę cofniesz w stopce/)).toBeHidden()
+  })
+})
+
+test("przyklejony przycisk nie zasłania przycisków filmu, a bez zapisów znika od „Jak działa” w dół", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto("/szpulka")
+  const zapisy = (await page.locator('#zapis input[type="email"]').count()) > 0
+  await page.getByRole("button", { name: "Odrzucam wszystkie" }).click()
+  const wynik = await page.evaluate(async () => {
+    const klatka = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 30))))
+    const pasek = document.querySelector(".sz-pasek"), kroki = document.getElementById("jak-dziala")
+    const w = { nadKrokami: 0, odKrokow: 0, zaslonil: 0 }
+    for (let y = 0; y < document.documentElement.scrollHeight; y += 80) {
+      window.scrollTo({ top: y, behavior: "instant" })
+      await klatka()
+      if (pasek.dataset.widoczny !== "true") continue
+      const p = pasek.getBoundingClientRect()
+      if (kroki.getBoundingClientRect().top < innerHeight) w.odKrokow++
+      else w.nadKrokami++
+      for (const b of document.querySelectorAll(".sz-film-przycisk, .sz-os-przycisk")) {
+        const r = b.getBoundingClientRect()
+        if (r.height && r.bottom > p.top + 10 && r.top < p.bottom) w.zaslonil++
+      }
+    }
+    return w
+  })
+  expect(wynik.zaslonil).toBe(0)
+  expect(wynik.nadKrokami).toBeGreaterThan(0)
+  if (zapisy) expect(wynik.odKrokow).toBeGreaterThan(0)
+  else expect(wynik.odKrokow).toBe(0)
+})
+
+test("sekcja 3: nagłówek, film i podpis stoją razem, a przewijanie zmienia kroki po kolei", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/szpulka")
+  await page.getByRole("button", { name: "Odrzucam wszystkie" }).click()
+  const kroki = page.locator("#jak-dziala .sz-krok")
+  const gora = await page.locator(".sz-kroki").evaluate((el) => el.getBoundingClientRect().top + scrollY)
+  for (const [i, ile] of [[0, -95], [1, 225], [2, 545]]) {
+    await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), gora + ile)
+    await expect(kroki.nth(i)).toHaveAttribute("aria-current", "step")
+    for (const co of ["#jak-dziala-naglowek", "#jak-dziala .sz-podpis"]) await expect(page.locator(co)).toBeInViewport({ ratio: 1 })
+    await expect(page.locator("#jak-dziala .sz-film").nth(i)).toBeInViewport({ ratio: 1 })
+  }
+})
+
+for (const [szer, tekst] of [[390, /^Przesuń palcem albo/], [1440, /^Użyj strzałek albo/]]) {
+  test(`podpowiedź do stylów pasuje do urządzenia przy ${szer} px`, async ({ page }) => {
+    await page.setViewportSize({ width: szer, height: 900 })
+    await page.goto("/szpulka")
+    await expect(page.locator(".sz-d-podpowiedz span:visible")).toHaveText([tekst])
+  })
+}

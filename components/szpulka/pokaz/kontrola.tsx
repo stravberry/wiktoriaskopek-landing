@@ -34,8 +34,7 @@ export function Kontrola() {
               <span>{zm.nazwa}</span>
             </label>
           ))}
-          <p className="sz-drobny">{t.podpis}</p>
-          {PRZYKLADOWE && <p className="sz-drobny">{MATERIAL_PRZYKLADOWY}</p>}
+          <p className="sz-drobny">{PRZYKLADOWE ? MATERIAL_PRZYKLADOWY : t.podpis}</p>
         </fieldset>
       </div>
     </Sekcja>

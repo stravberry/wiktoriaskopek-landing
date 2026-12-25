@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { Film } from "../film"
-import { Sekcja } from "../sekcja"
+import { NaglowekSekcji, Sekcja } from "../sekcja"
 import { KOTWICE, MATERIAL_PRZYKLADOWY } from "../ustawienia"
 import { useMedia } from "./media"
 import { PRZYKLADOWE, kroki as t } from "./teksty"
@@ -28,35 +28,38 @@ export function Kroki() {
   }, [przyklejone])
 
   return (
-    <Sekcja id={KOTWICE.kroki} scena="ciemna" naglowek={t.naglowek}>
+    <Sekcja id={KOTWICE.kroki} scena="ciemna" naglowek={t.naglowek} wlasny>
       <div className="sz-kroki">
         <div className="sz-progi" aria-hidden="true">
           {t.lista.map((k, i) => <div key={k.plik} data-krok={i} ref={(el) => void (progi.current[i] = el)} />)}
         </div>
-        <ol>
-          {t.lista.map((k, i) => (
-            <li key={k.plik} data-aktywny={krok === i}>
-              <div className="sz-okno">
-                <Film plik={k.plik} proporcje="16/10" proporcjeTel="4/5" opis={k.opis} aktywny={!przyklejone || krok === i} />
-              </div>
-              <button
-                type="button"
-                className="sz-krok sz-h3"
-                aria-current={krok === i ? "step" : undefined}
-                style={{ gridRow: i + 1 }}
-                onClick={() => {
-                  setKrok(i)
-                  if (przyklejone) progi.current[i]?.scrollIntoView({ block: "center" })
-                }}
-              >
-                <span>{i + 1}</span>
-                {k.tytul}
-              </button>
-            </li>
-          ))}
-        </ol>
+        <div className="sz-kroki-blok">
+          <NaglowekSekcji id={KOTWICE.kroki}>{t.naglowek}</NaglowekSekcji>
+          <ol>
+            {t.lista.map((k, i) => (
+              <li key={k.plik} data-aktywny={krok === i}>
+                <div className="sz-okno">
+                  <Film plik={k.plik} proporcje="16/10" proporcjeTel="4/5" opis={k.opis} aktywny={!przyklejone || krok === i} />
+                </div>
+                <button
+                  type="button"
+                  className="sz-krok sz-h3"
+                  aria-current={krok === i ? "step" : undefined}
+                  style={{ gridRow: i + 1 }}
+                  onClick={() => {
+                    setKrok(i)
+                    if (przyklejone) progi.current[i]?.scrollIntoView({ block: "center" })
+                  }}
+                >
+                  <span>{i + 1}</span>
+                  {k.tytul}
+                </button>
+              </li>
+            ))}
+          </ol>
+          {PRZYKLADOWE && <p className="sz-drobny sz-podpis">{MATERIAL_PRZYKLADOWY}</p>}
+        </div>
       </div>
-      {PRZYKLADOWE && <p className="sz-drobny sz-podpis">{MATERIAL_PRZYKLADOWY}</p>}
     </Sekcja>
   )
 }

@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useConsent } from "@/components/consent/consent-provider"
 import { KOTWICE, PRZYCISK } from "./ustawienia"
 import { zdarzenie } from "./zdarzenie"
@@ -18,27 +18,46 @@ export function Przycisk({ zapisy, miejsce, className = "" }: { zapisy: boolean;
   )
 }
 
-/** Przyklejony przycisk na telefonie: po pierwszym ekranie, znika przy sekcji zapisu, klawiaturze i banerze zgód. */
+/**
+ * Przyklejony przycisk na telefonie: po pierwszym ekranie, znika przy sekcji zapisu, klawiaturze i banerze zgód
+ * oraz wtedy, gdy zasłoniłby przycisk filmu. Zapisy wyłączone: prowadzi do „Jak działa”, więc od tej sekcji w dół go nie ma.
+ */
 export function PasekTelefonu({ zapisy }: { zapisy: boolean }) {
   const { state, ready } = useConsent()
+  const pasek = useRef<HTMLDivElement>(null)
   const [poza, setPoza] = useState(false)
   const [pisze, setPisze] = useState(false)
 
   useEffect(() => {
-    const zaslania = new Map<Element, boolean>()
-    const io = new IntersectionObserver((wpisy) => {
-      for (const w of wpisy) zaslania.set(w.target, w.isIntersecting)
-      setPoza(![...zaslania.values()].some(Boolean))
-    })
-    const cele = [document.querySelector("[data-sekcja=start]"), document.getElementById(KOTWICE.zapis), document.querySelector("[data-stopka]")]
-    // Gdy przycisk prowadzi do „Jak działa”, pasek nie zasłania też tej sekcji.
-    if (!zapisy) cele.push(document.getElementById(KOTWICE.kroki))
-    for (const c of cele) if (c) io.observe(c)
+    let klatka = 0
+    const licz = () => {
+      klatka = 0
+      const wysokosc = pasek.current?.offsetHeight
+      if (!wysokosc) return // komputer: paska nie ma
+      const widac = (el: Element | null, od = 0) => {
+        const r = el?.getBoundingClientRect()
+        return !!r && r.height > 0 && r.bottom > od && r.top < innerHeight
+      }
+      const kroki = zapisy ? null : document.getElementById(KOTWICE.kroki)
+      setPoza(
+        !widac(document.querySelector("[data-sekcja=start]")) &&
+        !widac(document.getElementById(KOTWICE.zapis)) &&
+        !widac(document.querySelector("[data-stopka]")) &&
+        !(kroki && kroki.getBoundingClientRect().top < innerHeight) &&
+        ![...document.querySelectorAll(".sz-film-przycisk, .sz-os-przycisk")].some((el) => widac(el, innerHeight - wysokosc)),
+      )
+    }
+    const plan = () => { klatka ||= requestAnimationFrame(licz) }
+    plan()
+    addEventListener("scroll", plan, { passive: true })
+    addEventListener("resize", plan)
     const fokus = () => setPisze(!!document.activeElement?.matches("input, textarea, select"))
     document.addEventListener("focusin", fokus)
     document.addEventListener("focusout", fokus)
     return () => {
-      io.disconnect()
+      cancelAnimationFrame(klatka)
+      removeEventListener("scroll", plan)
+      removeEventListener("resize", plan)
       document.removeEventListener("focusin", fokus)
       document.removeEventListener("focusout", fokus)
     }
@@ -46,7 +65,7 @@ export function PasekTelefonu({ zapisy }: { zapisy: boolean }) {
 
   const widoczny = poza && !pisze && ready && !!state
   return (
-    <div className="sz-pasek" data-widoczny={widoczny} inert={!widoczny}>
+    <div ref={pasek} className="sz-pasek" data-widoczny={widoczny} inert={!widoczny}>
       <Przycisk zapisy={zapisy} miejsce="pasek" />
     </div>
   )

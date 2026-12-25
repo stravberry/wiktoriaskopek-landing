@@ -61,7 +61,9 @@ export function Reszta() {
           <Film plik="/szpulka/style/formaty" proporcje="16/10" opis="Zmiana formatu z 9:16 na 16:9" petla przycisk />
         </Kafel>
 
-        <Kafel klasa="sz-d-maly sz-d-tekst" tytul={K.skroty.tytul} podpis={K.skroty.podpis} />
+        <Kafel klasa="sz-d-maly sz-d-tekst" tytul={K.skroty.tytul} podpis={K.skroty.podpis}>
+          <div className="sz-d-klawisze" aria-hidden="true">{reszta.klawisze.map((k) => <kbd key={k}>{k}</kbd>)}</div>
+        </Kafel>
       </div>
 
       <div className="sz-d-wszystkie">

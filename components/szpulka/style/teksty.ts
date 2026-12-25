@@ -6,7 +6,7 @@ export const style = {
   naglowek: tw("To samo zdanie, zupełnie inny film"),
   dopisek: tw("60 gotowych stylów"),
   zdanie: tw("Zrób pionową rolkę z tego nagrania. Wytnij pomyłki. Dodaj napisy."),
-  podpowiedz: tw("Przesuń palcem, użyj strzałek albo wybierz styl poniżej."),
+  podpowiedz: { telefon: tw("Przesuń palcem albo wybierz styl poniżej."), komputer: tw("Użyj strzałek albo wybierz styl poniżej.") },
   przycisk: { poprzedni: "Poprzedni styl", nastepny: "Następny styl" },
   etykiety: [
     "Czysty minimal",
@@ -38,6 +38,8 @@ export const reszta = {
     formaty: { tytul: "Formaty", podpis: "6 proporcji" },
     skroty: { tytul: "Skróty", podpis: "Klawisze w montażu" },
   },
+  /** Prawdziwe skróty z osi czasu (FilmKeys.swift): usuń w lewo, przetnij, usuń w prawo, odtwórz i zatrzymaj. */
+  klawisze: ["Q", "W", "E", "Spacja"],
   przyciskWszystkie: "Pokaż wszystkie funkcje",
   przyciskCzystyGlos: { przed: "Przed", po: "Po" },
   uwagaCzystyGlos: "Dźwięk włącza się dopiero po Twoim kliknięciu.",

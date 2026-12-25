@@ -39,7 +39,10 @@ export function Style() {
       <div className="sz-siatka">
         <p className="sz-d-dopisek">{style.dopisek}</p>
         <p className="sz-d-zdanie">{style.zdanie}</p>
-        <p className="sz-d-podpowiedz">{style.podpowiedz}</p>
+        <p className="sz-d-podpowiedz">
+          <span className="sz-d-telefon">{style.podpowiedz.telefon}</span>
+          <span className="sz-d-komputer">{style.podpowiedz.komputer}</span>
+        </p>
       </div>
 
       <div className="sz-d-karuzela" role="group" aria-roledescription="karuzela" aria-label="Style napisów" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onKeyDown={onKey}>

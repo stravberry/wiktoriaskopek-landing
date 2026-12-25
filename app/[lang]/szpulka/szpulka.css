@@ -96,13 +96,12 @@
 
 .szpulka .sz-pasek {
   position: fixed; inset: auto 0 0; z-index: 40;
-  padding: 0 var(--sz-bok) calc(12px + env(safe-area-inset-bottom));
+  padding: 12px var(--sz-bok) calc(12px + env(safe-area-inset-bottom));
+  background: var(--sz-tlo); border-top: 1px solid var(--sz-linia);
   visibility: hidden; opacity: 0; transform: translateY(8px);
   transition: opacity 140ms ease-out, transform 140ms ease-out, visibility 0s 140ms;
 }
 .szpulka .sz-pasek[data-widoczny="true"] { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
-/* Pasek leży na jasnych i ciemnych sekcjach: jasna obwódka oddziela go od ciemnego tła. */
-.szpulka .sz-pasek .sz-przycisk { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28); }
 
 /* film (components/szpulka/film.tsx) */
 .szpulka .sz-film { position: relative; overflow: hidden; width: 100%; aspect-ratio: var(--sz-r-tel); border-radius: var(--sz-r-film); background: #1c1c1e; }

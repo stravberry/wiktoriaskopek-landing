@@ -1,8 +1,9 @@
 /* Części D (sekcje 6 i 7). Wszystko w zakresie .szpulka; kolory i promienie ze wspólnych zmiennych --sz-*. */
 
-.szpulka .sz-d-dopisek { text-align: center; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sz-tekst-2); margin: 32px 0 12px; }
-.szpulka .sz-d-zdanie { text-align: center; font-size: 18px; margin: 0 auto; max-width: 52ch; }
-.szpulka .sz-d-podpowiedz { text-align: center; font-size: 15px; color: var(--sz-tekst-2); margin: 8px 0 0; }
+.szpulka .sz-d-dopisek { font-size: 14px; color: var(--sz-tekst-2); margin: 32px 0 12px; }
+.szpulka .sz-d-zdanie { font-size: 18px; margin: 0; max-width: 52ch; }
+.szpulka .sz-d-podpowiedz { font-size: 15px; color: var(--sz-tekst-2); margin: 8px 0 0; }
+.szpulka .sz-d-telefon { display: none; }
 
 /* Galeria stylów */
 .szpulka .sz-d-karuzela { position: relative; height: 640px; overflow: hidden; margin-top: 32px; touch-action: pan-y; display: flex; justify-content: center; align-items: center; }
@@ -17,15 +18,15 @@
 .szpulka .sz-d-prawa { right: calc(50% - 260px); }
 .szpulka .sz-d-przyciski { display: none; }
 
-.szpulka .sz-d-etykiety { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.szpulka .sz-d-etykieta { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--sz-linia); background: var(--sz-tlo); color: var(--sz-tekst); font: inherit; font-size: 15px; cursor: pointer; }
+.szpulka .sz-d-etykiety { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.szpulka .sz-d-etykieta { min-height: 44px; padding: 0 16px; border-radius: var(--sz-r-przycisk); border: 1px solid var(--sz-linia); background: var(--sz-tlo); color: var(--sz-tekst); font: inherit; font-size: 15px; cursor: pointer; }
 .szpulka .sz-d-etykieta[aria-pressed="true"] { outline: 2px solid var(--sz-tekst); outline-offset: 3px; }
 .szpulka .sz-d-etykieta:focus-visible { outline: 2px solid var(--sz-tekst); outline-offset: 3px; }
-.szpulka .sz-d-podpis { text-align: center; font-size: 13px; color: var(--sz-tekst-2); margin: 20px 0 0; }
+.szpulka .sz-d-podpis { font-size: 14px; color: var(--sz-tekst-2); margin: 20px 0 0; }
 .szpulka .sz-d-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Kafle */
-.szpulka .sz-d-mozaika { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 200px; gap: 24px; margin-top: 32px; }
+.szpulka .sz-d-mozaika { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 200px; gap: 24px; margin-top: 48px; }
 .szpulka .sz-d-kafel { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--sz-r-film); background: #1c1c1e; color: #f2f2f0; min-height: 0; }
 .szpulka .sz-d-kafel .sz-film { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
 /* Na kaflu sama ikona, nad gradientem podpisu; nazwę dla czytnika daje aria-label. */
@@ -35,15 +36,18 @@
 .szpulka .sz-d-sredni { grid-column: span 3; grid-row: span 2; }
 .szpulka .sz-d-maly { grid-column: span 3; grid-row: span 1; }
 .szpulka .sz-d-tekst { display: flex; align-items: flex-end; background: linear-gradient(135deg, #2b2b2e, #151516); }
+.szpulka .sz-d-klawisze { position: absolute; top: 20px; left: 20px; right: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 44px)); gap: 6px; }
+.szpulka .sz-d-klawisze kbd { display: grid; place-items: center; height: 44px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.16); border-bottom-width: 3px; background: #29292b; font: inherit; font-size: 17px; font-weight: 600; }
+.szpulka .sz-d-klawisze kbd:last-child { grid-column: 1 / -1; height: 36px; font-size: 14px; }
 .szpulka .sz-d-kafel-opis { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 60px 18px 20px; background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent); pointer-events: none; }
 .szpulka .sz-d-kafel-opis h3 { margin: 0; font-size: 20px; font-weight: 600; }
 .szpulka .sz-d-kafel-opis p { margin: 2px 0 0; font-size: 14px; opacity: 0.85; }
 .szpulka .sz-d-glos { position: absolute; inset: 0; }
 .szpulka .sz-d-glos .sz-film { top: 0; }
 .szpulka .sz-d-glos-przelacznik { position: absolute; top: 12px; left: 12px; right: 12px; z-index: 2; display: flex; gap: 6px; }
-.szpulka .sz-d-glos-przelacznik button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.4); background: rgba(0, 0, 0, 0.45); color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+.szpulka .sz-d-glos-przelacznik button { min-height: 44px; padding: 0 14px; border-radius: var(--sz-r-przycisk); border: 1px solid rgba(255, 255, 255, 0.4); background: rgba(0, 0, 0, 0.45); color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
 .szpulka .sz-d-glos-przelacznik button[aria-pressed="true"] { background: #fff; color: #171719; }
-.szpulka .sz-d-uwaga { position: absolute; top: 64px; left: 12px; right: 12px; z-index: 2; margin: 0; font-size: 12px; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+.szpulka .sz-d-uwaga { position: absolute; top: 64px; left: 12px; right: 12px; z-index: 2; margin: 0; font-size: 14px; line-height: 20px; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
 
 .szpulka .sz-d-wszystkie { margin-top: 32px; text-align: center; }
 .szpulka .sz-przycisk-cichy { background: transparent; color: var(--sz-tekst); box-shadow: inset 0 0 0 1px var(--sz-linia); }
@@ -59,9 +63,11 @@
   .szpulka .sz-d-lewo { right: calc(50% + 140px); }
   .szpulka .sz-d-prawo { left: calc(50% + 140px); }
   .szpulka .sz-d-strzalka { display: none; }
-  .szpulka .sz-d-przyciski { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
-  .szpulka .sz-d-mobilny { min-height: 48px; flex: 0 1 180px; min-width: 0; padding-inline: 12px; }
-  .szpulka .sz-d-mozaika { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 200px; gap: 16px; }
+  .szpulka .sz-d-przyciski { display: flex; gap: 10px; margin-top: 20px; }
+  .szpulka .sz-przycisk.sz-d-mobilny { min-height: 48px; flex: 1; min-width: 0; padding-inline: 8px; background: var(--sz-pole); color: var(--sz-tekst); }
+  .szpulka .sz-d-telefon { display: inline; }
+  .szpulka .sz-d-komputer { display: none; }
+  .szpulka .sz-d-mozaika { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 200px; gap: 16px; margin-top: 32px; }
   .szpulka .sz-d-duzy { grid-column: span 2; grid-row: span 2; }
   .szpulka .sz-d-sredni { grid-column: span 1; grid-row: span 2; }
   .szpulka .sz-d-maly { grid-column: span 1; grid-row: span 1; }
