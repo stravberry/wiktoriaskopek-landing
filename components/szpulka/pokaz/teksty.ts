@@ -36,7 +36,7 @@ export const kroki = {
 export const ujecia = {
   naglowek: tw("Znajdzie ujęcie, w którym wyszło najlepiej"),
   dopisek: tw("Kadry ogląda AI, które podłączasz, i tylko za Twoją zgodą."),
-  kadry: [1, 2, 3, 4, 5, 6, 7].map((n) => `${P}ujecie-${n}.jpg`),
+  kadry: [1, 2, 3, 4, 5, 6, 7].map((n) => `${P}ujecie-${n}.webp`),
   /** Który kadr wybrała aplikacja (od zera): ustawić po nagraniu N5. Drugi, żeby był widoczny na telefonie. */
   wybrany: 1,
   plik: `${P}ujecia`,

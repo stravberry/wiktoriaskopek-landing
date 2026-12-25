@@ -47,7 +47,7 @@ export type FilmUchwyt = {
 }
 
 export type FilmProps = {
-  /** Adres bez końcówki: „/szpulka/pokaz/rolka” → rolka.mp4 i okładka rolka.jpg. */
+  /** Adres bez końcówki: „/szpulka/pokaz/rolka” → rolka.mp4 i okładka rolka.webp (zapasowo rolka.jpg). */
   plik: string
   /** Osobny plik na telefon (do 767 px), też bez końcówki. */
   plikTel?: string
@@ -168,7 +168,10 @@ export function Film({ plik, plikTel, proporcje, proporcjeTel, opis, aktywny = t
   const kadr = (
     <div className={`sz-film ${className}`} data-gra={gra} style={{ "--sz-r": proporcje, "--sz-r-tel": proporcjeTel ?? proporcje } as React.CSSProperties}>
       <picture>
+        {/* WebP waży ok. 2-3 razy mniej niż JPG; JPG zostaje dla starych przeglądarek. */}
+        {plikTel && <source media={TELEFON} type="image/webp" srcSet={`${plikTel}.webp`} />}
         {plikTel && <source media={TELEFON} srcSet={`${plikTel}.jpg`} />}
+        <source type="image/webp" srcSet={`${plik}.webp`} />
         {/* Zwykły <img>: okładka musi być tym samym kadrem co film, bez przeróbek. */}
         <img src={`${plik}.jpg`} alt="" loading={pierwszy ? "eager" : "lazy"} fetchPriority={pierwszy ? "high" : "auto"} decoding="async" onError={(e) => (e.currentTarget.style.visibility = "hidden")} />
       </picture>
