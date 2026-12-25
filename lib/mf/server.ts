@@ -4,6 +4,7 @@ import { cookies } from "next/headers"
 import { Resend } from "resend"
 import { render } from "@react-email/components"
 import { MF_BASE_PATH, MF_PRODUCTS, MF_TTL } from "./config.ts"
+import { CONSENT_COOKIE, parseConsent } from "./consent.ts"
 import { mfDisabledReason, resendConfigured, verifySessionCookie, createSessionCookie, type AccessMail, type MfDeps } from "./core.ts"
 import { pgStore, sql } from "./db.ts"
 import { githubAccess, githubConfig } from "./github.ts"
@@ -147,6 +148,11 @@ export function mfDeps(): MfDeps {
     github: githubForShop(),
     log: (m) => console.log(`[mf] ${m}`),
   }
+}
+
+/** Czy przeglądarka przysłała ważną zgodę na statystyki (obecna wersja banera). Bez niej nie zapisujemy zdarzeń z przeglądarki ani źródła wejścia. */
+export function statsConsent(request: { cookies: { get(name: string): { value: string } | undefined } }) {
+  return !!parseConsent(request.cookies.get(CONSENT_COOKIE)?.value)?.analytics
 }
 
 /** E-mail zalogowanego kupującego albo null. */

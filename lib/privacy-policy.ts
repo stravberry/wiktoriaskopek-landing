@@ -2,7 +2,7 @@
 // Wersja: POLICY_VERSION w lib/mf/config.ts (zapisywana w dzienniku zgód). Nie jest poradą prawną.
 import { SELLER } from "./mf/config.ts"
 
-export const PRIVACY_UPDATED = "25 grudnia 2026 (wersja polityka-2026-12-25-1: dodana lista testów Szpulki i zdarzenia na jej stronie)"
+export const PRIVACY_UPDATED = "25 grudnia 2026 (wersja polityka-2026-12-25-2: dodana lista testów Szpulki i zdarzenia na jej stronie, a statystyki w sklepie MontageFrames tylko po zgodzie)"
 
 export const PRIVACY_SECTIONS: { title: string; items: string[] }[] = [
   {
@@ -20,7 +20,7 @@ export const PRIVACY_SECTIONS: { title: string; items: string[] }[] = [
       "Formularz „Odstąp od umowy”: imię i nazwisko, e-mail, numer zamówienia i treść oświadczenia (lit. c).",
       "Zgody na cookies: losowy identyfikator zgody, data, wybór kategorii, wersja banera i polityki, język i adres podstrony. Bez adresu IP i bez odcisku przeglądarki (lit. c w zw. z art. 7 ust. 1 RODO).",
       "Darmowa próba MontageFrames: e-mail, ustawienia marki (nazwa, kolory, font, styl, opcjonalnie logo, ton i odbiorcy), nagranie, które wgrywasz, i gotowa rolka próbna ze znakiem wodnym, a także treść i czas zgody na przetworzenie nagrania — żeby zmontować próbną rolkę (lit. b, a dla nagrania z Twoim wizerunkiem i głosem także Twoja zgoda, lit. a). Wgrywasz nagranie tylko z sobą albo z osobami, które się na to zgodziły. Montaż próby wykonuje program MontageFrames na komputerze administratora, a transkrypcja działa lokalnie, bez zewnętrznych usług AI.",
-      "Dziennik zdarzeń sprzedaży po stronie serwera (np. kliknięcie „Kup”, rozpoczęcie płatności, zakup, etapy próby): bez plików cookies i bez identyfikatora urządzenia, a dla zalogowanych ze skrótem (hash) adresu e-mail — żeby mierzyć działanie sklepu i próby (lit. f). Zapisujemy też źródło wejścia z adresu strony (parametry utm_ i fbclid): w pamięci karty przeglądarki (sessionStorage, znika po zamknięciu karty), przy próbie i przy zamówieniu, żeby wiedzieć, z której kampanii przyszedł zakup (lit. f). Na stronie Szpulki, tylko po Twojej zgodzie na statystyki, zapisujemy też kliknięcia (przycisk, zakładka, film, pytanie, formularz) i to, czy ekran jest telefonem czy komputerem, żeby ocenić, co na stronie jest przydatne (lit. a).",
+      "Dziennik zdarzeń sprzedaży po stronie serwera (zapis na próbę, etapy próby, rozpoczęcie płatności, zakup): bez plików cookies i bez identyfikatora urządzenia, ze skrótem (hash) adresu e-mail, jeśli go znamy, żeby mierzyć działanie sklepu i próby (lit. f). Tylko po Twojej zgodzie na statystyki zapisujemy też wejście na stronę sklepu, kliknięcia (np. „Kup”, darmowa próba), kroki próby w przeglądarce, to, czy ekran jest telefonem czy komputerem, oraz źródło wejścia z adresu strony (parametry utm_ i fbclid), a dla zalogowanych także skrót adresu e-mail. Źródło trzymamy w pamięci karty przeglądarki (sessionStorage, znika po zamknięciu karty) i dopisujemy do próby, zamówienia i zgłoszenia audytu, żeby wiedzieć, z której kampanii przyszły (lit. a). Na stronie Szpulki, tylko po Twojej zgodzie na statystyki, zapisujemy też kliknięcia (przycisk, zakładka, film, pytanie, formularz) i to, czy ekran jest telefonem czy komputerem, żeby ocenić, co na stronie jest przydatne (lit. a).",
       "Darmowy audyt Instagrama: szczegóły w sekcji 8.",
       "Ochrona formularzy przed botami (formularz kontaktowy, zapis na darmową próbę, formularz odstąpienia, darmowy audyt Instagrama, zapis na testy Szpulki): Cloudflare Turnstile sprawdza, czy formularz wysyła człowiek. Przetwarza przy tym adres IP i techniczne cechy przeglądarki i urządzenia, a nam przekazuje tylko wynik sprawdzenia — żeby chronić formularze przed spamem i nadużyciami (lit. f). Bez tego sprawdzenia formularza nie da się wysłać.",
       "Statystyki odwiedzin (Vercel Analytics) — tylko po Twojej zgodzie (lit. a). Marketing e-mail — tylko po osobnej zgodzie przy zamówieniu, przy zapisie na próbę, przy audycie Instagrama albo przy zapisie na testy Szpulki (lit. a).",
@@ -31,7 +31,7 @@ export const PRIVACY_SECTIONS: { title: string; items: string[] }[] = [
     items: [
       "Niezbędne (bez zgody): ws_consent — zapamiętuje Twój wybór, 6 miesięcy; mf_session — logowanie do konta MontageFrames, httpOnly, 30 dni.",
       "Niezbędne zabezpieczenie formularzy (bez zgody): Cloudflare Turnstile uruchamia się tylko na stronach z formularzem (kontakt, darmowa próba, odstąpienie, darmowy audyt Instagrama na stronie głównej, zapis na testy Szpulki) i odczytuje techniczne dane przeglądarki potrzebne do sprawdzenia, czy to nie bot. Nie służy do śledzenia ani reklam.",
-      "Statystyki (po zgodzie): Vercel Analytics — zbiorcze statystyki odwiedzin bez plików cookies, dostawca Vercel Inc.",
+      "Statystyki (po zgodzie): Vercel Analytics — zbiorcze statystyki odwiedzin bez plików cookies, dostawca Vercel Inc. Własny dziennik zdarzeń w sklepie MontageFrames i na stronie Szpulki. W sklepie używa pamięci karty przeglądarki (sessionStorage): mf_utm (źródło wejścia) i mf_seen (znacznik, że wejście już policzono). Oba wpisy znikają po zamknięciu karty albo po wycofaniu zgody.",
       "Treści zewnętrzne (po zgodzie lub kliknięciu „Pokaż kalendarz”): kalendarz Cal.com, który może zapisywać własne pliki i odczytywać dane przeglądarki, dostawca Cal.com, Inc.",
       "Marketing: dziś nie używamy narzędzi reklamowych (np. Piksela Meta ani Google Ads). Jeśli je dodamy, poprosimy o zgodę ponownie.",
       "Zgodę zmienisz lub cofniesz w każdej chwili linkiem „Ustawienia cookies” w stopce strony. Cofnięcie nie wpływa na zgodność z prawem wcześniejszego przetwarzania. Zapisywanie plików możesz też ograniczyć w ustawieniach przeglądarki.",
@@ -41,7 +41,7 @@ export const PRIVACY_SECTIONS: { title: string; items: string[] }[] = [
   {
     title: "4. Odbiorcy danych",
     items: [
-      "Vercel Inc. (hosting strony, statystyki po zgodzie), Stripe Payments Europe Ltd. (płatności), Resend / Plus Five Five, Inc. (wysyłka maili), Supabase, Inc. (baza zamówień oraz pliki darmowej próby, serwery w UE — Frankfurt), GitHub, Inc. (dostęp do repozytorium programu, jeśli podasz login GitHub), Cal.com, Inc. (kalendarz, po zgodzie), Cloudflare, Inc. (ochrona formularzy przed botami: Turnstile), OpenAI Ireland Ltd. (model AI, który redaguje tekst audytu Instagrama), Meta Platforms Ireland Ltd. (źródło publicznych danych profilu do audytu: Instagram API).",
+      "Vercel Inc. (hosting strony, statystyki po zgodzie), Stripe Payments Europe Ltd. (płatności), Resend / Plus Five Five, Inc. (wysyłka maili), Supabase, Inc. (baza zamówień oraz pliki darmowej próby, serwery w UE — Frankfurt), GitHub, Inc. (dostęp do repozytorium programu, jeśli podasz login GitHub), Cal.com, Inc. (kalendarz, po zgodzie), Cloudflare, Inc. (ochrona formularzy przed botami: Turnstile), OpenAI Ireland Ltd. (model AI, który redaguje tekst audytu Instagrama), Meta Platforms Ireland Ltd. (źródło publicznych danych profilu do audytu: Instagram API). Jeśli zgodzisz się na statystyki, Stripe dostaje z zamówieniem także źródło wejścia (utm_, fbclid).",
       "Część dostawców ma siedzibę w USA. Dane trafiają tam na podstawie decyzji Komisji Europejskiej o odpowiednim stopniu ochrony (EU-US Data Privacy Framework) albo standardowych klauzul umownych.",
       "Dane możemy przekazać organom państwa, gdy wymaga tego prawo.",
     ],
@@ -54,7 +54,7 @@ export const PRIVACY_SECTIONS: { title: string; items: string[] }[] = [
       "Tokeny logowania: do wygaśnięcia (30 minut lub 72 godziny), potem usuwamy je przy okresowym czyszczeniu bazy.",
       "Formularz kontaktowy: do czasu obsługi zapytania, a potem do 12 miesięcy.",
       "Darmowa próba: nagranie i logo usuwamy zaraz po zmontowaniu rolki, najpóźniej po 24 godzinach; rolkę próbną i plik marki po 7 dniach. Zapis próby (e-mail, ustawienia marki, stan, zgoda) przechowujemy, dopóki prowadzimy próby, żeby pilnować limitu jednej próby na adres — możesz zażądać jego usunięcia.",
-      "Dziennik zdarzeń sprzedaży: 14 miesięcy.",
+      "Dziennik zdarzeń sprzedaży i źródło wejścia przy próbie: 14 miesięcy. Źródło zapisane przy zamówieniu lub audycie przechowujemy tak długo jak zamówienie lub zgłoszenie.",
       "Darmowy audyt Instagrama: niepotwierdzone zgłoszenia usuwamy po 7 dniach, pobrane dane profilu po 7 dniach, gotowy audyt po 30 dniach. Po 30 dniach zgłoszenie anonimizujemy (usuwamy e-mail, nazwę profilu, liczby i skrót IP), zostają tylko zbiorcze statystyki. Zgodę na porady i jej potwierdzenie przechowujemy do wypisu, a potem 5 lat jako dowód zgody.",
       "Oświadczenia o odstąpieniu: 6 lat od końca roku, w którym je złożono.",
       "Lista testów Szpulki: szczegóły w sekcji 9.",

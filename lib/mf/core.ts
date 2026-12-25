@@ -80,9 +80,11 @@ export type CheckoutInput = {
 export class InputError extends Error {}
 
 // Źródło wejścia (audyt Ecom 2, pkt 4): first-touch z przeglądarki + fbclid. Do metadata Stripe i rekordu zamówienia.
+/** Znacznik zamówienia bez zgody na statystyki: przy zakupie nie dopisujemy źródła zapisanego przy próbie. */
+export const NO_SOURCE = "mf_no_source"
 export const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"]
 /** Klucze, które webhook przepisuje z metadata do zamówienia: UTM oraz próba (ustawia serwer, nie przeglądarka). */
-export const ATTR_KEYS = [...UTM_KEYS, "mf_trial_id", "mf_trial_at"]
+export const ATTR_KEYS = [...UTM_KEYS, "mf_trial_id", "mf_trial_at", NO_SOURCE]
 
 /** UTM z body żądania: tylko znane klucze, krótkie teksty. */
 export function parseUtm(raw: unknown): Record<string, string> {

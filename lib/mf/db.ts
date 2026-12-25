@@ -1,5 +1,5 @@
 import postgres from "postgres"
-import { sha256, type ClaimOutcome, type MfStore } from "./core.ts"
+import { NO_SOURCE, sha256, type ClaimOutcome, type MfStore } from "./core.ts"
 import type { MfProductId } from "./config.ts"
 
 let client: postgres.Sql | null = null
@@ -63,7 +63,7 @@ export function pgStore(db: postgres.Sql): MfStore {
         const o = done[0] as unknown as { product: string; amount_total: number | null; email: string; utm: Record<string, string> | null }
         // Zakup bez logowania po próbie: źródło i próbę bierzemy z zapisanej atrybucji tego e-maila (first-touch).
         const a = await getAttribution(db, o.email)
-        const utm: Record<string, string> = { ...(a?.utm ?? {}), ...(o.utm ?? {}) }
+        const utm = purchaseSource(o.utm, a?.utm)
         if (!utm.mf_trial_id && a?.trial_id) Object.assign(utm, { mf_trial_id: a.trial_id, mf_trial_at: new Date(a.trial_at ?? Date.now()).toISOString() })
         o.utm = utm
         await db`insert into mf_events (event, props, email_hash)
@@ -125,6 +125,11 @@ export async function consumeLoginToken(db: postgres.Sql, tokenHash: string) {
 
 /** Darmowa próba (funkcje Coding Buildera w schemacie public): otwiera albo odświeża próbę i zwraca nowy token do Edge Function. */
 /** Źródło wejścia (first-touch): zapisuje UTM tylko wtedy, gdy dla tego e-maila jeszcze go nie ma. */
+/** Źródło zakupu: z zamówienia, uzupełnione zapisanym przy próbie. Zamówienie bez zgody na statystyki (NO_SOURCE) zostaje bez źródła. */
+export function purchaseSource(order: Record<string, string> | null, trial: Record<string, string> | null | undefined): Record<string, string> {
+  return { ...(order?.[NO_SOURCE] ? {} : trial), ...order }
+}
+
 export async function saveAttribution(db: postgres.Sql, email: string, utm: Record<string, string>) {
   if (!Object.keys(utm).length) return
   await db`

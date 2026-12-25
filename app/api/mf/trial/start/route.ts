@@ -3,7 +3,7 @@ import { verifyTurnstile } from "@/lib/turnstile"
 import { normalizedEmail, parseUtm, randomToken, sha256, testerAllowed } from "@/lib/mf/core"
 import { saveAttribution, sql } from "@/lib/mf/db"
 import { logEvent } from "@/lib/mf/events"
-import { clientIp, mfEnv, origin, rateLimited, sendLoginMail } from "@/lib/mf/server"
+import { clientIp, mfEnv, origin, rateLimited, sendLoginMail, statsConsent } from "@/lib/mf/server"
 import { isDisposable } from "@/lib/mf/trial"
 import { MF_TTL } from "@/lib/mf/config"
 
@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
       console.error("[mf] trial mail failed:", e instanceof Error ? e.message : e)
       return NextResponse.json({ error: "Nie udało się wysłać maila. Spróbuj ponownie." }, { status: 502 })
     }
-    const utm = parseUtm(body.utm)
+    const utm = statsConsent(request) ? parseUtm(body.utm) : {}
     await saveAttribution(db, email, utm)
     await logEvent("trial_signup_requested", { marketing: body.marketing === true, utm_source: utm.utm_source ?? null, utm_campaign: utm.utm_campaign ?? null })
   }

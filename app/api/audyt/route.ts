@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { verifyTurnstile } from "@/lib/turnstile"
 import { parseUtm, testerAllowed } from "@/lib/mf/core"
-import { clientIp, ipHash, rateLimited } from "@/lib/mf/server"
+import { clientIp, ipHash, rateLimited, statsConsent } from "@/lib/mf/server"
 import { audytEnabled, parseAuditInput } from "@/lib/audyt/core"
 import { submitAudit } from "@/lib/audyt/server"
 
@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
   if (!ts.ok) return NextResponse.json({ error: ts.error }, { status: ts.status })
   const res = await submitAudit(parsed.input, {
     ipHash: ipHash(h),
-    utm: parseUtm((body as { utm?: unknown }).utm),
+    utm: statsConsent(request) ? parseUtm((body as { utm?: unknown }).utm) : {},
     tester: testerAllowed(parsed.input.email, process.env),
   })
   if (!res.ok) return NextResponse.json({ error: res.error }, { status: res.status })

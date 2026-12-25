@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { MF_BASE_PATH } from "@/lib/mf/config"
-import { checkoutParams, consentRecord, InputError, parseCheckoutInput, priceIdFor, shopTestLocked, testerAllowed } from "@/lib/mf/core"
+import { checkoutParams, consentRecord, InputError, NO_SOURCE, parseCheckoutInput, priceIdFor, shopTestLocked, testerAllowed } from "@/lib/mf/core"
 import { getAttribution, saveAttribution, sql } from "@/lib/mf/db"
-import { clientIp, currentBuyer, mfEnv, origin, rateLimited, stripe } from "@/lib/mf/server"
+import { clientIp, currentBuyer, mfEnv, origin, rateLimited, statsConsent, stripe } from "@/lib/mf/server"
 import { logEvent } from "@/lib/mf/events"
 
 export const dynamic = "force-dynamic"
@@ -47,10 +47,14 @@ export async function POST(request: NextRequest) {
 
   const db = sql()
   // Źródło wejścia (audyt Ecom 2, pkt 4): UTM z tej sesji przeglądarki albo zapisany przy próbie (first-touch), plus id próby.
+  // Bez zgody na statystyki źródła nie używamy wcale: ani z formularza, ani zapisanego wcześniej przy próbie (NO_SOURCE pilnuje tego też przy zakupie).
+  const consent = statsConsent(request)
+  if (!consent) input = { ...input, utm: {} }
   const attr = input.email ? await getAttribution(db, input.email) : null
   if (input.email) await saveAttribution(db, input.email, input.utm)
-  const trialMeta: Record<string, string> = attr?.trial_id ? { mf_trial_id: attr.trial_id, mf_trial_at: new Date(attr.trial_at ?? Date.now()).toISOString() } : {}
-  if (attr && Object.keys(attr.utm ?? {}).length) input = { ...input, utm: { ...attr.utm } }
+  const extraMeta: Record<string, string> = consent ? {} : { [NO_SOURCE]: "1" }
+  if (attr?.trial_id) Object.assign(extraMeta, { mf_trial_id: attr.trial_id, mf_trial_at: new Date(attr.trial_at ?? Date.now()).toISOString() })
+  if (consent && attr && Object.keys(attr.utm ?? {}).length) input = { ...input, utm: { ...attr.utm } }
   const c = consentRecord(input)
   const [row] = await db`
     insert into mf_consents (product, email, terms_version, terms_accepted, digital_consent, digital_consent_text,
@@ -62,7 +66,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const session = await stripe().checkout.sessions.create(
-      withMeta(checkoutParams(input, { priceId, consentId, origin: origin(), basePath: MF_BASE_PATH }), trialMeta),
+      withMeta(checkoutParams(input, { priceId, consentId, origin: origin(), basePath: MF_BASE_PATH }), extraMeta),
       { idempotencyKey: `mf-checkout/${consentId}` },
     )
     await db`update mf_consents set checkout_session_id = ${session.id} where id = ${consentId}`

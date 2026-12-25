@@ -5,7 +5,7 @@ import Link from "next/link"
 import { EMAIL_WORD, nobr } from "@/lib/typo"
 import { ArrowDown, ArrowRight, Loader2, X } from "lucide-react"
 import { MF_BASE_PATH, MF_PRODUCTS, MF_TEXT, type MfProductId } from "@/lib/mf/config"
-import { trackEvent } from "@/components/consent/consent-provider"
+import { hasAnalyticsConsent, trackEvent, useConsent } from "@/components/consent/consent-provider"
 import { captureUtm, getUtm, utmForEvents } from "@/lib/mf/utm-client"
 
 // Szybki zakup (00-PLAN 0e, pkt 1): ten sam formularz w okienku (z każdego przycisku „Kup”) i w sekcji #zamowienie.
@@ -13,8 +13,9 @@ import { captureUtm, getUtm, utmForEvents } from "@/lib/mf/utm-client"
 
 const BUY_EVENT = "mf:buy"
 
-/** Zdarzenie do własnego dziennika (serwer, bez ciasteczek) i do Vercel Analytics (tylko po zgodzie). */
+/** Zdarzenie do własnego dziennika i do Vercel Analytics. Oba tylko po zgodzie na statystyki: bez niej nic nie czytamy i nic nie wysyłamy. */
 export function logFunnel(event: string, props: Record<string, string> = {}) {
+  if (!hasAnalyticsConsent()) return
   if (document.documentElement.dataset.mfPreview) return // strona podglądu układu (dev): bez zdarzeń
   const body = JSON.stringify({ event, props: { ...utmForEvents(), ...props, device: window.matchMedia("(max-width: 767px)").matches ? "mobile" : "desktop" } })
   if (!navigator.sendBeacon?.("/api/mf/event", new Blob([body], { type: "application/json" }))) {
@@ -23,9 +24,11 @@ export function logFunnel(event: string, props: Record<string, string> = {}) {
   trackEvent(event, props)
 }
 
-/** Zapisuje źródło wejścia (UTM, fbclid) przy pierwszym wejściu w tej karcie. Bez wyglądu. */
+/** Zapisuje źródło wejścia (UTM, fbclid) raz na kartę, po zgodzie na statystyki (także danej na tej samej stronie, bez przeładowania). Bez wyglądu. */
 export function UtmCapture() {
+  const consent = !!useConsent().state?.analytics
   useEffect(() => {
+    if (!consent) return
     captureUtm()
     // Wejście do lejka (audyt Ecom 2, pkt 12): raz na kartę, bez ciasteczek.
     try {
@@ -34,7 +37,7 @@ export function UtmCapture() {
         logFunnel("landing_view", { placement: window.location.pathname.split("/").pop() || "landing" })
       }
     } catch {}
-  }, [])
+  }, [consent])
   return null
 }
 

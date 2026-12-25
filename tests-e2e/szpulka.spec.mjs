@@ -113,7 +113,7 @@ test.describe("baner cookies", () => {
     await page.goto("/szpulka")
     await expect(baner(page)).toBeVisible()
     expect(await wysokosc(page)).toBeLessThanOrEqual(165)
-    await expect(baner(page).getByText(/Za zgodą włączymy statystyki .* i kalendarz \(Cal\.com\)\. Zgodę cofniesz w stopce\./)).toBeVisible()
+    await expect(baner(page).getByText("Za zgodą włączymy statystyki (Vercel Analytics i własny dziennik zdarzeń w sklepie i na stronie Szpulki) i kalendarz (Cal.com). Zgodę cofniesz w stopce.")).toBeVisible()
     await expect(baner(page).getByText(/Niezbędne pliki zapewniają/)).toBeHidden()
     const [tak, nie] = [await baner(page).getByRole("button", { name: "Akceptuję wszystkie" }).boundingBox(), await baner(page).getByRole("button", { name: "Odrzucam wszystkie" }).boundingBox()]
     expect(nie.width).toBeCloseTo(tak.width, 0)
@@ -282,6 +282,23 @@ test.describe("zgoda na statystyki i zdarzenia", () => {
     zdarzenia.length = 0
     await klikaj(page)
     expect(zdarzenia).toEqual([])
+  })
+
+  test("zgoda ze starą wersją banera nie działa: baner wraca, zero zdarzeń, dopiero nowa zgoda wysyła", async ({ page, context, baseURL }) => {
+    const stara = { id: "3f0b8f0e-5c1a-4c55-9a53-0d8a5a0c1f11", v: "baner-2026-11-26", analytics: true, marketing: true, external: true, t: Date.now() }
+    await context.addCookies([{ name: "ws_consent", value: encodeURIComponent(JSON.stringify(stara)), url: baseURL }])
+    const zdarzenia = await podsluch(page)
+    await page.goto("/szpulka")
+    await expect(page.getByRole("dialog", { name: "Wiktoria Skopek: pliki cookies." })).toBeVisible()
+    await klikaj(page)
+    expect(zdarzenia).toEqual([])
+    await page.getByRole("button", { name: "Ustawienia", exact: true }).click()
+    await expect(page.getByRole("switch", { name: "Statystyki" })).not.toBeChecked()
+    await expect(page.getByText(/W sklepie MontageFrames i na stronie Szpulki nasz własny dziennik zapisuje też wejścia, kliknięcia .* Dziennik przechowujemy 14 miesięcy\. Bez plików cookies\./)).toBeVisible()
+    await page.getByRole("switch", { name: "Statystyki" }).check()
+    await page.getByRole("button", { name: "Zapisz wybór" }).click()
+    await page.locator("#co-zrobisz").getByRole("radio", { name: "YouTube" }).check()
+    await expect.poll(() => zdarzenia).toEqual([{ event: "szp_tab", props: { device: "desktop", placement: "youtube" } }])
   })
 
   test("zapis na testy działa bez zgody na statystyki i nie wysyła zdarzeń", async ({ page }) => {

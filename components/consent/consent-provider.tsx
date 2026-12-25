@@ -1,7 +1,7 @@
 "use client"
 
 // Bramka zgód (06-zgody-cookies.md, pkt 1–11): nic poza niezbędnymi przed zgodą.
-// Kategorie: necessary (zawsze), analytics (Vercel Analytics), marketing (na przyszłość: Piksel/CAPI — dziś nieużywane),
+// Kategorie: necessary (zawsze), analytics (Vercel Analytics i własny dziennik zdarzeń w sklepie i na stronie Szpulki), marketing (na przyszłość: Piksel/CAPI — dziś nieużywane),
 // external (kalendarz Cal.com). Wybór w ciasteczku `ws_consent` (niezbędne) na 6 miesięcy; dziennik na serwerze.
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react"
 import Link from "next/link"
@@ -9,24 +9,30 @@ import { usePathname } from "next/navigation"
 import { Analytics } from "@vercel/analytics/next"
 import { track } from "@vercel/analytics"
 import { BANNER_VERSION } from "@/lib/mf/config"
+import { CONSENT_COOKIE as COOKIE, parseConsent, type ConsentState } from "@/lib/mf/consent"
 import { localeHref } from "@/lib/routes"
 
-export type ConsentState = { id: string; v: string; analytics: boolean; marketing: boolean; external: boolean; t: number }
 type Action = "accept_all" | "reject_all" | "custom" | "withdraw"
 
-const COOKIE = "ws_consent"
 const MAX_AGE = 182 * 24 * 60 * 60
+/** Wpisy sklepu w pamięci karty (źródło wejścia, znacznik wejścia): tylko przy zgodzie na statystyki. */
+const STATS_KEYS = ["mf_utm", "mf_seen"]
 
 function read(): ConsentState | null {
   if (typeof document === "undefined") return null
   const raw = document.cookie.split("; ").find((c) => c.startsWith(`${COOKIE}=`))
   if (!raw) return null
   try {
-    const s = JSON.parse(decodeURIComponent(raw.slice(COOKIE.length + 1))) as ConsentState
-    return s.v === BANNER_VERSION ? s : null // nowa wersja banera = pytamy ponownie
+    return parseConsent(decodeURIComponent(raw.slice(COOKIE.length + 1)))
   } catch {
     return null
   }
+}
+
+function clearStats() {
+  try {
+    for (const k of STATS_KEYS) sessionStorage.removeItem(k)
+  } catch {}
 }
 
 function write(s: ConsentState) {
@@ -66,12 +72,13 @@ export default function ConsentProvider({ children, lang = "pl" }: { children: R
   const [draft, setDraft] = useState({ analytics: false, marketing: false, external: false })
   const pathname = usePathname()
   // Strona główna ma od 27.11 własną stopkę z linkiem „Ustawienia cookies” (components/home/home.tsx), więc pływający przycisk nie jest potrzebny.
-  // Landing Szpulki na telefonie: krótszy tekst i niższy baner, bo pełny zasłania film na pierwszym ekranie. Komputer i inne strony bez zmian.
+  // Landing Szpulki na telefonie: krótszy tekst banera, bo pełny zasłania film na pierwszym ekranie. Komputer i inne strony bez zmian.
   const krotki = /^(\/pl)?\/szpulka\/?$/.test(pathname ?? "")
   const noFooter = false && pathname === localeHref(lang, "/")
 
   useEffect(() => {
     const s = read()
+    if (!s?.analytics) clearStats()
     setState(s)
     setBannerOpen(!s)
     setReady(true)
@@ -89,6 +96,7 @@ export default function ConsentProvider({ children, lang = "pl" }: { children: R
       const prev = read()
       const next: ConsentState = { id: prev?.id ?? uuid(), v: BANNER_VERSION, ...choice, t: Date.now() }
       write(next)
+      if (!choice.analytics) clearStats()
       setState(next)
       setBannerOpen(false)
       setSettingsOpen(false)
@@ -133,17 +141,17 @@ export default function ConsentProvider({ children, lang = "pl" }: { children: R
 
       {/* Niski baner (audyt Ecom P1.1): na telefonie ok. 200 px, nie zasłania formularza zamówienia. Wersja banera: BANNER_VERSION. */}
       {bannerOpen && !settingsOpen && (
-        <div role="dialog" aria-modal="false" aria-labelledby="consent-title" style={fontsReady ? undefined : { visibility: "hidden" }} className={`fixed inset-x-2 bottom-2 z-[100] mx-auto max-w-[760px] rounded-[20px] bg-white p-4 text-[#1d1d1f] shadow-[0_12px_40px_-12px_rgba(0,0,0,0.45)] md:p-5 ${krotki ? "max-md:p-3" : ""}`}>
-          <p className={`text-[14px] leading-[1.45] text-[#3a3a3f] md:text-[15px] ${krotki ? "max-md:leading-[1.35]" : ""}`}>
+        <div role="dialog" aria-modal="false" aria-labelledby="consent-title" style={fontsReady ? undefined : { visibility: "hidden" }} className="fixed inset-x-2 bottom-2 z-[100] mx-auto max-w-[760px] rounded-[20px] bg-white p-3 text-[#1d1d1f] shadow-[0_12px_40px_-12px_rgba(0,0,0,0.45)] md:p-5">
+          <p className="text-[14px] leading-[1.35] text-[#3a3a3f] md:text-[15px] md:leading-[1.45]">
             <strong id="consent-title" className="text-[#1d1d1f]">Wiktoria Skopek: pliki cookies.</strong>{" "}
-            {krotki && <span className="md:hidden">Za zgodą włączymy statystyki (Vercel Analytics) i kalendarz (Cal.com). Zgodę cofniesz w stopce.</span>}
+            {krotki && <span className="md:hidden">Za zgodą włączymy statystyki (Vercel Analytics i własny dziennik zdarzeń w sklepie i na stronie Szpulki) i kalendarz (Cal.com). Zgodę cofniesz w stopce.</span>}
             <span className={krotki ? "max-md:hidden" : undefined}>Niezbędne pliki zapewniają działanie strony i zakupów. Za zgodą
-            włączymy statystyki (Vercel Analytics) i kalendarz rezerwacji (Cal.com). Zgodę zmienisz lub cofniesz w „Ustawieniach cookies” w stopce, a zapisywanie
+            włączymy statystyki (Vercel Analytics i własny dziennik zdarzeń w sklepie i na stronie Szpulki) i kalendarz rezerwacji (Cal.com). Zgodę zmienisz lub cofniesz w „Ustawieniach cookies” w stopce, a zapisywanie
             plików ograniczysz też w przeglądarce. Strona działa także po odrzuceniu.</span>{" "}
             <Link href="/polityka-prywatnosci" className="underline">Polityka prywatności</Link> ·{" "}
             <button type="button" className="font-semibold underline" onClick={() => { setDraft(none); setSettingsOpen(true) }}>Ustawienia</button>
           </p>
-          <div className={`mt-3 grid grid-cols-2 gap-2 ${krotki ? "max-md:mt-2" : ""}`}>
+          <div className="mt-2 grid grid-cols-2 gap-2 md:mt-3">
             <button type="button" className={`${btn} bg-[#1d1d1f] text-white`} onClick={() => save(all, "accept_all", "banner")}>Akceptuję wszystkie</button>
             <button type="button" className={`${btn} bg-[#1d1d1f] text-white`} onClick={() => save(none, "reject_all", "banner")}>Odrzucam wszystkie</button>
           </div>
@@ -156,7 +164,7 @@ export default function ConsentProvider({ children, lang = "pl" }: { children: R
             <h2 id="consent-settings-title" className="text-[21px] font-bold">Ustawienia cookies</h2>
             {[
               { key: null, title: "Niezbędne (zawsze włączone)", text: "Zapamiętanie Twojego wyboru (ws_consent, 6 miesięcy), logowanie do konta MontageFrames (mf_session, httpOnly, 30 dni), płatność w Stripe po przejściu na stronę Stripe. Dostawcy: Vercel (hosting), Stripe." },
-              { key: "analytics" as const, title: "Statystyki", text: "Vercel Analytics: liczba odwiedzin i zdarzenia lejka zakupu (np. test zgodności, rozpoczęcie płatności). Bez plików cookies; dane zbiorcze. Dostawca: Vercel Inc. (USA)." },
+              { key: "analytics" as const, title: "Statystyki", text: "Vercel Analytics: liczba odwiedzin i zdarzenia na stronie, np. kroki zakupu; dane zbiorcze. Dostawca: Vercel Inc. (USA). W sklepie MontageFrames i na stronie Szpulki nasz własny dziennik zapisuje też wejścia, kliknięcia i to, czy ekran jest telefonem czy komputerem. W sklepie także źródło wejścia (utm_, fbclid; w pamięci karty przeglądarki) i, jeśli jesteś zalogowany/-a, skrót (hash) adresu e-mail. Po co: żeby ocenić, co na stronie jest przydatne i z której kampanii przyszedł zakup. Dziennik przechowujemy 14 miesięcy. Bez plików cookies." },
               { key: "external" as const, title: "Treści zewnętrzne", text: "Kalendarz rezerwacji Cal.com na stronie. Po włączeniu Cal.com może zapisywać własne pliki i odczytywać dane przeglądarki. Dostawca: Cal.com, Inc. (USA)." },
               { key: "marketing" as const, title: "Marketing", text: "Dziś nie używamy żadnych narzędzi reklamowych (np. Piksela Meta). Jeśli je dodamy, zapytamy ponownie." },
             ].map((c) => (

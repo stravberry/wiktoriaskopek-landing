@@ -4,6 +4,7 @@ import assert from "node:assert/strict"
 import postgres from "postgres"
 import { pgStore, consumeLoginToken, takeResendSlot } from "../lib/mf/db.ts"
 import { handleStripeEvent, sha256 } from "../lib/mf/core.ts"
+import { cleanEventLog } from "../lib/mf/retention.ts"
 
 const url = process.env.MF_TEST_DATABASE_URL
 const skip = !url && "MF_TEST_DATABASE_URL not set"
@@ -93,4 +94,32 @@ test("„wyślij ponownie”: max 3 na godzinę", { skip }, async () => {
   assert.equal(await takeResendSlot(db, "cs_rs"), 0)
   await db`update mf_orders set resend_window_start = now() - interval '61 minutes' where session_id = 'cs_rs'`
   assert.equal(await takeResendSlot(db, "cs_rs"), 1)
+})
+
+test("czyszczenie dziennika: usuwa tylko wpisy starsze niż 14 miesięcy, ponowne uruchomienie nic nie zmienia", { skip }, async () => {
+  const o3 = new Date("2026-12-26T03:10:00Z")
+  await db`delete from mf_events where event like 'test_czyszczenie%'`
+  await db`delete from mf_attribution where email_hash like 'test_czyszczenie%'`
+  await db`insert into mf_events (event, ts) values ('test_czyszczenie_stary', now() - interval '14 months 1 day'), ('test_czyszczenie_nowy', now() - interval '13 months')`
+  await db`insert into mf_attribution (email_hash, created_at) values ('test_czyszczenie_stary', now() - interval '14 months 1 day'), ('test_czyszczenie_nowy', now() - interval '13 months')`
+  assert.equal(await cleanEventLog(new Date("2026-12-26T04:10:00Z"), db), null)
+  assert.deepEqual(await cleanEventLog(o3, db), { zdarzenia: 1, zrodla: 1 })
+  assert.deepEqual(await cleanEventLog(o3, db), { zdarzenia: 0, zrodla: 0 })
+  assert.deepEqual((await db`select event from mf_events where event like 'test_czyszczenie%'`).map((r) => r.event), ["test_czyszczenie_nowy"])
+  assert.deepEqual((await db`select email_hash as e from mf_attribution where email_hash like 'test_czyszczenie%'`).map((r) => r.e), ["test_czyszczenie_nowy"])
+})
+
+test("zakup: źródło zapisane przy próbie trafia do dziennika tylko wtedy, gdy zamówienie nie ma znacznika braku zgody", { skip }, async () => {
+  await db`delete from mf_attribution where email_hash = ${sha256("zrodlo@b.pl")}`
+  await db`insert into mf_attribution (email_hash, utm, trial_id, trial_at) values (${sha256("zrodlo@b.pl")}, ${db.json({ utm_source: "ig" })}, 'proba-1', now())`
+  const kup = async (nr, meta) => {
+    const e = ev(`evt_zr${nr}`, `cs_zr${nr}`, await consent())
+    Object.assign(e.data.object.metadata, meta)
+    e.data.object.customer_details.email = "zrodlo@b.pl"
+    assert.equal(await handleStripeEvent(e, deps([], [])), "delivered")
+    return (await db`select props from mf_events where event = 'purchase_completed' and email_hash = ${sha256("zrodlo@b.pl")} order by id desc limit 1`)[0].props
+  }
+  assert.equal((await kup(1, {})).utm_source, "ig")
+  const bez = await kup(2, { mf_no_source: "1" })
+  assert.deepEqual([bez.utm_source, bez.trial_id], [undefined, "proba-1"])
 })
