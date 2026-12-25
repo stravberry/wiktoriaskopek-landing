@@ -84,34 +84,40 @@ export function Zastosowania() {
       </div>
 
       <div className="sz-trzy">
-        {t.filmy.map((f) => (
-          <figure
-            key={f.id}
-            data-id={f.id}
-            data-wybrany={wybrany === f.id}
-            ref={(el) => void (karty.current[f.id] = el)}
-            onPointerEnter={(e) => e.pointerType === "mouse" && setGra(f.id)}
-            onClick={() => wybrany !== f.id && wybierz(f.id)}
-          >
-            <div className="sz-kadr">
-              <Film
-                ref={(u) => void (filmy.current[f.id] = u)}
-                plik={`${f.plik}-${wersja}`}
-                proporcje={f.proporcje}
-                opis={`${ZASTOSOWANIA.find((z) => z.id === f.id)!.nazwa}, ${wersja === "surowe" ? "surowe nagranie" : "gotowy film"}`}
-                aktywny={gra === f.id}
-                przycisk={gra === f.id}
-              />
-            </div>
-            <figcaption>
-              <h3 className="sz-h3">{f.haslo}</h3>
-              <p>{f.opis}</p>
-              <p className="sz-dymek">{f.polecenie}</p>
-              {"drobne" in f && <p className="sz-drobny">{f.drobne}</p>}
-              <p className="sz-drobny">{"eksport" in f && wersja === "gotowe" ? PODPIS_EKSPORTU : MATERIAL_PRZYKLADOWY}</p>
-            </figcaption>
-          </figure>
-        ))}
+        {t.filmy.map((f) => {
+          const podpis = "eksport" in f && wersja === "gotowe" ? PODPIS_EKSPORTU : MATERIAL_PRZYKLADOWY
+          // Szeroki film ma napisy przy dolnej krawędzi, więc jego przycisk stoi pod obrazem.
+          const podObrazem = f.id === "youtube"
+          return (
+            <figure
+              key={f.id}
+              data-id={f.id}
+              data-wybrany={wybrany === f.id}
+              ref={(el) => void (karty.current[f.id] = el)}
+              onPointerEnter={(e) => e.pointerType === "mouse" && setGra(f.id)}
+              onClick={() => wybrany !== f.id && wybierz(f.id)}
+            >
+              <div className="sz-kadr">
+                <Film
+                  ref={(u) => void (filmy.current[f.id] = u)}
+                  plik={`${f.plik}-${wersja}`}
+                  proporcje={f.proporcje}
+                  opis={`${ZASTOSOWANIA.find((z) => z.id === f.id)!.nazwa}, ${wersja === "surowe" ? "surowe nagranie" : "gotowy film"}`}
+                  aktywny={gra === f.id}
+                  przycisk={gra === f.id}
+                  podpis={podObrazem && podpis}
+                />
+                {!podObrazem && <p className="sz-drobny sz-podpis">{podpis}</p>}
+              </div>
+              <figcaption>
+                <h3 className="sz-h3">{f.haslo}</h3>
+                <p>{f.opis}</p>
+                <p className="sz-dymek">{f.polecenie}</p>
+                {"drobne" in f && <p className="sz-drobny">{f.drobne}</p>}
+              </figcaption>
+            </figure>
+          )
+        })}
       </div>
     </Sekcja>
   )

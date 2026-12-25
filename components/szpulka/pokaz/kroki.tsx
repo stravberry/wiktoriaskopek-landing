@@ -38,10 +38,6 @@ export function Kroki() {
           <ol>
             {t.lista.map((k, i) => (
               <li key={k.plik} data-aktywny={krok === i}>
-                <div className="sz-okno" style={"kadrTel" in k ? ({ "--sz-kadr": k.kadrTel } as CSSProperties) : undefined}>
-                  <Film plik={k.plik} proporcje="16/10" proporcjeTel={"szerokoTel" in k ? "16/10" : "4/5"} opis={k.opis} aktywny={!przyklejone || krok === i} />
-                  <p className="sz-drobny sz-podpis">{podpisFilmu(k)}</p>
-                </div>
                 <button
                   type="button"
                   className="sz-krok sz-h3"
@@ -55,6 +51,9 @@ export function Kroki() {
                   <span>{i + 1}</span>
                   {k.tytul}
                 </button>
+                <div className="sz-okno" style={"kadrTel" in k ? ({ "--sz-kadr": k.kadrTel } as CSSProperties) : undefined}>
+                  <Film plik={k.plik} proporcje="16/10" proporcjeTel={"szerokoTel" in k ? "16/10" : "4/5"} opis={k.opis} aktywny={!przyklejone || krok === i} podpis={podpisFilmu(k)} />
+                </div>
               </li>
             ))}
           </ol>

@@ -31,8 +31,8 @@
 
   /* Nagranie ma 1440 px bez podwójnej gęstości, dlatego najwyżej 1100 px szerokości. */
   .szpulka .sz-start-ramka { width: min(100%, 1100px, max(820px, (100svh - 300px) * 1.6)); }
-  /* W filmie prawy dół zajmuje oś, a prawą górę podpis: przycisk stoi między nimi. */
-  .szpulka .sz-start-film .sz-film-przycisk { right: 5%; bottom: calc(46% + 14px); }
+  /* Prawy górny róg filmu jest zawsze pusty: przycisk trzyma górę klipu i prawą krawędź osi czasu. */
+  .szpulka .sz-start-film .sz-film-przycisk { inset: 1.7% 9% auto auto; }
 }
 @media (min-width: 1200px) {
   .szpulka .sz-start-gora .sz-h1 { font-size: 64px; }

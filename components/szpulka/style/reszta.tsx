@@ -19,7 +19,7 @@ function Kafel({ klasa, tytul, podpis, children }: { klasa: string; tytul: strin
   )
 }
 
-/** Sekcja 7: kafle. Film pilnuje limitu dwóch grających naraz; „Czysty głos” pokazuje przed/po. */
+/** Sekcja 7: kafle. Film pilnuje limitu dwóch grających naraz; „Czysty głos” porównuje przed/po dopiero z prawdziwym dźwiękiem. */
 export function Reszta() {
   const [glos, setGlos] = useState<"przed" | "po">("przed")
   // Dźwięk dopiero po kliknięciu „Przed” albo „Po”: wcześniej film gra wyciszony.
@@ -38,15 +38,21 @@ export function Reszta() {
           <Film plik="/szpulka/style/slowo" plikTel="/szpulka/style/slowo-tel" proporcje="16/10" opis="Wielkie słowo za głową" petla przycisk />
         </Kafel>
 
-        <Kafel klasa="sz-d-sredni" tytul={K.czystyGlos.tytul} podpis={K.czystyGlos.podpis}>
-          <div className="sz-d-glos" role="group" aria-label="Porównanie: przed i po">
-            <div className="sz-d-glos-przelacznik">
-              <button type="button" aria-pressed={glos === "przed"} onClick={() => posluchaj("przed")}>{reszta.przyciskCzystyGlos.przed}</button>
-              <button type="button" aria-pressed={glos === "po"} onClick={() => posluchaj("po")}>{reszta.przyciskCzystyGlos.po}</button>
-            </div>
-            <Film key={glos} plik={glos === "przed" ? "/szpulka/style/glos-przed" : "/szpulka/style/glos-po"} proporcje="16/10" opis={`Czysty głos, ${glos === "przed" ? "przed" : "po"} oczyszczeniu`} dzwiek={dzwiek} petla przycisk />
-          </div>
-          {reszta.czystyGlosGra && <p className="sz-d-uwaga">{reszta.uwagaCzystyGlos}</p>}
+        <Kafel klasa="sz-d-sredni" tytul={K.czystyGlos.tytul} podpis={reszta.czystyGlosGra ? K.czystyGlos.podpisPorownania : K.czystyGlos.podpis}>
+          {reszta.czystyGlosGra ? (
+            <>
+              <div className="sz-d-glos" role="group" aria-label="Porównanie: przed i po">
+                <div className="sz-d-glos-przelacznik">
+                  <button type="button" aria-pressed={glos === "przed"} onClick={() => posluchaj("przed")}>{reszta.przyciskCzystyGlos.przed}</button>
+                  <button type="button" aria-pressed={glos === "po"} onClick={() => posluchaj("po")}>{reszta.przyciskCzystyGlos.po}</button>
+                </div>
+                <Film key={glos} plik={glos === "przed" ? "/szpulka/style/glos-przed" : "/szpulka/style/glos-po"} proporcje="16/10" opis={`Czysty głos, ${glos === "przed" ? "przed" : "po"} oczyszczeniu`} dzwiek={dzwiek} petla przycisk />
+              </div>
+              <p className="sz-d-uwaga">{reszta.uwagaCzystyGlos}</p>
+            </>
+          ) : (
+            <Film plik="/szpulka/style/glos-po" proporcje="16/10" opis="Czysty głos: fala nagrania bez szumu" petla przycisk />
+          )}
         </Kafel>
 
         <Kafel klasa="sz-d-maly" tytul={K.przejscia.tytul} podpis={K.przejscia.podpis}>

@@ -38,9 +38,10 @@ export function PasekTelefonu({ zapisy }: { zapisy: boolean }) {
         const r = el?.getBoundingClientRect()
         return !!r && r.height > 0 && r.bottom > 0 && r.top < innerHeight
       }
-      // Przycisk filmu bywa dorysowany dopiero, gdy film rusza, więc liczy się jego stałe miejsce: 44 px, 8 px nad dołem filmu.
+      // Przycisk filmu bywa dorysowany dopiero, gdy film rusza, więc liczy się jego stałe miejsce: 44 px, 8 px nad dołem filmu albo u góry wiersza pod filmem.
       const naPrzycisku = (film: Element) => {
-        const dol = film.getBoundingClientRect().bottom - 8
+        const wiersz = film.nextElementSibling?.matches(".sz-film-wiersz") ? film.nextElementSibling : null
+        const dol = wiersz ? wiersz.getBoundingClientRect().top + 44 : film.getBoundingClientRect().bottom - 8
         return dol > innerHeight - wysokosc && dol - 44 < innerHeight
       }
       const kroki = zapisy ? null : document.getElementById(KOTWICE.kroki)

@@ -14,8 +14,11 @@
 .szpulka .sz-trzy figure[data-id="wakacje"] .sz-kadr { max-width: 300px; }
 .szpulka .sz-trzy figure[data-id="youtube"] .sz-kadr { margin-inline: calc(-1 * var(--sz-bok)); }
 .szpulka .sz-trzy figure[data-id="youtube"] .sz-film { border-radius: 0; }
+.szpulka .sz-trzy figure[data-id="youtube"] .sz-film-wiersz { padding-inline: var(--sz-bok); }
 .szpulka .sz-trzy figcaption { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 20px; }
 .szpulka .sz-trzy figcaption p { text-wrap: pretty; }
+.szpulka .sz-trzy .sz-podpis { display: flex; align-items: center; min-height: 44px; }
+.szpulka .sz-trzy .sz-film + .sz-podpis { margin-top: 8px; }
 .szpulka .sz-dymek { padding: 12px 16px; border-radius: 16px 16px 16px 4px; background: var(--sz-tlo-2); font-size: 15px; line-height: 22px; }
 .szpulka .sz-trzy figure[data-wybrany="true"] .sz-dymek { background: var(--sz-przycisk); color: var(--sz-przycisk-tekst); }
 
@@ -27,13 +30,12 @@
 /* na telefonie widać połowę szerokości okna: --sz-kadr ustawia, którą */
 @media (max-width: 767px) { .szpulka .sz-okno .sz-film :is(img, video) { object-position: var(--sz-kadr, 50%) 50%; } }
 
-/* 3: kroki, na telefonie film nad każdym */
+/* 3: kroki, na telefonie tytuł nad filmem: 12 px do filmu, 60 px do następnego kroku */
 .szpulka .sz-kroki { position: relative; }
 .szpulka .sz-progi { display: none; }
-.szpulka .sz-kroki ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 32px; }
-.szpulka .sz-krok { display: flex; align-items: baseline; gap: 14px; width: 100%; min-height: 44px; margin-top: 16px; text-align: left; transition: color 140ms ease-out; }
+.szpulka .sz-kroki ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 60px; margin-top: 32px; }
+.szpulka .sz-krok { display: flex; align-items: baseline; gap: 14px; width: 100%; margin-block: -12px 0; padding-block: 12px; text-align: left; transition: color 140ms ease-out; }
 .szpulka .sz-krok span { font-family: var(--sz-naglowek), sans-serif; color: var(--sz-tekst-2); font-variant-numeric: tabular-nums; }
-.szpulka .sz-podpis { margin-top: 12px; }
 
 /* 4: siedem kadrów i panel */
 .szpulka .sz-kadry { display: flex; gap: 8px; margin-top: 32px; padding-block: 20px; overflow-x: auto; scrollbar-width: thin; }
@@ -58,7 +60,6 @@
 .szpulka .sz-zmiany { display: flex; flex-direction: column; min-inline-size: 0; }
 .szpulka .sz-zmiany span { display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid var(--sz-linia); color: var(--sz-tekst-2); font-size: 20px; font-weight: 600; transition: color 140ms ease-out; }
 .szpulka .sz-zmiany input:checked + span { color: var(--sz-tekst); border-bottom: 2px solid var(--sz-tekst); }
-.szpulka .sz-zmiany p { margin-top: 16px; }
 .szpulka .sz-panel .sz-drobny { margin-top: 12px; }
 
 @media (min-width: 768px) {
@@ -66,11 +67,12 @@
 }
 @media (min-width: 1024px) {
   /* wspólna dolna linia filmów: rzędy dzielone przez subgrid */
-  .szpulka .sz-trzy { grid-template-columns: 288fr 360fr 552fr; grid-template-rows: auto auto; gap: 0 24px; }
-  .szpulka .sz-trzy figure { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
-  .szpulka .sz-trzy .sz-kadr { align-self: end; }
-  .szpulka .sz-trzy figure[data-id] .sz-kadr { max-width: none; margin-inline: 0; }
+  .szpulka .sz-trzy { grid-template-columns: 288fr 360fr 552fr; grid-template-rows: auto auto auto; gap: 0 24px; }
+  .szpulka .sz-trzy figure { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+  .szpulka .sz-trzy .sz-kadr { display: contents; }
+  .szpulka .sz-trzy .sz-film { align-self: end; }
   .szpulka .sz-trzy figure[data-id="youtube"] .sz-film { border-radius: var(--sz-r-film); }
+  .szpulka .sz-trzy figure[data-id="youtube"] .sz-film-wiersz { padding-inline: 0; }
   .szpulka .sz-trzy figcaption { align-self: start; }
   .szpulka .sz-trzy .sz-h3 { font-size: 24px; }
   .szpulka .sz-kadry { gap: 14px; overflow: visible; }
@@ -84,13 +86,13 @@
 /* przyklejone okno: to samo zapytanie co PRZYKLEJONE w kroki.tsx */
 @media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
   .szpulka .sz-kroki { height: 150vh; }
-  .szpulka .sz-kroki-blok { position: sticky; top: max(40px, calc(50vh - 345px)); }
+  .szpulka .sz-kroki-blok { position: sticky; top: max(40px, calc(50vh - 355px)); }
   .szpulka .sz-progi { display: flex; flex-direction: column; position: absolute; inset: 38vh 0; pointer-events: none; }
   .szpulka .sz-progi div { flex: 1; }
   .szpulka .sz-kroki ol { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: repeat(3, auto); align-content: center; gap: 8px 48px; min-height: 0; }
   .szpulka .sz-kroki li { display: contents; }
-  .szpulka .sz-kroki .sz-okno { grid-column: 2; grid-row: 1 / 4; align-self: center; max-width: calc((100vh - 270px) * 1.6); visibility: hidden; }
+  .szpulka .sz-kroki .sz-okno { grid-column: 2; grid-row: 1 / 4; align-self: center; max-width: calc((100vh - 290px) * 1.6); visibility: hidden; }
   .szpulka .sz-kroki li[data-aktywny="true"] .sz-okno { visibility: visible; }
-  .szpulka .sz-krok { grid-column: 1; align-self: center; margin-top: 0; color: var(--sz-tekst-2); }
+  .szpulka .sz-krok { grid-column: 1; align-self: center; min-height: 44px; margin-block: 0; padding-block: 0; color: var(--sz-tekst-2); }
   .szpulka .sz-krok[aria-current="step"] { color: var(--sz-tekst); }
 }

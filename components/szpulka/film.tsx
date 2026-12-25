@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useImperativeHandle, useRef, useState, useSyncExternalStore, type Ref } from "react"
+import { useCallback, useEffect, useImperativeHandle, useRef, useState, useSyncExternalStore, type ReactNode, type Ref } from "react"
 
 /**
  * Wspólny odtwarzacz Szpulki. Zasady (1-technika.md, 1-design.md pkt 7):
@@ -61,6 +61,8 @@ export type FilmProps = {
   petla?: boolean
   /** Przycisk „Zatrzymaj / Odtwórz” na filmie. Wymagany przy pętli dłuższej niż 5 s, chyba że sekcja ma własny. */
   przycisk?: boolean
+  /** Podpis pod filmem. Gdy jest, przycisk schodzi z obrazu do wiersza pod filmem, na prawo od podpisu. */
+  podpis?: ReactNode
   /** Dźwięk: tylko po kliknięciu (np. „Czysty głos”), inaczej przeglądarka nie puści filmu. Domyślnie wyciszony. */
   dzwiek?: boolean
   /** Pierwszy ekran: okładka ładuje się od razu. */
@@ -72,7 +74,7 @@ export type FilmProps = {
   ref?: Ref<FilmUchwyt>
 }
 
-export function Film({ plik, plikTel, proporcje, proporcjeTel, opis, aktywny = true, petla = true, przycisk = true, dzwiek = false, pierwszy = false, onCzas, onKoniec, onStan, className = "", ref }: FilmProps) {
+export function Film({ plik, plikTel, proporcje, proporcjeTel, opis, aktywny = true, petla = true, przycisk = true, podpis, dzwiek = false, pierwszy = false, onCzas, onKoniec, onStan, className = "", ref }: FilmProps) {
   const video = useRef<HTMLVideoElement>(null)
   const wpis = useRef<Wpis | null>(null)
   const bezRuchu = useBezRuchu()
@@ -154,7 +156,16 @@ export function Film({ plik, plikTel, proporcje, proporcjeTel, opis, aktywny = t
     onStan?.(g)
   }
 
-  return (
+  const zatrzymanie = przycisk && !blad && (
+    <button type="button" className="sz-film-przycisk" onClick={gra ? zatrzymaj : graj} aria-label={`${gra ? "Zatrzymaj" : "Odtwórz"} film: ${opis}`}>
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+        {gra ? <path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" /> : <path d="M3.5 1.5v13L14 8z" />}
+      </svg>
+      <span>{gra ? "Zatrzymaj" : "Odtwórz"}</span>
+    </button>
+  )
+
+  const kadr = (
     <div className={`sz-film ${className}`} data-gra={gra} style={{ "--sz-r": proporcje, "--sz-r-tel": proporcjeTel ?? proporcje } as React.CSSProperties}>
       <picture>
         {plikTel && <source media={TELEFON} srcSet={`${plikTel}.jpg`} />}
@@ -180,14 +191,17 @@ export function Film({ plik, plikTel, proporcje, proporcjeTel, opis, aktywny = t
         onTimeUpdate={onCzas && ((e) => onCzas(e.currentTarget.currentTime))}
         onError={() => setBladPliku(zrodlo)}
       />
-      {przycisk && !blad && (
-        <button type="button" className="sz-film-przycisk" onClick={gra ? zatrzymaj : graj} aria-label={`${gra ? "Zatrzymaj" : "Odtwórz"} film: ${opis}`}>
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-            {gra ? <path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" /> : <path d="M3.5 1.5v13L14 8z" />}
-          </svg>
-          <span>{gra ? "Zatrzymaj" : "Odtwórz"}</span>
-        </button>
-      )}
+      {!podpis && zatrzymanie}
     </div>
+  )
+  if (!podpis) return kadr
+  return (
+    <>
+      {kadr}
+      <div className="sz-film-wiersz">
+        <p className="sz-drobny sz-podpis">{podpis}</p>
+        {zatrzymanie}
+      </div>
+    </>
   )
 }

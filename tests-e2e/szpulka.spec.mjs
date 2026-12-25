@@ -48,18 +48,33 @@ test.describe("sekcja „co jeszcze potrafi” (7)", () => {
     await expect(sekcja.locator("#sz-d-lista li")).toHaveCount(5)
   })
 
-  test("Czysty głos: przełącznik Przed / Po", async ({ page }) => {
+  test("Czysty głos: bez prawdziwych nagrań nie ma przełącznika Przed / Po ani obietnicy dźwięku", async ({ page }) => {
     await page.goto("/szpulka")
-    const sekcja = page.locator("#reszta")
-    const film = sekcja.locator(".sz-d-glos video")
-    await expect(film).toHaveJSProperty("muted", true)
-    await sekcja.getByRole("button", { name: "Po", exact: true }).click()
-    // Pliki przykładowe są nieme, więc strona nie obiecuje dźwięku. Z prawdziwym nagraniem: muted false.
-    await expect(film).toHaveJSProperty("muted", true)
-    await expect(sekcja.getByText("Dźwięk włącza się")).toHaveCount(0)
-    await expect(sekcja.getByRole("button", { name: "Po", exact: true })).toHaveAttribute("aria-pressed", "true")
-    await expect(sekcja.locator(".sz-d-glos video")).toHaveAttribute("aria-label", /po oczyszczeniu/)
+    const kafel = page.locator("#reszta .sz-d-kafel", { has: page.getByRole("heading", { name: "Czysty głos" }) })
+    await expect(kafel.locator("video")).toHaveJSProperty("muted", true)
+    for (const name of ["Przed", "Po"]) await expect(kafel.getByRole("button", { name, exact: true })).toHaveCount(0)
+    await expect(kafel).not.toContainText(/przed|dźwięk włącza/i)
   })
+
+  for (const szer of [390, 1440]) {
+    test(`podpisy kafli przy ${szer} px mają własny pas: film kończy się nad nim, tekst się mieści i nie dotyka przycisku`, async ({ page }) => {
+      await page.setViewportSize({ width: szer, height: 900 })
+      await page.goto("/szpulka")
+      const zle = await page.locator("#reszta .sz-d-kafel").evaluateAll((kafle) => kafle.flatMap((k) => {
+        const r = (el) => el.getBoundingClientRect(), pas = r(k.querySelector(".sz-d-kafel-opis")), nazwa = k.querySelector("h3").textContent, bledy = []
+        for (const el of k.querySelectorAll(".sz-film img, .sz-film video, kbd")) if (r(el).height && r(el).bottom > pas.top + 0.5) bledy.push(`${nazwa}: obraz pod podpisem`)
+        const b = k.querySelector(".sz-film-przycisk")
+        for (const el of k.querySelectorAll(".sz-d-kafel-opis h3, .sz-d-kafel-opis p")) {
+          const zakres = document.createRange(); zakres.selectNodeContents(el); const t = zakres.getBoundingClientRect()
+          if (t.top < pas.top || t.bottom > pas.bottom) bledy.push(`${nazwa}: tekst poza pasem`)
+          if (b && t.right + 6 > r(b).left) bledy.push(`${nazwa}: tekst pod przyciskiem`)
+        }
+        if (b && (r(b).height < 44 || r(b).width < 44 || r(b).top < pas.top || r(b).bottom > pas.bottom)) bledy.push(`${nazwa}: przycisk poza pasem`)
+        return bledy
+      }))
+      expect(zle).toEqual([])
+    })
+  }
 })
 
 for (const szer of SZEROKOSCI) {
@@ -166,3 +181,39 @@ for (const [szer, tekst] of [[390, /^Przesuń palcem albo/], [1440, /^Użyj strz
     await expect(page.locator(".sz-d-podpowiedz span:visible")).toHaveText([tekst])
   })
 }
+
+test.describe("przycisk filmu pod obrazem (sekcje 2, 3 i 5)", () => {
+  for (const [szer, wys] of [[320, 700], [390, 844], [768, 1024], [1440, 900]]) {
+    test(`${szer} px: podpis z lewej, przycisk z prawej, 44 px, 8 px pod filmem`, async ({ page }) => {
+      await page.setViewportSize({ width: szer, height: wys })
+      await page.goto("/szpulka")
+      await page.locator("#co-zrobisz").getByRole("radio", { name: "YouTube" }).check()
+      const wiersze = page.locator(".sz-film-wiersz")
+      await expect(wiersze).toHaveCount(5)
+      for (const w of await wiersze.all()) {
+        await w.scrollIntoViewIfNeeded()
+        const [film, podpis, przycisk] = await w.evaluate((el) => [el.previousElementSibling, el.querySelector(".sz-podpis"), el.querySelector(".sz-film-przycisk")].map((x) => x.getBoundingClientRect().toJSON()))
+        expect(przycisk.top - film.bottom).toBeGreaterThanOrEqual(7.5)
+        expect(przycisk.top - film.bottom).toBeLessThanOrEqual(8.5)
+        expect(przycisk.height).toBeGreaterThanOrEqual(44)
+        expect(podpis.right).toBeLessThanOrEqual(przycisk.left)
+        expect(przycisk.right).toBeLessThanOrEqual(szer)
+      }
+    })
+  }
+
+  test("telefon, sekcja 3: tytuł nad filmem, 12 px do filmu, 56-64 px do następnego kroku", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto("/szpulka")
+    const kroki = await page.locator("#jak-dziala li").evaluateAll((li) => li.map((el) => {
+      const r = (s) => el.querySelector(s).getBoundingClientRect(), k = el.querySelector(".sz-krok"), styl = getComputedStyle(k)
+      return { gora: r(".sz-krok").top + parseFloat(styl.paddingTop), tytulDol: r(".sz-krok").bottom - parseFloat(styl.paddingBottom), pole: r(".sz-krok").height, film: r(".sz-film").top, dol: r(".sz-film-wiersz").bottom }
+    }))
+    expect(kroki).toHaveLength(3)
+    kroki.forEach((k, i) => {
+      expect(k.film - k.tytulDol).toBeCloseTo(12, 0)
+      expect(k.pole).toBeGreaterThanOrEqual(44)
+      if (i) { expect(k.gora - kroki[i - 1].dol).toBeGreaterThanOrEqual(56); expect(k.gora - kroki[i - 1].dol).toBeLessThanOrEqual(64) }
+    })
+  })
+})

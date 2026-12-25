@@ -111,9 +111,14 @@
 .szpulka .sz-film-przycisk {
   position: absolute; right: 8px; bottom: 8px;
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 14px;
-  border-radius: var(--sz-r-przycisk); background: rgba(21, 21, 22, 0.78); color: #f2f2f0; font-size: 14px; font-weight: 600;
+  border-radius: var(--sz-r-przycisk); background: #171719; color: #fff; border: 1px solid rgba(255, 255, 255, 0.6); font-size: 14px; font-weight: 600;
 }
 .szpulka .sz-film-przycisk svg { fill: currentColor; }
+
+/* pod filmem: podpis z lewej, przycisk z prawej, nic nie leży na obrazie */
+.szpulka .sz-film-wiersz { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; min-height: 44px; margin-top: 8px; }
+.szpulka .sz-film-wiersz .sz-podpis { display: flex; align-items: center; min-height: 44px; }
+.szpulka .sz-film-wiersz .sz-film-przycisk { position: static; flex: none; }
 
 /* stopka */
 .szpulka .sz-stopka { padding-block: 24px; font-size: 14px; color: var(--sz-tekst-2); border-top: 1px solid var(--sz-linia); }

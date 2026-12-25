@@ -15,7 +15,7 @@ export function Kontrola() {
     <Sekcja id="kontrola" scena="ciemna" naglowek={t.naglowek}>
       <div className="sz-kontrola">
         <div className="sz-okno" style={"kadrTel" in z ? ({ "--sz-kadr": z.kadrTel } as CSSProperties) : undefined}>
-          <Film plik={z.plik} proporcje="16/10" proporcjeTel="4/5" opis={`Przykład zmiany: ${z.nazwa}`} />
+          <Film plik={z.plik} proporcje="16/10" proporcjeTel="4/5" opis={`Przykład zmiany: ${z.nazwa}`} podpis={podpisFilmu(z)} />
         </div>
         <fieldset className="sz-zmiany">
           <legend className="sr-only">{t.wybor}</legend>
@@ -33,7 +33,6 @@ export function Kontrola() {
               <span>{zm.nazwa}</span>
             </label>
           ))}
-          <p className="sz-drobny">{podpisFilmu(z)}</p>
         </fieldset>
       </div>
     </Sekcja>

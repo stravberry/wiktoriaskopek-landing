@@ -32,17 +32,17 @@ export const reszta = {
   kafle: {
     prompter: { tytul: "Prompter", podpis: "Scena po scenie" },
     wielkieSlowo: { tytul: "Wielkie słowo", podpis: "Za głową" },
-    czystyGlos: { tytul: "Czysty głos", podpis: "Przed i po" },
+    czystyGlos: { tytul: "Czysty głos", podpis: "Bez szumu", podpisPorownania: "Przed i po" },
     przejscia: { tytul: "Przejścia", podpis: "14 do wyboru" },
-    dzwieki: { tytul: "Dźwięki", podpis: "97 w bibliotece" },
+    dzwieki: { tytul: "Dźwięki", podpis: "97 dźwięków" },
     formaty: { tytul: "Formaty", podpis: "6 proporcji" },
-    skroty: { tytul: "Skróty", podpis: "Klawisze w montażu" },
+    skroty: { tytul: "Skróty", podpis: "Klawisze" },
   },
   /** Prawdziwe skróty z osi czasu (FilmKeys.swift): usuń w lewo, przetnij, usuń w prawo, odtwórz i zatrzymaj. */
   klawisze: ["Q", "W", "E", "Spacja"],
   przyciskWszystkie: "Pokaż wszystkie funkcje",
   przyciskCzystyGlos: { przed: "Przed", po: "Po" },
-  /** Pliki glos-przed i glos-po nie mają jeszcze dźwięku. Po wstawieniu prawdziwych nagrań: true. */
+  /** Pliki glos-przed i glos-po nie mają jeszcze dźwięku, więc przełącznik Przed/Po jest ukryty. Po wstawieniu prawdziwych nagrań: true. */
   czystyGlosGra: false as boolean,
   uwagaCzystyGlos: "Dźwięk włącza się dopiero po Twoim kliknięciu.",
   /** Lista z planu, punkt 4. Programista potwierdza przed scaleniem. */
